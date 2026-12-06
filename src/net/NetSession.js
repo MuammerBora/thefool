@@ -77,6 +77,13 @@ export class NetSession {
     const beat = () => Room.heartbeat(this.#store, this.#code, this.#clientId).catch(() => {});
     beat();
     this.#beat = setInterval(beat, HEARTBEAT_MS);
+    // Telefon: ekran kapanınca ya da başka uygulamaya geçince tarayıcı zamanlayıcıları durdurur; sayfa öne gelir gelmez
+    // nabız gider (öbürlerinde "bağlantısı koptu" hemen kalkar). Firebase dinleyicileri kendiliğinden yeniden bağlanır.
+    if (typeof document !== 'undefined') {
+      const onVisible = () => { if (document.visibilityState === 'visible') beat(); };
+      document.addEventListener('visibilitychange', onVisible);
+      this.#offs.push(() => document.removeEventListener('visibilitychange', onVisible));
+    }
     return this;
   }
 
