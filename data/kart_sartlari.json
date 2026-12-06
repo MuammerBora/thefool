@@ -1,0 +1,57 @@
+{
+  "durum": "onaylandi",
+  "aciklama": "Kart seçeneklerinin Güç/İrade şartları. 'durum' alanı 'onaylandi' yapılınca oyunda uygulanır. Anahtar: kartId:seçenek",
+  "sartlar": {
+    "1.4:A": {
+      "Güç": 1
+    },
+    "1.6:C": {
+      "Güç": 2
+    },
+    "3.2:B": {
+      "Güç": 2
+    },
+    "3.4:B": {
+      "Güç": 2
+    },
+    "3.9:A": {
+      "Güç": 2
+    },
+    "3.10:C": {
+      "Güç": 3
+    },
+    "4.7:A": {
+      "Güç": 2
+    },
+    "4.8:A": {
+      "Güç": 2
+    },
+    "7.2:A": {
+      "Güç": 3
+    },
+    "7.6:A": {
+      "Güç": 3
+    },
+    "7.6:C": {
+      "Güç": 3
+    },
+    "1.7:B": {
+      "İrade": 2
+    },
+    "1.12:B": {
+      "İrade": 2
+    },
+    "3.10:B": {
+      "İrade": 1
+    },
+    "3.12:B": {
+      "İrade": 2
+    },
+    "4.11:A": {
+      "İrade": 2
+    },
+    "7.4:A": {
+      "İrade": 3
+    }
+  }
+}

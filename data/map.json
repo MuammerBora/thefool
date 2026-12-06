@@ -1,0 +1,5284 @@
+{
+  "meta": {
+    "surum": "2.5.1 (2026-12-05: göl kaldırıldı; orman yollarla çevrili boşluğun tamamında)",
+    "kaynak": "BudalaGaming_1.rtf, BUDALA_drawio__1_.png, sohbet kararları",
+    "koordinat_uzayi": {
+      "genislik": 1650,
+      "yukseklik": 2240,
+      "not_": "Konumlar PNG üzerinden yaklaşık okundu; .drawio dosyası gelirse düzeltilir."
+    },
+    "semboller": {
+      "(x)": "şans",
+      "{x}": "tüccar",
+      "[x]": "kavşak (küçük)",
+      "[[x]]": "kasaba",
+      "[[[x]]]": "büyük kasaba",
+      "<x>": "yönelim (Alageyik/Kurt, baskın olana göre)",
+      "x#": "son nokta",
+      "~KÖPRÜ~": "köprü, adım saymaz"
+    },
+    "katman_kurali": "Katman = kod uzunluğu + 1 (D = 1). Takma adlı noktada kimlikteki (kanonik) ad geçerli.",
+    "kart_bolgesi_kurali": "Kart havuzu için ilk harf (D, L, S, R). Takma adlı noktada kanonik kimliğin ilk harfi.",
+    "hareket": {
+      "hareket_zari": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "kader_zari": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "yolda_donus": false,
+      "kavsakta_ayni_yola_donus": "ilk surumde yok",
+      "baska_yola_gecip_tur_atma": true,
+      "kavsakta_gecerken_durmaz": true,
+      "kopru_adim": 0,
+      "dag_adim": 12,
+      "olay_tetikleme": "Yalnız turu bitirdiği kutuda; geçilen kutuda tetiklenmez",
+      "son_nokta": "Oyuncu # kutusuna varınca (kalan puan varsa orada durur) oyun o oyuncu için biter",
+      "hareket_ust_sinir": 8
+    },
+    "sis": {
+      "yonetim": "Keşfedilmemiş kutular gizli; yürünen kutular kalıcı açılır",
+      "kavsakta_acilis": {
+        "dugum": true,
+        "yol_basina_onizleme_kutu": 3,
+        "ayar_adi": "FOG_PREVIEW_TILES"
+      },
+      "tek_oyuncu": "Kişisel sis",
+      "cift_oyuncu": {
+        "konum_isaretleri": "İki oyuncunun durduğu kutu her zaman görünür",
+        "ortak_sis": "Yalnız iki oyuncu da Alageyik yönelimliyse (baskın yönelim Alageyik) açılan sis ortaktır; birleşim kalıcı kopyalanır",
+        "aksi_halde": "Kurt+Kurt, Kurt+Alageyik ya da yönelimi henüz belirsiz: sis ortak değil, diğerinin yalnız durduğu kutu görünür"
+      }
+    },
+    "ayni_kutu": "İki oyuncu aynı kutuda durabilir",
+    "baslangic_yolu": "D yolu tek yönlüdür: START -> D15. D15'ten START'a dönülmez.",
+    "kayit": "Kayda şunlar girer: konumlar, açılan kutular (oyuncu başına), kullanılan kartlar, Alageyik/Kurt puanı, son yön"
+  },
+  "nodes": {
+    "START": {
+      "aliases": [],
+      "layer": 1,
+      "region": "D",
+      "kind": "start",
+      "scale": "Başlangıç",
+      "name": "Budala'nın Köyü",
+      "theme": "Çiftlik köyü, ekin tarlaları",
+      "visual": "Birkaç ahşap ev, tarlalar, kuyu, Budala'nın kulübesi ve bohçası; sabah ışığı",
+      "merchant": null,
+      "pos": {
+        "x": 400,
+        "y": 2190
+      },
+      "roads": [
+        "D"
+      ]
+    },
+    "D15": {
+      "aliases": [],
+      "layer": 1,
+      "region": "D",
+      "kind": "crossroad",
+      "scale": "Yol ayrımı (kasaba değil)",
+      "name": "Üç Yol Çeşmesi",
+      "theme": "İlk üç yol ayrımı",
+      "visual": "Taş çeşme, üç yöne bakan tabela (sol nehir, düz ova, sağ dağ simgesi), küçük meydan",
+      "merchant": null,
+      "pos": {
+        "x": 400,
+        "y": 1985
+      },
+      "roads": [
+        "D",
+        "L",
+        "S",
+        "R"
+      ]
+    },
+    "L10": {
+      "aliases": [],
+      "layer": 2,
+      "region": "L",
+      "kind": "crossroad",
+      "scale": "Yol ayrımı",
+      "name": "Balıkçı İskelesi",
+      "theme": "Nehir kıyısı, küçük iskele",
+      "visual": "Ahşap iskele, bağlı tekne, kurutma ağları, tek kulübe",
+      "merchant": null,
+      "pos": {
+        "x": 160,
+        "y": 1985
+      },
+      "roads": [
+        "L",
+        "LL",
+        "LS"
+      ]
+    },
+    "S10": {
+      "aliases": [
+        "LS20"
+      ],
+      "layer": 2,
+      "region": "S",
+      "kind": "crossroad",
+      "scale": "Yol ayrımı",
+      "name": "Yalnız Çınar",
+      "theme": "Çayır kavşağı",
+      "visual": "Tek büyük çınar ağacı, açık çayır, dört yöne açılan yol taşı",
+      "merchant": null,
+      "pos": {
+        "x": 380,
+        "y": 1465
+      },
+      "roads": [
+        "S",
+        "LS",
+        "SS",
+        "SR",
+        "SL"
+      ]
+    },
+    "R10": {
+      "aliases": [],
+      "layer": 2,
+      "region": "R",
+      "kind": "crossroad",
+      "scale": "Yol ayrımı",
+      "name": "Dağ Kapısı",
+      "theme": "Dağ eteği, taş basamaklar",
+      "visual": "İki kaya sütunu arasında taş basamaklı geçit",
+      "merchant": null,
+      "pos": {
+        "x": 720,
+        "y": 1975
+      },
+      "roads": [
+        "R",
+        "RS",
+        "RR"
+      ]
+    },
+    "LL20": {
+      "aliases": [
+        "SLL8"
+      ],
+      "layer": 3,
+      "region": "L",
+      "kind": "bigtown",
+      "scale": "Şehir mahallesi",
+      "name": "Değirmen Mahallesi",
+      "theme": "Mibo'nun nehir kıyısı",
+      "visual": "Su çarkları, un ambarları, dere boyunca evler",
+      "merchant": "Köy Tüccarı",
+      "pos": {
+        "x": 80,
+        "y": 1035
+      },
+      "roads": [
+        "LL",
+        "LLL",
+        "LLS",
+        "SLL",
+        "LSK",
+        "SMD"
+      ],
+      "sehir": "Mibo"
+    },
+    "SS20": {
+      "aliases": [
+        "LLS20"
+      ],
+      "layer": 3,
+      "region": "S",
+      "kind": "bigtown",
+      "scale": "Şehir mahallesi",
+      "name": "Çarşı",
+      "theme": "Mibo'nun kalbi: pazar, meydan, kale",
+      "visual": "Renkli tenteler, meydan çeşmesi, ortada eski kale, sıra sıra dükkânlar",
+      "merchant": "Şehir Tüccarı",
+      "pos": {
+        "x": 400,
+        "y": 1035
+      },
+      "roads": [
+        "SS",
+        "LLSF",
+        "SSS",
+        "SSR",
+        "SMC"
+      ],
+      "sehir": "Mibo"
+    },
+    "SR20": {
+      "aliases": [
+        "SSR6"
+      ],
+      "layer": 3,
+      "region": "S",
+      "kind": "bigtown",
+      "scale": "Şehir mahallesi",
+      "name": "Ahırkapı",
+      "theme": "Mibo'nun doğu kapısı, dağa bakan ahırlar",
+      "visual": "Taş ahırlar, at ağılları, nalbant, şehir kapısı",
+      "merchant": "At Taciri",
+      "pos": {
+        "x": 550,
+        "y": 1015
+      },
+      "roads": [
+        "SR",
+        "SRS",
+        "SRR",
+        "RSD",
+        "SSR",
+        "LLK",
+        "SMA"
+      ],
+      "sehir": "Mibo"
+    },
+    "RS20": {
+      "aliases": [
+        "RSD12"
+      ],
+      "layer": 3,
+      "region": "R",
+      "kind": "village",
+      "scale": "Köy",
+      "name": "Taş Ocağı Köyü",
+      "theme": "Dağ geçidi arkasında taş ocağı",
+      "visual": "Taş ocağı, taş yığınları, yük vagonu, kayalık",
+      "merchant": "Köy Tüccarı",
+      "pos": {
+        "x": 720,
+        "y": 1345
+      },
+      "roads": [
+        "RS",
+        "RSD"
+      ]
+    },
+    "RR20": {
+      "aliases": [],
+      "layer": 3,
+      "region": "R",
+      "kind": "village",
+      "scale": "Köy",
+      "name": "Taş Han Köyü",
+      "theme": "Dört yolun kesişimi, kervansaray",
+      "visual": "Taş duvarlı kervansaray, avlu, yük arabaları, dört yöne açılan kapılar",
+      "merchant": "Haritacı",
+      "pos": {
+        "x": 1160,
+        "y": 1535
+      },
+      "roads": [
+        "RR",
+        "RRL",
+        "RRS",
+        "RRR"
+      ]
+    },
+    "LLL20": {
+      "aliases": [],
+      "layer": 4,
+      "region": "L",
+      "kind": "village",
+      "scale": "Köy",
+      "name": "Şile",
+      "theme": "Nehrin denize kavuştuğu yerde balıkçı köyü; veteriner Miray ile mühendis Bora burada yaşar",
+      "visual": "Balıkçı evleri, ağ kurutma direkleri, bir veteriner kapısı, köprü çizimleri asılı bir pencere",
+      "merchant": "Köy Tüccarı",
+      "pos": {
+        "x": 40,
+        "y": 515
+      },
+      "roads": [
+        "LLL",
+        "LLLL",
+        "LLLS"
+      ]
+    },
+    "SSS20": {
+      "aliases": [
+        "SRS20",
+        "LLKS8",
+        "LSK12"
+      ],
+      "layer": 4,
+      "region": "S",
+      "kind": "bigtown",
+      "scale": "Şehir mahallesi",
+      "name": "Ormankapı",
+      "theme": "Mibo'nun kuzey kapısı, ormanın girişi",
+      "visual": "Kütük evler, kereste atölyeleri, ahşap şehir kapısı",
+      "merchant": "Haritacı",
+      "pos": {
+        "x": 340,
+        "y": 710
+      },
+      "roads": [
+        "SSS",
+        "SRS",
+        "SSSS",
+        "LLKS",
+        "LSKO",
+        "SMO"
+      ],
+      "sehir": "Mibo"
+    },
+    "KÖPRÜ_NODE": {
+      "aliases": [
+        "SRR20",
+        "RRL20",
+        "SRRD14"
+      ],
+      "layer": 4,
+      "region": "S",
+      "kind": "village",
+      "scale": "Köy",
+      "name": "Köprübaşı Köyü",
+      "theme": "Nehir köprüsü, üç yolun pazar yeri",
+      "visual": "Taş köprü, iki yakada pazar tezgâhları; haritada ⊕ simgeli",
+      "merchant": "Köy Tüccarı",
+      "pos": {
+        "x": 1160,
+        "y": 1015
+      },
+      "roads": [
+        "SRR",
+        "RRL",
+        "SRRK"
+      ]
+    },
+    "RRS20": {
+      "aliases": [],
+      "layer": 4,
+      "region": "R",
+      "kind": "crossroad",
+      "scale": "Yol ayrımı",
+      "name": "Taşoluk Tepesi",
+      "theme": "Eski maden ocaklarının açıldığı rüzgârlı tepe; işçi Rıfat Bey burada çalışmış, sonra yolunu şaşırmış",
+      "visual": "Ahşap destekli maden ağzı, raylar ve cevher arabası, taş yığınları",
+      "merchant": null,
+      "pos": {
+        "x": 1455,
+        "y": 1535
+      },
+      "roads": [
+        "RRS",
+        "RRSD"
+      ]
+    },
+    "RRSD12": {
+      "aliases": [],
+      "layer": 4,
+      "region": "R",
+      "kind": "crossroad",
+      "scale": "Yol ayrımı",
+      "name": "Yüksek Geçit",
+      "theme": "Dağ geçidinin tepesi",
+      "visual": "Taş yığını işareti, rüzgâr, geniş manzara",
+      "merchant": null,
+      "pos": {
+        "x": 1403,
+        "y": 1057
+      },
+      "roads": [
+        "RRSS",
+        "RRSD",
+        "RRSR"
+      ]
+    },
+    "RRR12": {
+      "aliases": [
+        "RRSR10"
+      ],
+      "layer": 4,
+      "region": "R",
+      "kind": "village",
+      "scale": "Köy",
+      "name": "Aşıt Köyü",
+      "theme": "Dağ geçidi, sarp yamaç",
+      "visual": "Yamaca yaslı taş evler, dar sokaklar, sarp kayalar",
+      "merchant": "Gezgin Tüccar",
+      "pos": {
+        "x": 1160,
+        "y": 1805
+      },
+      "roads": [
+        "RRRL",
+        "RRRR",
+        "RRR",
+        "RRSR"
+      ]
+    },
+    "SRRS25": {
+      "aliases": [
+        "LLKH9"
+      ],
+      "layer": 5,
+      "region": "S",
+      "kind": "crossroad",
+      "scale": "Yol ayrımı",
+      "name": "Çapraz Hanı",
+      "theme": "Ova, dağ ve orman sınırı",
+      "visual": "Tek han, at bağlama direkleri, üç ortamın birleştiği nokta",
+      "merchant": null,
+      "pos": {
+        "x": 720,
+        "y": 472
+      },
+      "roads": [
+        "SRRS",
+        "SRRD",
+        "LLKH"
+      ]
+    },
+    "SSSS25": {
+      "aliases": [
+        "LLLS20"
+      ],
+      "layer": 5,
+      "region": "S",
+      "kind": "town",
+      "scale": "Kasaba",
+      "name": "Çanlıkule Kasabası",
+      "theme": "Ormanın kuzey ucunda küçük bir kasaba",
+      "visual": "Çan kulesi, küçük meydan, birkaç sıra ev",
+      "merchant": "Gezgin Tüccar",
+      "pos": {
+        "x": 200,
+        "y": 292
+      },
+      "roads": [
+        "LLLS",
+        "SSSS",
+        "SSSL",
+        "SRRS"
+      ]
+    },
+    "LLLL25#": {
+      "aliases": [],
+      "layer": 5,
+      "region": "L",
+      "kind": "end",
+      "scale": "Son nokta",
+      "name": "Liman",
+      "theme": "Nehrin açıldığı liman",
+      "visual": "İskele, gemi, deniz",
+      "merchant": null,
+      "pos": {
+        "x": 40,
+        "y": 115
+      },
+      "roads": [
+        "LLLL"
+      ]
+    },
+    "SSSL25#": {
+      "aliases": [],
+      "layer": 5,
+      "region": "S",
+      "kind": "end",
+      "scale": "Son nokta",
+      "name": "Gizli Göl",
+      "theme": "Ormandaki sakin göl",
+      "visual": "Göl, sazlık, ağaçlar, tek kayık",
+      "merchant": null,
+      "pos": {
+        "x": 600,
+        "y": 40
+      },
+      "roads": [
+        "SSSL"
+      ]
+    },
+    "RRSS25#": {
+      "aliases": [],
+      "layer": 5,
+      "region": "R",
+      "kind": "end",
+      "scale": "Son nokta",
+      "name": "Yüksek Yayla",
+      "theme": "Açık yayla",
+      "visual": "Geniş yayla, çobanlar, sürü",
+      "merchant": null,
+      "pos": {
+        "x": 1430,
+        "y": 215
+      },
+      "roads": [
+        "RRSY"
+      ]
+    },
+    "RRRL25#": {
+      "aliases": [],
+      "layer": 5,
+      "region": "R",
+      "kind": "end",
+      "scale": "Son nokta",
+      "name": "Kaynak",
+      "theme": "Dağdan doğan kaynak",
+      "visual": "Kayalardan akan su, küçük şelale",
+      "merchant": null,
+      "pos": {
+        "x": 1540,
+        "y": 1805
+      },
+      "roads": [
+        "RRRL"
+      ]
+    },
+    "RRRR25#": {
+      "aliases": [],
+      "layer": 5,
+      "region": "R",
+      "kind": "end",
+      "scale": "Son nokta",
+      "name": "Zirve",
+      "theme": "En yüksek tepe",
+      "visual": "Karlı zirve, rüzgâr, uçsuz manzara",
+      "merchant": null,
+      "pos": {
+        "x": 1000,
+        "y": 2175
+      },
+      "roads": [
+        "RRRR"
+      ]
+    },
+    "LLK12": {
+      "aliases": [],
+      "layer": 4,
+      "region": "L",
+      "kind": "landmark",
+      "scale": "Özel mekân",
+      "name": "Terk Edilmiş Kale",
+      "theme": "Mibo'nun kuzeydoğusunda, tepedeki unutulmuş sınır kalesi",
+      "visual": "Yıkık surlar, çökmüş burç, avluda kuru kuyu; içeride tek bir ışık",
+      "merchant": null,
+      "pos": {
+        "x": 700,
+        "y": 760
+      },
+      "roads": [
+        "LLK",
+        "LLKS",
+        "LLKH"
+      ]
+    },
+    "SL8": {
+      "aliases": [],
+      "layer": 3,
+      "region": "S",
+      "kind": "landmark",
+      "scale": "Özel mekân",
+      "name": "Terk Edilmiş Köy",
+      "theme": "Mibo'nun güneyinde, Yalnız Çınar yolunda boşaltılmış köy",
+      "visual": "Damları çökmüş evler, otla kaplı meydan, sessiz değirmen taşı",
+      "merchant": null,
+      "pos": {
+        "x": 230,
+        "y": 1400
+      },
+      "roads": [
+        "SL",
+        "SLL"
+      ]
+    },
+    "RRSS12": {
+      "aliases": [],
+      "layer": 5,
+      "region": "R",
+      "kind": "crossroad",
+      "scale": "Yol ayrımı",
+      "name": "Kartal Kayası",
+      "theme": "Yayla yolunun ortasında uçuruma bakan kaya",
+      "visual": "Kartal yuvası, sarp kaya, aşağıda bulutlar",
+      "merchant": null,
+      "pos": {
+        "x": 1416,
+        "y": 653
+      },
+      "roads": [
+        "RRSS",
+        "RRSY",
+        "RRSU"
+      ]
+    },
+    "SRRD7": {
+      "aliases": [
+        "RRSU16"
+      ],
+      "layer": 4,
+      "region": "S",
+      "kind": "crossroad",
+      "scale": "Yol ayrımı",
+      "name": "Kapkaç Ayrımı",
+      "theme": "Kapkaççılar Yolu ortasında tepelere sapan patika",
+      "visual": "Yıkık bir tabela, taşa kazınmış ok, dağa tırmanan keçi yolu",
+      "merchant": null,
+      "pos": {
+        "x": 940,
+        "y": 744
+      },
+      "roads": [
+        "SRRD",
+        "SRRK",
+        "RRSU"
+      ]
+    },
+    "MEYDAN": {
+      "aliases": [
+        "SMD8",
+        "SMC6",
+        "SMA8",
+        "SMO7"
+      ],
+      "layer": 4,
+      "region": "S",
+      "kind": "bigtown",
+      "scale": "Şehir mahallesi",
+      "sehir": "Mibo",
+      "name": "Meydan",
+      "theme": "Mibo'nun kalbi: çeşme, kalabalık, ilancılar",
+      "visual": "Büyük çeşme, saat kulesi, sokak çalgıcıları, tezgâhlar, güvercinler",
+      "merchant": "Gezgin Tüccar",
+      "pos": {
+        "x": 315,
+        "y": 890
+      },
+      "roads": [
+        "SMD",
+        "SMC",
+        "SMA",
+        "SMO",
+        "SMK",
+        "SMF"
+      ]
+    },
+    "LSK8": {
+      "aliases": [
+        "SMK5"
+      ],
+      "layer": 4,
+      "region": "L",
+      "kind": "crossroad",
+      "scale": "Şehir kavşağı",
+      "sehir": "Mibo",
+      "name": "Kuyubaşı",
+      "theme": "Eski taş kuyunun başı, su taşıyan kadınlar",
+      "visual": "Eski taş kuyunun başı, su taşıyan kadınlar",
+      "merchant": null,
+      "pos": {
+        "x": 241,
+        "y": 813
+      },
+      "roads": [
+        "LSK",
+        "LSKO",
+        "SMK"
+      ]
+    },
+    "LLS12": {
+      "aliases": [
+        "SMF6"
+      ],
+      "layer": 4,
+      "region": "L",
+      "kind": "crossroad",
+      "scale": "Şehir kavşağı",
+      "sehir": "Mibo",
+      "name": "Fırın Köşesi",
+      "theme": "Sabahları ekmek kokan köşe, taş fırın",
+      "visual": "Sabahları ekmek kokan köşe, taş fırın",
+      "merchant": null,
+      "pos": {
+        "x": 269,
+        "y": 1016
+      },
+      "roads": [
+        "LLS",
+        "LLSF",
+        "SMF"
+      ]
+    }
+  },
+  "roads": {
+    "D": {
+      "code": "D",
+      "to": "D15",
+      "steps": 15,
+      "kind": "road",
+      "region": "D",
+      "biome": {
+        "tur": "çiftlik",
+        "look": "çiftlik yolu, tarlalar, köy çevresi",
+        "mix": {
+          "D": 100
+        },
+        "levels": {}
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "D1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "D2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "D3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "D4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "D5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "D6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "D7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "D8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "D9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "D10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "D11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "D12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "D13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "D14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "D15",
+          "type": "node"
+        }
+      ],
+      "from": "START",
+      "tek_yonlu": "START -> D15 (geri dönülmez)"
+    },
+    "L": {
+      "code": "L",
+      "to": "L10",
+      "steps": 10,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 nehir yolu (dere) (L1)",
+        "mix": {
+          "L": 100
+        },
+        "levels": {
+          "L": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "L1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "L2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "L3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "L4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "L5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "L6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "L7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "L8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "L9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "L10",
+          "type": "node"
+        }
+      ],
+      "from": "D15"
+    },
+    "S": {
+      "code": "S",
+      "to": "S10",
+      "steps": 10,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 açık ova (S1)",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "S1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "S2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "S3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "S4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "S5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "S6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "S7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "S8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "S9",
+          "type": "sans"
+        },
+        {
+          "n": 10,
+          "id": "S10",
+          "type": "node"
+        }
+      ],
+      "from": "D15"
+    },
+    "R": {
+      "code": "R",
+      "to": "R10",
+      "steps": 10,
+      "kind": "road",
+      "region": "R",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 dağ eteği (R1)",
+        "mix": {
+          "R": 100
+        },
+        "levels": {
+          "R": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "R1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "R2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "R3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "R4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "R5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "R6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "R7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "R8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "R9",
+          "type": "sans"
+        },
+        {
+          "n": 10,
+          "id": "R10",
+          "type": "node"
+        }
+      ],
+      "from": "D15"
+    },
+    "LL": {
+      "code": "LL",
+      "to": "LL20",
+      "steps": 20,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 nehir kıyısı (L2)",
+        "mix": {
+          "L": 100
+        },
+        "levels": {
+          "L": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LL1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "LL2",
+          "type": "tuccar"
+        },
+        {
+          "n": 3,
+          "id": "LL3",
+          "type": "yonelim"
+        },
+        {
+          "n": 4,
+          "id": "LL4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "LL5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "LL6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "LL7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "LL8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "LL9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "LL10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "LL11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "LL12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "LL13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "LL14",
+          "type": "tuccar"
+        },
+        {
+          "n": 15,
+          "id": "LL15",
+          "type": "yonelim"
+        },
+        {
+          "n": 16,
+          "id": "LL16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "LL17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "LL18",
+          "type": "plain"
+        },
+        {
+          "n": 19,
+          "id": "LL19",
+          "type": "tuccar"
+        },
+        {
+          "n": 20,
+          "id": "LL20",
+          "type": "node"
+        }
+      ],
+      "from": "L10"
+    },
+    "LS": {
+      "code": "LS",
+      "to": "S10",
+      "steps": 20,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "%50 nehir yolu (dere) (L1) + %50 açık ova (S1)",
+        "mix": {
+          "L": 50,
+          "S": 50
+        },
+        "levels": {
+          "L": 1,
+          "S": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LS1",
+          "type": "tuccar"
+        },
+        {
+          "n": 2,
+          "id": "LS2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "LS3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "LS4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "LS5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "LS6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "LS7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "LS8",
+          "type": "tuccar"
+        },
+        {
+          "n": 9,
+          "id": "LS9",
+          "type": "yonelim"
+        },
+        {
+          "n": 10,
+          "id": "LS10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "LS11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "LS12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "LS13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "LS14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "LS15",
+          "type": "plain"
+        },
+        {
+          "n": 16,
+          "id": "LS16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "LS17",
+          "type": "tuccar"
+        },
+        {
+          "n": 18,
+          "id": "LS18",
+          "type": "plain"
+        },
+        {
+          "n": 19,
+          "id": "LS19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "LS20",
+          "type": "node"
+        }
+      ],
+      "from": "L10"
+    },
+    "SS": {
+      "code": "SS",
+      "to": "SS20",
+      "steps": 20,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 seyrek orman (S2)",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SS1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SS2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SS3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "SS4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SS5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "SS6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "SS7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "SS8",
+          "type": "tuccar"
+        },
+        {
+          "n": 9,
+          "id": "SS9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "SS10",
+          "type": "yonelim"
+        },
+        {
+          "n": 11,
+          "id": "SS11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "SS12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "SS13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "SS14",
+          "type": "tuccar"
+        },
+        {
+          "n": 15,
+          "id": "SS15",
+          "type": "plain"
+        },
+        {
+          "n": 16,
+          "id": "SS16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "SS17",
+          "type": "yonelim"
+        },
+        {
+          "n": 18,
+          "id": "SS18",
+          "type": "tuccar"
+        },
+        {
+          "n": 19,
+          "id": "SS19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "SS20",
+          "type": "node"
+        }
+      ],
+      "from": "S10"
+    },
+    "SR": {
+      "code": "SR",
+      "to": "SR20",
+      "steps": 20,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "%50 açık ova (S1) + %50 dağ eteği (R1)",
+        "mix": {
+          "S": 50,
+          "R": 50
+        },
+        "levels": {
+          "S": 1,
+          "R": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SR1",
+          "type": "tuccar"
+        },
+        {
+          "n": 2,
+          "id": "SR2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SR3",
+          "type": "yonelim"
+        },
+        {
+          "n": 4,
+          "id": "SR4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SR5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "SR6",
+          "type": "tuccar"
+        },
+        {
+          "n": 7,
+          "id": "SR7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "SR8",
+          "type": "yonelim"
+        },
+        {
+          "n": 9,
+          "id": "SR9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "SR10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "SR11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "SR12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "SR13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "SR14",
+          "type": "tuccar"
+        },
+        {
+          "n": 15,
+          "id": "SR15",
+          "type": "yonelim"
+        },
+        {
+          "n": 16,
+          "id": "SR16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "SR17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "SR18",
+          "type": "plain"
+        },
+        {
+          "n": 19,
+          "id": "SR19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "SR20",
+          "type": "node"
+        }
+      ],
+      "from": "S10"
+    },
+    "RS": {
+      "code": "RS",
+      "to": "RS20",
+      "steps": 20,
+      "kind": "road",
+      "region": "R",
+      "biome": {
+        "tur": "yol",
+        "look": "%50 açık ova (S1) + %50 dağ eteği (R1)",
+        "mix": {
+          "S": 50,
+          "R": 50
+        },
+        "levels": {
+          "S": 1,
+          "R": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RS1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "RS2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "RS3",
+          "type": "tuccar"
+        },
+        {
+          "n": 4,
+          "id": "RS4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "RS5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "RS6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RS7",
+          "type": "tuccar"
+        },
+        {
+          "n": 8,
+          "id": "RS8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "RS9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "RS10",
+          "type": "yonelim"
+        },
+        {
+          "n": 11,
+          "id": "RS11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "RS12",
+          "type": "tuccar"
+        },
+        {
+          "n": 13,
+          "id": "RS13",
+          "type": "yonelim"
+        },
+        {
+          "n": 14,
+          "id": "RS14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "RS15",
+          "type": "plain"
+        },
+        {
+          "n": 16,
+          "id": "RS16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "RS17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "RS18",
+          "type": "plain"
+        },
+        {
+          "n": 19,
+          "id": "RS19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "RS20",
+          "type": "node"
+        }
+      ],
+      "from": "R10"
+    },
+    "RR": {
+      "code": "RR",
+      "to": "RR20",
+      "steps": 20,
+      "kind": "road",
+      "region": "R",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 dağ yamacı (R2)",
+        "mix": {
+          "R": 100
+        },
+        "levels": {
+          "R": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RR1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "RR2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "RR3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "RR4",
+          "type": "tuccar"
+        },
+        {
+          "n": 5,
+          "id": "RR5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "RR6",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "RR7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "RR8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "RR9",
+          "type": "tuccar"
+        },
+        {
+          "n": 10,
+          "id": "RR10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "RR11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "RR12",
+          "type": "yonelim"
+        },
+        {
+          "n": 13,
+          "id": "RR13",
+          "type": "tuccar"
+        },
+        {
+          "n": 14,
+          "id": "RR14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "RR15",
+          "type": "yonelim"
+        },
+        {
+          "n": 16,
+          "id": "RR16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "RR17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "RR18",
+          "type": "plain"
+        },
+        {
+          "n": 19,
+          "id": "RR19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "RR20",
+          "type": "node"
+        }
+      ],
+      "from": "R10"
+    },
+    "LLL": {
+      "code": "LLL",
+      "to": "LLL20",
+      "steps": 20,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 geniş nehir, vadi (L3)",
+        "mix": {
+          "L": 100
+        },
+        "levels": {
+          "L": 3
+        }
+      },
+      "bridges_after_tile": [
+        10
+      ],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LLL1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "LLL2",
+          "type": "yonelim"
+        },
+        {
+          "n": 3,
+          "id": "LLL3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "LLL4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "LLL5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "LLL6",
+          "type": "tuccar"
+        },
+        {
+          "n": 7,
+          "id": "LLL7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "LLL8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "LLL9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "LLL10",
+          "type": "yonelim"
+        },
+        {
+          "n": 11,
+          "id": "LLL11",
+          "type": "yonelim"
+        },
+        {
+          "n": 12,
+          "id": "LLL12",
+          "type": "tuccar"
+        },
+        {
+          "n": 13,
+          "id": "LLL13",
+          "type": "yonelim"
+        },
+        {
+          "n": 14,
+          "id": "LLL14",
+          "type": "yonelim"
+        },
+        {
+          "n": 15,
+          "id": "LLL15",
+          "type": "plain"
+        },
+        {
+          "n": 16,
+          "id": "LLL16",
+          "type": "yonelim"
+        },
+        {
+          "n": 17,
+          "id": "LLL17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "LLL18",
+          "type": "tuccar"
+        },
+        {
+          "n": 19,
+          "id": "LLL19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "LLL20",
+          "type": "node"
+        }
+      ],
+      "from": "LL20"
+    },
+    "LLS": {
+      "code": "LLS",
+      "to": "LLS12",
+      "steps": 12,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "şehir sokağı",
+        "look": "Mibo sokağı: iki yanı ev, dükkân ve avlu",
+        "mix": {
+          "L": 67,
+          "S": 33
+        },
+        "levels": {
+          "L": 2,
+          "S": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LLS1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "LLS2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "LLS3",
+          "type": "yonelim"
+        },
+        {
+          "n": 4,
+          "id": "LLS4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "LLS5",
+          "type": "yonelim"
+        },
+        {
+          "n": 6,
+          "id": "LLS6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "LLS7",
+          "type": "tuccar"
+        },
+        {
+          "n": 8,
+          "id": "LLS8",
+          "type": "yonelim"
+        },
+        {
+          "n": 9,
+          "id": "LLS9",
+          "type": "yonelim"
+        },
+        {
+          "n": 10,
+          "id": "LLS10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "LLS11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "LLS12",
+          "type": "node"
+        }
+      ],
+      "from": "LL20",
+      "sokak": true
+    },
+    "SSS": {
+      "code": "SSS",
+      "to": "SSS20",
+      "steps": 20,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "şehir sokağı",
+        "look": "Mibo sokağı: iki yanı ev, dükkân ve avlu",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 3
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SSS1",
+          "type": "tuccar"
+        },
+        {
+          "n": 2,
+          "id": "SSS2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SSS3",
+          "type": "yonelim"
+        },
+        {
+          "n": 4,
+          "id": "SSS4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SSS5",
+          "type": "yonelim"
+        },
+        {
+          "n": 6,
+          "id": "SSS6",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "SSS7",
+          "type": "yonelim"
+        },
+        {
+          "n": 8,
+          "id": "SSS8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "SSS9",
+          "type": "tuccar"
+        },
+        {
+          "n": 10,
+          "id": "SSS10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "SSS11",
+          "type": "yonelim"
+        },
+        {
+          "n": 12,
+          "id": "SSS12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "SSS13",
+          "type": "plain"
+        },
+        {
+          "n": 14,
+          "id": "SSS14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "SSS15",
+          "type": "yonelim"
+        },
+        {
+          "n": 16,
+          "id": "SSS16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "SSS17",
+          "type": "tuccar"
+        },
+        {
+          "n": 18,
+          "id": "SSS18",
+          "type": "yonelim"
+        },
+        {
+          "n": 19,
+          "id": "SSS19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "SSS20",
+          "type": "node"
+        }
+      ],
+      "from": "SS20",
+      "sokak": true
+    },
+    "SRS": {
+      "code": "SRS",
+      "to": "SSS20",
+      "steps": 20,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "şehir sokağı",
+        "look": "Mibo sokağı: iki yanı ev, dükkân ve avlu",
+        "mix": {
+          "S": 67,
+          "R": 33
+        },
+        "levels": {
+          "S": 2,
+          "R": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SRS1",
+          "type": "yonelim"
+        },
+        {
+          "n": 2,
+          "id": "SRS2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SRS3",
+          "type": "yonelim"
+        },
+        {
+          "n": 4,
+          "id": "SRS4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SRS5",
+          "type": "yonelim"
+        },
+        {
+          "n": 6,
+          "id": "SRS6",
+          "type": "tuccar"
+        },
+        {
+          "n": 7,
+          "id": "SRS7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "SRS8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "SRS9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "SRS10",
+          "type": "tuccar"
+        },
+        {
+          "n": 11,
+          "id": "SRS11",
+          "type": "yonelim"
+        },
+        {
+          "n": 12,
+          "id": "SRS12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "SRS13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "SRS14",
+          "type": "tuccar"
+        },
+        {
+          "n": 15,
+          "id": "SRS15",
+          "type": "yonelim"
+        },
+        {
+          "n": 16,
+          "id": "SRS16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "SRS17",
+          "type": "yonelim"
+        },
+        {
+          "n": 18,
+          "id": "SRS18",
+          "type": "yonelim"
+        },
+        {
+          "n": 19,
+          "id": "SRS19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "SRS20",
+          "type": "node"
+        }
+      ],
+      "from": "SR20",
+      "sokak": true
+    },
+    "SRR": {
+      "code": "SRR",
+      "to": "KÖPRÜ_NODE",
+      "steps": 20,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "%67 dağ yamacı (R2) + %33 açık ova (S1)",
+        "mix": {
+          "S": 33,
+          "R": 67
+        },
+        "levels": {
+          "S": 1,
+          "R": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SRR1",
+          "type": "yonelim"
+        },
+        {
+          "n": 2,
+          "id": "SRR2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SRR3",
+          "type": "yonelim"
+        },
+        {
+          "n": 4,
+          "id": "SRR4",
+          "type": "tuccar"
+        },
+        {
+          "n": 5,
+          "id": "SRR5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "SRR6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "SRR7",
+          "type": "yonelim"
+        },
+        {
+          "n": 8,
+          "id": "SRR8",
+          "type": "yonelim"
+        },
+        {
+          "n": 9,
+          "id": "SRR9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "SRR10",
+          "type": "tuccar"
+        },
+        {
+          "n": 11,
+          "id": "SRR11",
+          "type": "yonelim"
+        },
+        {
+          "n": 12,
+          "id": "SRR12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "SRR13",
+          "type": "yonelim"
+        },
+        {
+          "n": 14,
+          "id": "SRR14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "SRR15",
+          "type": "yonelim"
+        },
+        {
+          "n": 16,
+          "id": "SRR16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "SRR17",
+          "type": "tuccar"
+        },
+        {
+          "n": 18,
+          "id": "SRR18",
+          "type": "yonelim"
+        },
+        {
+          "n": 19,
+          "id": "SRR19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "SRR20",
+          "type": "node"
+        }
+      ],
+      "from": "SR20"
+    },
+    "RRL": {
+      "code": "RRL",
+      "to": "KÖPRÜ_NODE",
+      "steps": 20,
+      "kind": "road",
+      "region": "R",
+      "biome": {
+        "tur": "yol",
+        "look": "%67 dağ yamacı (R2) + %33 nehir yolu (dere) (L1)",
+        "mix": {
+          "L": 33,
+          "R": 67
+        },
+        "levels": {
+          "L": 1,
+          "R": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRL1",
+          "type": "yonelim"
+        },
+        {
+          "n": 2,
+          "id": "RRL2",
+          "type": "tuccar"
+        },
+        {
+          "n": 3,
+          "id": "RRL3",
+          "type": "yonelim"
+        },
+        {
+          "n": 4,
+          "id": "RRL4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "RRL5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "RRL6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RRL7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "RRL8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "RRL9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "RRL10",
+          "type": "yonelim"
+        },
+        {
+          "n": 11,
+          "id": "RRL11",
+          "type": "tuccar"
+        },
+        {
+          "n": 12,
+          "id": "RRL12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "RRL13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "RRL14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "RRL15",
+          "type": "yonelim"
+        },
+        {
+          "n": 16,
+          "id": "RRL16",
+          "type": "yonelim"
+        },
+        {
+          "n": 17,
+          "id": "RRL17",
+          "type": "yonelim"
+        },
+        {
+          "n": 18,
+          "id": "RRL18",
+          "type": "tuccar"
+        },
+        {
+          "n": 19,
+          "id": "RRL19",
+          "type": "yonelim"
+        },
+        {
+          "n": 20,
+          "id": "RRL20",
+          "type": "node"
+        }
+      ],
+      "from": "RR20"
+    },
+    "RRS": {
+      "code": "RRS",
+      "to": "RRS20",
+      "steps": 20,
+      "kind": "road",
+      "region": "R",
+      "biome": {
+        "tur": "yol",
+        "look": "%67 dağ yamacı (R2) + %33 açık ova (S1)",
+        "mix": {
+          "S": 33,
+          "R": 67
+        },
+        "levels": {
+          "S": 1,
+          "R": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRS1",
+          "type": "yonelim"
+        },
+        {
+          "n": 2,
+          "id": "RRS2",
+          "type": "yonelim"
+        },
+        {
+          "n": 3,
+          "id": "RRS3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "RRS4",
+          "type": "tuccar"
+        },
+        {
+          "n": 5,
+          "id": "RRS5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "RRS6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RRS7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "RRS8",
+          "type": "tuccar"
+        },
+        {
+          "n": 9,
+          "id": "RRS9",
+          "type": "yonelim"
+        },
+        {
+          "n": 10,
+          "id": "RRS10",
+          "type": "yonelim"
+        },
+        {
+          "n": 11,
+          "id": "RRS11",
+          "type": "yonelim"
+        },
+        {
+          "n": 12,
+          "id": "RRS12",
+          "type": "yonelim"
+        },
+        {
+          "n": 13,
+          "id": "RRS13",
+          "type": "tuccar"
+        },
+        {
+          "n": 14,
+          "id": "RRS14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "RRS15",
+          "type": "plain"
+        },
+        {
+          "n": 16,
+          "id": "RRS16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "RRS17",
+          "type": "yonelim"
+        },
+        {
+          "n": 18,
+          "id": "RRS18",
+          "type": "yonelim"
+        },
+        {
+          "n": 19,
+          "id": "RRS19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "RRS20",
+          "type": "node"
+        }
+      ],
+      "from": "RR20"
+    },
+    "LLLL": {
+      "code": "LLLL",
+      "to": "LLLL25#",
+      "steps": 25,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 nehir ağzı, göl (L4)",
+        "mix": {
+          "L": 100
+        },
+        "levels": {
+          "L": 4
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LLLL1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "LLLL2",
+          "type": "tuccar"
+        },
+        {
+          "n": 3,
+          "id": "LLLL3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "LLLL4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "LLLL5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "LLLL6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "LLLL7",
+          "type": "tuccar"
+        },
+        {
+          "n": 8,
+          "id": "LLLL8",
+          "type": "yonelim"
+        },
+        {
+          "n": 9,
+          "id": "LLLL9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "LLLL10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "LLLL11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "LLLL12",
+          "type": "tuccar"
+        },
+        {
+          "n": 13,
+          "id": "LLLL13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "LLLL14",
+          "type": "yonelim"
+        },
+        {
+          "n": 15,
+          "id": "LLLL15",
+          "type": "plain"
+        },
+        {
+          "n": 16,
+          "id": "LLLL16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "LLLL17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "LLLL18",
+          "type": "plain"
+        },
+        {
+          "n": 19,
+          "id": "LLLL19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "LLLL20",
+          "type": "yonelim"
+        },
+        {
+          "n": 21,
+          "id": "LLLL21",
+          "type": "plain"
+        },
+        {
+          "n": 22,
+          "id": "LLLL22",
+          "type": "tuccar"
+        },
+        {
+          "n": 23,
+          "id": "LLLL23",
+          "type": "sans"
+        },
+        {
+          "n": 24,
+          "id": "LLLL24",
+          "type": "plain"
+        },
+        {
+          "n": 25,
+          "id": "LLLL25#",
+          "type": "end"
+        }
+      ],
+      "from": "LLL20"
+    },
+    "LLLS": {
+      "code": "LLLS",
+      "to": "SSSS25",
+      "steps": 20,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "%75 geniş nehir, vadi (L3) + %25 açık ova (S1)",
+        "mix": {
+          "L": 75,
+          "S": 25
+        },
+        "levels": {
+          "L": 3,
+          "S": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LLLS1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "LLLS2",
+          "type": "tuccar"
+        },
+        {
+          "n": 3,
+          "id": "LLLS3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "LLLS4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "LLLS5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "LLLS6",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "LLLS7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "LLLS8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "LLLS9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "LLLS10",
+          "type": "tuccar"
+        },
+        {
+          "n": 11,
+          "id": "LLLS11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "LLLS12",
+          "type": "yonelim"
+        },
+        {
+          "n": 13,
+          "id": "LLLS13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "LLLS14",
+          "type": "tuccar"
+        },
+        {
+          "n": 15,
+          "id": "LLLS15",
+          "type": "plain"
+        },
+        {
+          "n": 16,
+          "id": "LLLS16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "LLLS17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "LLLS18",
+          "type": "yonelim"
+        },
+        {
+          "n": 19,
+          "id": "LLLS19",
+          "type": "tuccar"
+        },
+        {
+          "n": 20,
+          "id": "LLLS20",
+          "type": "node"
+        }
+      ],
+      "from": "LLL20"
+    },
+    "SSSS": {
+      "code": "SSSS",
+      "to": "SSSS25",
+      "steps": 25,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 sık orman (S4)",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 4
+        }
+      },
+      "bridges_after_tile": [
+        12
+      ],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SSSS1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SSSS2",
+          "type": "tuccar"
+        },
+        {
+          "n": 3,
+          "id": "SSSS3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "SSSS4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "SSSS5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "SSSS6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "SSSS7",
+          "type": "tuccar"
+        },
+        {
+          "n": 8,
+          "id": "SSSS8",
+          "type": "yonelim"
+        },
+        {
+          "n": 9,
+          "id": "SSSS9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "SSSS10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "SSSS11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "SSSS12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "SSSS13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "SSSS14",
+          "type": "yonelim"
+        },
+        {
+          "n": 15,
+          "id": "SSSS15",
+          "type": "tuccar"
+        },
+        {
+          "n": 16,
+          "id": "SSSS16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "SSSS17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "SSSS18",
+          "type": "plain"
+        },
+        {
+          "n": 19,
+          "id": "SSSS19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "SSSS20",
+          "type": "yonelim"
+        },
+        {
+          "n": 21,
+          "id": "SSSS21",
+          "type": "tuccar"
+        },
+        {
+          "n": 22,
+          "id": "SSSS22",
+          "type": "plain"
+        },
+        {
+          "n": 23,
+          "id": "SSSS23",
+          "type": "sans"
+        },
+        {
+          "n": 24,
+          "id": "SSSS24",
+          "type": "plain"
+        },
+        {
+          "n": 25,
+          "id": "SSSS25",
+          "type": "node"
+        }
+      ],
+      "from": "SSS20"
+    },
+    "SSSL": {
+      "code": "SSSL",
+      "to": "SSSL25#",
+      "steps": 25,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "%75 orman (S3) + %25 nehir yolu (dere) (L1)",
+        "mix": {
+          "L": 25,
+          "S": 75
+        },
+        "levels": {
+          "L": 1,
+          "S": 3
+        }
+      },
+      "bridges_after_tile": [
+        12
+      ],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SSSL1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SSSL2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SSSL3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "SSSL4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "SSSL5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "SSSL6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "SSSL7",
+          "type": "tuccar"
+        },
+        {
+          "n": 8,
+          "id": "SSSL8",
+          "type": "yonelim"
+        },
+        {
+          "n": 9,
+          "id": "SSSL9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "SSSL10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "SSSL11",
+          "type": "tuccar"
+        },
+        {
+          "n": 12,
+          "id": "SSSL12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "SSSL13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "SSSL14",
+          "type": "yonelim"
+        },
+        {
+          "n": 15,
+          "id": "SSSL15",
+          "type": "tuccar"
+        },
+        {
+          "n": 16,
+          "id": "SSSL16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "SSSL17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "SSSL18",
+          "type": "plain"
+        },
+        {
+          "n": 19,
+          "id": "SSSL19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "SSSL20",
+          "type": "yonelim"
+        },
+        {
+          "n": 21,
+          "id": "SSSL21",
+          "type": "plain"
+        },
+        {
+          "n": 22,
+          "id": "SSSL22",
+          "type": "plain"
+        },
+        {
+          "n": 23,
+          "id": "SSSL23",
+          "type": "tuccar"
+        },
+        {
+          "n": 24,
+          "id": "SSSL24",
+          "type": "plain"
+        },
+        {
+          "n": 25,
+          "id": "SSSL25#",
+          "type": "end"
+        }
+      ],
+      "from": "SSSS25"
+    },
+    "SRRS": {
+      "code": "SRRS",
+      "to": "SRRS25",
+      "steps": 25,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "%50 seyrek orman (S2) + %50 dağ yamacı (R2)",
+        "mix": {
+          "S": 50,
+          "R": 50
+        },
+        "levels": {
+          "S": 2,
+          "R": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SRRS1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SRRS2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SRRS3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "SRRS4",
+          "type": "tuccar"
+        },
+        {
+          "n": 5,
+          "id": "SRRS5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "SRRS6",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "SRRS7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "SRRS8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "SRRS9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "SRRS10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "SRRS11",
+          "type": "tuccar"
+        },
+        {
+          "n": 12,
+          "id": "SRRS12",
+          "type": "yonelim"
+        },
+        {
+          "n": 13,
+          "id": "SRRS13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "SRRS14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "SRRS15",
+          "type": "tuccar"
+        },
+        {
+          "n": 16,
+          "id": "SRRS16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "SRRS17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "SRRS18",
+          "type": "yonelim"
+        },
+        {
+          "n": 19,
+          "id": "SRRS19",
+          "type": "tuccar"
+        },
+        {
+          "n": 20,
+          "id": "SRRS20",
+          "type": "plain"
+        },
+        {
+          "n": 21,
+          "id": "SRRS21",
+          "type": "plain"
+        },
+        {
+          "n": 22,
+          "id": "SRRS22",
+          "type": "plain"
+        },
+        {
+          "n": 23,
+          "id": "SRRS23",
+          "type": "sans"
+        },
+        {
+          "n": 24,
+          "id": "SRRS24",
+          "type": "yonelim"
+        },
+        {
+          "n": 25,
+          "id": "SRRS25",
+          "type": "node"
+        }
+      ],
+      "from": "SSSS25"
+    },
+    "RRSS": {
+      "code": "RRSS",
+      "to": "RRSS12",
+      "steps": 12,
+      "kind": "road",
+      "region": "R",
+      "biome": {
+        "tur": "yol",
+        "look": "%50 seyrek orman (S2) + %50 dağ yamacı (R2)",
+        "mix": {
+          "S": 50,
+          "R": 50
+        },
+        "levels": {
+          "S": 2,
+          "R": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRSS1",
+          "type": "tuccar"
+        },
+        {
+          "n": 2,
+          "id": "RRSS2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "RRSS3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "RRSS4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "RRSS5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "RRSS6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RRSS7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "RRSS8",
+          "type": "yonelim"
+        },
+        {
+          "n": 9,
+          "id": "RRSS9",
+          "type": "tuccar"
+        },
+        {
+          "n": 10,
+          "id": "RRSS10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "RRSS11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "RRSS12",
+          "type": "node"
+        }
+      ],
+      "from": "RRSD12"
+    },
+    "RRRL": {
+      "code": "RRRL",
+      "to": "RRRL25#",
+      "steps": 25,
+      "kind": "road",
+      "region": "R",
+      "biome": {
+        "tur": "yol",
+        "look": "%75 sarp dağ (R3) + %25 nehir yolu (dere) (L1)",
+        "mix": {
+          "L": 25,
+          "R": 75
+        },
+        "levels": {
+          "L": 1,
+          "R": 3
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRRL1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "RRRL2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "RRRL3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "RRRL4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "RRRL5",
+          "type": "tuccar"
+        },
+        {
+          "n": 6,
+          "id": "RRRL6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RRRL7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "RRRL8",
+          "type": "yonelim"
+        },
+        {
+          "n": 9,
+          "id": "RRRL9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "RRRL10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "RRRL11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "RRRL12",
+          "type": "tuccar"
+        },
+        {
+          "n": 13,
+          "id": "RRRL13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "RRRL14",
+          "type": "yonelim"
+        },
+        {
+          "n": 15,
+          "id": "RRRL15",
+          "type": "plain"
+        },
+        {
+          "n": 16,
+          "id": "RRRL16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "RRRL17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "RRRL18",
+          "type": "tuccar"
+        },
+        {
+          "n": 19,
+          "id": "RRRL19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "RRRL20",
+          "type": "yonelim"
+        },
+        {
+          "n": 21,
+          "id": "RRRL21",
+          "type": "plain"
+        },
+        {
+          "n": 22,
+          "id": "RRRL22",
+          "type": "plain"
+        },
+        {
+          "n": 23,
+          "id": "RRRL23",
+          "type": "sans"
+        },
+        {
+          "n": 24,
+          "id": "RRRL24",
+          "type": "tuccar"
+        },
+        {
+          "n": 25,
+          "id": "RRRL25#",
+          "type": "end"
+        }
+      ],
+      "from": "RRR12"
+    },
+    "RRRR": {
+      "code": "RRRR",
+      "to": "RRRR25#",
+      "steps": 25,
+      "kind": "road",
+      "region": "R",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 zirve, engebe (R4)",
+        "mix": {
+          "R": 100
+        },
+        "levels": {
+          "R": 4
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRRR1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "RRRR2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "RRRR3",
+          "type": "tuccar"
+        },
+        {
+          "n": 4,
+          "id": "RRRR4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "RRRR5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "RRRR6",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "RRRR7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "RRRR8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "RRRR9",
+          "type": "tuccar"
+        },
+        {
+          "n": 10,
+          "id": "RRRR10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "RRRR11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "RRRR12",
+          "type": "yonelim"
+        },
+        {
+          "n": 13,
+          "id": "RRRR13",
+          "type": "sans"
+        },
+        {
+          "n": 14,
+          "id": "RRRR14",
+          "type": "plain"
+        },
+        {
+          "n": 15,
+          "id": "RRRR15",
+          "type": "tuccar"
+        },
+        {
+          "n": 16,
+          "id": "RRRR16",
+          "type": "plain"
+        },
+        {
+          "n": 17,
+          "id": "RRRR17",
+          "type": "sans"
+        },
+        {
+          "n": 18,
+          "id": "RRRR18",
+          "type": "yonelim"
+        },
+        {
+          "n": 19,
+          "id": "RRRR19",
+          "type": "sans"
+        },
+        {
+          "n": 20,
+          "id": "RRRR20",
+          "type": "plain"
+        },
+        {
+          "n": 21,
+          "id": "RRRR21",
+          "type": "plain"
+        },
+        {
+          "n": 22,
+          "id": "RRRR22",
+          "type": "tuccar"
+        },
+        {
+          "n": 23,
+          "id": "RRRR23",
+          "type": "sans"
+        },
+        {
+          "n": 24,
+          "id": "RRRR24",
+          "type": "yonelim"
+        },
+        {
+          "n": 25,
+          "id": "RRRR25#",
+          "type": "end"
+        }
+      ],
+      "from": "RRR12"
+    },
+    "RSD": {
+      "code": "RSD",
+      "to": "RS20",
+      "steps": 12,
+      "kind": "mountain",
+      "region": "R",
+      "biome": {
+        "tur": "dağ geçidi",
+        "look": "sarp dağ geçidi, kayalık; 12 adım, kutularda sembol yok",
+        "mix": {
+          "R": 100
+        },
+        "levels": {
+          "R": 3
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RSD1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "RSD2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "RSD3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "RSD4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "RSD5",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "RSD6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RSD7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "RSD8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "RSD9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "RSD10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "RSD11",
+          "type": "plain"
+        },
+        {
+          "n": 12,
+          "id": "RSD12",
+          "type": "node"
+        }
+      ],
+      "from": "SR20"
+    },
+    "RRR": {
+      "code": "RRR",
+      "to": "RRR12",
+      "steps": 12,
+      "kind": "mountain",
+      "region": "R",
+      "biome": {
+        "tur": "dağ geçidi",
+        "look": "sarp dağ geçidi, kayalık; 12 adım, kutularda sembol yok",
+        "mix": {
+          "R": 100
+        },
+        "levels": {
+          "R": 3
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRR1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "RRR2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "RRR3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "RRR4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "RRR5",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "RRR6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RRR7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "RRR8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "RRR9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "RRR10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "RRR11",
+          "type": "plain"
+        },
+        {
+          "n": 12,
+          "id": "RRR12",
+          "type": "node"
+        }
+      ],
+      "from": "RR20"
+    },
+    "RRSD": {
+      "code": "RRSD",
+      "to": "RRSD12",
+      "steps": 12,
+      "kind": "mountain",
+      "region": "R",
+      "biome": {
+        "tur": "dağ geçidi",
+        "look": "sarp dağ geçidi, kayalık; 12 adım, kutularda sembol yok",
+        "mix": {
+          "R": 100
+        },
+        "levels": {
+          "R": 3
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRSD1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "RRSD2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "RRSD3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "RRSD4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "RRSD5",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "RRSD6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RRSD7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "RRSD8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "RRSD9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "RRSD10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "RRSD11",
+          "type": "plain"
+        },
+        {
+          "n": 12,
+          "id": "RRSD12",
+          "type": "node"
+        }
+      ],
+      "from": "RRS20"
+    },
+    "LLK": {
+      "code": "LLK",
+      "to": "LLK12",
+      "steps": 12,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "Ahırkapı'dan tepeye tırmanan eski kale yolu (L2)",
+        "mix": {
+          "L": 100
+        },
+        "levels": {
+          "L": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LLK1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "LLK2",
+          "type": "yonelim"
+        },
+        {
+          "n": 3,
+          "id": "LLK3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "LLK4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "LLK5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "LLK6",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "LLK7",
+          "type": "tuccar"
+        },
+        {
+          "n": 8,
+          "id": "LLK8",
+          "type": "sans"
+        },
+        {
+          "n": 9,
+          "id": "LLK9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "LLK10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "LLK11",
+          "type": "yonelim"
+        },
+        {
+          "n": 12,
+          "id": "LLK12",
+          "type": "node"
+        }
+      ],
+      "from": "SR20"
+    },
+    "LLKS": {
+      "code": "LLKS",
+      "to": "SSS20",
+      "steps": 8,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "Kaleden ormana inen dar patika (S2)",
+        "mix": {
+          "L": 30,
+          "S": 70
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LLKS1",
+          "type": "sans"
+        },
+        {
+          "n": 2,
+          "id": "LLKS2",
+          "type": "yonelim"
+        },
+        {
+          "n": 3,
+          "id": "LLKS3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "LLKS4",
+          "type": "sans"
+        },
+        {
+          "n": 5,
+          "id": "LLKS5",
+          "type": "tuccar"
+        },
+        {
+          "n": 6,
+          "id": "LLKS6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "LLKS7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "LLKS8",
+          "type": "node"
+        }
+      ],
+      "from": "LLK12"
+    },
+    "SL": {
+      "code": "SL",
+      "to": "SL8",
+      "steps": 8,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "Çınar ardından ova içinden terk edilmiş köye (S1)",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SL1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SL2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SL3",
+          "type": "yonelim"
+        },
+        {
+          "n": 4,
+          "id": "SL4",
+          "type": "tuccar"
+        },
+        {
+          "n": 5,
+          "id": "SL5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "SL6",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "SL7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "SL8",
+          "type": "node"
+        }
+      ],
+      "from": "S10"
+    },
+    "SLL": {
+      "code": "SLL",
+      "to": "LL20",
+      "steps": 8,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "Terk edilmiş köyden dere boyuna, değirmene (L1)",
+        "mix": {
+          "S": 40,
+          "L": 60
+        },
+        "levels": {
+          "L": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SLL1",
+          "type": "yonelim"
+        },
+        {
+          "n": 2,
+          "id": "SLL2",
+          "type": "tuccar"
+        },
+        {
+          "n": 3,
+          "id": "SLL3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "SLL4",
+          "type": "sans"
+        },
+        {
+          "n": 5,
+          "id": "SLL5",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "SLL6",
+          "type": "sans"
+        },
+        {
+          "n": 7,
+          "id": "SLL7",
+          "type": "yonelim"
+        },
+        {
+          "n": 8,
+          "id": "SLL8",
+          "type": "node"
+        }
+      ],
+      "from": "SL8"
+    },
+    "SSR": {
+      "code": "SSR",
+      "to": "SR20",
+      "steps": 6,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "şehir sokağı",
+        "look": "Mibo sokağı: iki yanı ev, dükkân ve avlu",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SSR1",
+          "type": "sans"
+        },
+        {
+          "n": 2,
+          "id": "SSR2",
+          "type": "tuccar"
+        },
+        {
+          "n": 3,
+          "id": "SSR3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "SSR4",
+          "type": "sans"
+        },
+        {
+          "n": 5,
+          "id": "SSR5",
+          "type": "yonelim"
+        },
+        {
+          "n": 6,
+          "id": "SSR6",
+          "type": "node"
+        }
+      ],
+      "from": "SS20",
+      "sokak": true
+    },
+    "RRSR": {
+      "code": "RRSR",
+      "to": "RRR12",
+      "steps": 10,
+      "kind": "mountain",
+      "region": "R",
+      "biome": {
+        "tur": "dağ geçidi",
+        "look": "yüksek geçitten Aşıt'a inen sarp patika; kutularda sembol yok",
+        "mix": {
+          "R": 100
+        },
+        "levels": {
+          "R": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRSR1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "RRSR2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "RRSR3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "RRSR4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "RRSR5",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "RRSR6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RRSR7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "RRSR8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "RRSR9",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "RRSR10",
+          "type": "node"
+        }
+      ],
+      "from": "RRSD12"
+    },
+    "SRRD": {
+      "code": "SRRD",
+      "to": "SRRD7",
+      "steps": 7,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "Handan köprüye inen zikzaklı, ıssız yol; kapkaççıların yeri (S2)",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SRRD1",
+          "type": "sans"
+        },
+        {
+          "n": 2,
+          "id": "SRRD2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "SRRD3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "SRRD4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SRRD5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "SRRD6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "SRRD7",
+          "type": "node"
+        }
+      ],
+      "from": "SRRS25"
+    },
+    "RRSY": {
+      "code": "RRSY",
+      "to": "RRSS25#",
+      "steps": 13,
+      "kind": "road",
+      "region": "R",
+      "biome": {
+        "tur": "yol",
+        "look": "%50 seyrek orman (S2) + %50 dağ yamacı (R2)",
+        "mix": {
+          "S": 50,
+          "R": 50
+        },
+        "levels": {
+          "S": 2,
+          "R": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRSS13",
+          "type": "tuccar"
+        },
+        {
+          "n": 2,
+          "id": "RRSS14",
+          "type": "yonelim"
+        },
+        {
+          "n": 3,
+          "id": "RRSS15",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "RRSS16",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "RRSS17",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "RRSS18",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "RRSS19",
+          "type": "tuccar"
+        },
+        {
+          "n": 8,
+          "id": "RRSS20",
+          "type": "yonelim"
+        },
+        {
+          "n": 9,
+          "id": "RRSS21",
+          "type": "plain"
+        },
+        {
+          "n": 10,
+          "id": "RRSS22",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "RRSS23",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "RRSS24",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "RRSS25#",
+          "type": "end"
+        }
+      ],
+      "from": "RRSS12"
+    },
+    "SRRK": {
+      "code": "SRRK",
+      "to": "KÖPRÜ_NODE",
+      "steps": 7,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "Handan köprüye inen zikzaklı, ıssız yol; kapkaççıların yeri (S2)",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SRRD8",
+          "type": "sans"
+        },
+        {
+          "n": 2,
+          "id": "SRRD9",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "SRRD10",
+          "type": "tuccar"
+        },
+        {
+          "n": 4,
+          "id": "SRRD11",
+          "type": "sans"
+        },
+        {
+          "n": 5,
+          "id": "SRRD12",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "SRRD13",
+          "type": "sans"
+        },
+        {
+          "n": 7,
+          "id": "SRRD14",
+          "type": "node"
+        }
+      ],
+      "from": "SRRD7"
+    },
+    "RRSU": {
+      "code": "RRSU",
+      "to": "SRRD7",
+      "steps": 16,
+      "kind": "road",
+      "region": "R",
+      "shape": "zigzag",
+      "biome": {
+        "tur": "yol",
+        "look": "Uçurum tepeleri: kayalık sırtlarda U ve ters U çizen dar patika (R2)",
+        "mix": {
+          "R": 100
+        },
+        "levels": {
+          "R": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "RRSU1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "RRSU2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "RRSU3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "RRSU4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "RRSU5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "RRSU6",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "RRSU7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "RRSU8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "RRSU9",
+          "type": "sans"
+        },
+        {
+          "n": 10,
+          "id": "RRSU10",
+          "type": "plain"
+        },
+        {
+          "n": 11,
+          "id": "RRSU11",
+          "type": "sans"
+        },
+        {
+          "n": 12,
+          "id": "RRSU12",
+          "type": "plain"
+        },
+        {
+          "n": 13,
+          "id": "RRSU13",
+          "type": "plain"
+        },
+        {
+          "n": 14,
+          "id": "RRSU14",
+          "type": "sans"
+        },
+        {
+          "n": 15,
+          "id": "RRSU15",
+          "type": "plain"
+        },
+        {
+          "n": 16,
+          "id": "RRSU16",
+          "type": "node"
+        }
+      ],
+      "from": "RRSS12"
+    },
+    "LSK": {
+      "code": "LSK",
+      "to": "LSK8",
+      "steps": 8,
+      "kind": "road",
+      "region": "L",
+      "sokak": true,
+      "biome": {
+        "tur": "şehir sokağı",
+        "look": "Mibo sokağı: Değirmen'den Ormankapı'ya dere boyu",
+        "mix": {
+          "L": 100
+        },
+        "levels": {
+          "L": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LSK1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "LSK2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "LSK3",
+          "type": "tuccar"
+        },
+        {
+          "n": 4,
+          "id": "LSK4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "LSK5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "LSK6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "LSK7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "LSK8",
+          "type": "node"
+        }
+      ],
+      "from": "LL20"
+    },
+    "LLKH": {
+      "code": "LLKH",
+      "to": "SRRS25",
+      "steps": 9,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "Kaleden Çapraz Hanı’na inen eski asker yolu (L2)",
+        "mix": {
+          "L": 100
+        },
+        "levels": {
+          "L": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LLKH1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "LLKH2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "LLKH3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "LLKH4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "LLKH5",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "LLKH6",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "LLKH7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "LLKH8",
+          "type": "tuccar"
+        },
+        {
+          "n": 9,
+          "id": "LLKH9",
+          "type": "node"
+        }
+      ],
+      "from": "LLK12"
+    },
+    "SMD": {
+      "code": "SMD",
+      "to": "MEYDAN",
+      "steps": 8,
+      "kind": "road",
+      "region": "S",
+      "sokak": true,
+      "ic": true,
+      "biome": {
+        "tur": "şehir içi",
+        "look": "Değirmencilerin dar aralığı: un çuvalları, çamaşır ipleri, çocuklar",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SMD1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SMD2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "SMD3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "SMD4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SMD5",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "SMD6",
+          "type": "tuccar"
+        },
+        {
+          "n": 7,
+          "id": "SMD7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "SMD8",
+          "type": "node"
+        }
+      ],
+      "from": "LL20"
+    },
+    "SMC": {
+      "code": "SMC",
+      "to": "MEYDAN",
+      "steps": 6,
+      "kind": "road",
+      "region": "S",
+      "sokak": true,
+      "ic": true,
+      "biome": {
+        "tur": "şehir içi",
+        "look": "Çarşı İçi: tezgâhlar, bağıran satıcılar, kalabalık",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SMC1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SMC2",
+          "type": "tuccar"
+        },
+        {
+          "n": 3,
+          "id": "SMC3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "SMC4",
+          "type": "sans"
+        },
+        {
+          "n": 5,
+          "id": "SMC5",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "SMC6",
+          "type": "node"
+        }
+      ],
+      "from": "SS20"
+    },
+    "SMA": {
+      "code": "SMA",
+      "to": "MEYDAN",
+      "steps": 8,
+      "kind": "road",
+      "region": "S",
+      "sokak": true,
+      "ic": true,
+      "biome": {
+        "tur": "şehir içi",
+        "look": "Nalbantlar Arastası: örs sesleri, at kokusu, işçiler",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SMA1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SMA2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "SMA3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "SMA4",
+          "type": "sans"
+        },
+        {
+          "n": 5,
+          "id": "SMA5",
+          "type": "tuccar"
+        },
+        {
+          "n": 6,
+          "id": "SMA6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "SMA7",
+          "type": "plain"
+        },
+        {
+          "n": 8,
+          "id": "SMA8",
+          "type": "node"
+        }
+      ],
+      "from": "SR20"
+    },
+    "SMO": {
+      "code": "SMO",
+      "to": "MEYDAN",
+      "steps": 7,
+      "kind": "road",
+      "region": "S",
+      "sokak": true,
+      "ic": true,
+      "biome": {
+        "tur": "şehir içi",
+        "look": "Kereste Arası: talaş, marangozlar, yanık reçine kokusu",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SMO1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SMO2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "SMO3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "SMO4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SMO5",
+          "type": "tuccar"
+        },
+        {
+          "n": 6,
+          "id": "SMO6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "SMO7",
+          "type": "node"
+        }
+      ],
+      "from": "SSS20"
+    },
+    "LSKO": {
+      "code": "LSKO",
+      "to": "SSS20",
+      "steps": 4,
+      "kind": "road",
+      "region": "L",
+      "sokak": true,
+      "biome": {
+        "tur": "şehir sokağı",
+        "look": "Mibo sokağı: Değirmen'den Ormankapı'ya dere boyu",
+        "mix": {
+          "L": 100
+        },
+        "levels": {
+          "L": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LSK9",
+          "type": "tuccar"
+        },
+        {
+          "n": 2,
+          "id": "LSK10",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "LSK11",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "LSK12",
+          "type": "node"
+        }
+      ],
+      "from": "LSK8"
+    },
+    "LLSF": {
+      "code": "LLSF",
+      "to": "SS20",
+      "steps": 8,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "şehir sokağı",
+        "look": "Mibo sokağı: iki yanı ev, dükkân ve avlu",
+        "mix": {
+          "L": 67,
+          "S": 33
+        },
+        "levels": {
+          "L": 2,
+          "S": 1
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "LLS13",
+          "type": "yonelim"
+        },
+        {
+          "n": 2,
+          "id": "LLS14",
+          "type": "yonelim"
+        },
+        {
+          "n": 3,
+          "id": "LLS15",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "LLS16",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "LLS17",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "LLS18",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "LLS19",
+          "type": "tuccar"
+        },
+        {
+          "n": 8,
+          "id": "LLS20",
+          "type": "node"
+        }
+      ],
+      "from": "LLS12",
+      "sokak": true
+    },
+    "SMK": {
+      "code": "SMK",
+      "to": "LSK8",
+      "steps": 5,
+      "kind": "road",
+      "region": "S",
+      "sokak": true,
+      "ic": true,
+      "hoop": "mimar_selim_1",
+      "biome": {
+        "tur": "şehir içi",
+        "look": "Yeni açılmış sokak: taze kaldırım, iskeleler, ustalar",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SMK1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SMK2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "SMK3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "SMK4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SMK5",
+          "type": "node"
+        }
+      ],
+      "from": "MEYDAN"
+    },
+    "SMF": {
+      "code": "SMF",
+      "to": "LLS12",
+      "steps": 6,
+      "kind": "road",
+      "region": "S",
+      "sokak": true,
+      "ic": true,
+      "hoop": "mimar_selim_1",
+      "biome": {
+        "tur": "şehir içi",
+        "look": "Yeni açılmış sokak: fırın dumanı, çırak koşuşturması",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SMF1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SMF2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "SMF3",
+          "type": "tuccar"
+        },
+        {
+          "n": 4,
+          "id": "SMF4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SMF5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "SMF6",
+          "type": "node"
+        }
+      ],
+      "from": "MEYDAN"
+    }
+  },
+  "links": [],
+  "splits": [
+    {
+      "code": "RRSS",
+      "at": 12,
+      "newCode": "RRSY",
+      "node": "RRSS12"
+    },
+    {
+      "code": "SRRD",
+      "at": 7,
+      "newCode": "SRRK",
+      "node": "SRRD7"
+    },
+    {
+      "code": "LSK",
+      "at": 8,
+      "newCode": "LSKO",
+      "node": "LSK8"
+    },
+    {
+      "code": "LLS",
+      "at": 12,
+      "newCode": "LLSF",
+      "node": "LLS12"
+    }
+  ],
+  "rerouted": [
+    {
+      "code": "LLK",
+      "oldFrom": "LL20",
+      "to": "LLK12"
+    }
+  ],
+  "dekor": [
+    {
+      "tur": "orman",
+      "ad": "Kocaağaç Ormanı",
+      "gorunur": [
+        "SSS20",
+        "LLK12",
+        "SR20"
+      ],
+      "halka": [
+        "SSS20",
+        "LLK12",
+        "SR20"
+      ]
+    },
+    {
+      "tur": "orman",
+      "ad": "Kocaağaç Ormanı (kuzey)",
+      "gorunur": [
+        "SSS20",
+        "SSSS25",
+        "SRRS25",
+        "LLK12"
+      ],
+      "halka": [
+        "SSS20",
+        "SSSS25",
+        "SRRS25",
+        "LLK12"
+      ]
+    },
+    {
+      "tur": "deniz",
+      "ad": "Şile Denizi",
+      "gorunur": [
+        "LLL20",
+        "LLLL25#"
+      ],
+      "nokta": [
+        [
+          -66,
+          380
+        ],
+        [
+          10,
+          395
+        ],
+        [
+          -5,
+          450
+        ],
+        [
+          5,
+          520
+        ],
+        [
+          -8,
+          590
+        ],
+        [
+          8,
+          660
+        ],
+        [
+          -66,
+          680
+        ]
+      ]
+    }
+  ]
+}

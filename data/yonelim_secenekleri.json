@@ -1,0 +1,25 @@
+{
+  "aciklama": "Yönelime özel kart seçenekleri (FAZ 7, Claude önerdi, kullanıcı onayladı). Bar o tarafta en az 6 birimdeyse kartta 'Y' seçeneği olarak çıkar. Etkiler kart etkileriyle aynı dilde.",
+  "desteler": {
+    "1": {
+      "Kurt": { "etiket": "Göz dağı ver, istediğini al", "metin": "Korkup çekildi: +1 Güç, +1 Eşya, -1 İtibar, +1 Kurt", "etkiler": [{ "kaynak": "Güç", "delta": 1 }, { "kaynak": "Eşya", "delta": 1 }, { "kaynak": "İtibar", "delta": -1 }, { "kaynak": "Kurt", "delta": 1 }] },
+      "Alageyik": { "etiket": "Derdini dinle, elini uzat", "metin": "Yükü hafifledi, sana dua etti: +2 İtibar, -1 Enerji, +1 Alageyik", "etkiler": [{ "kaynak": "İtibar", "delta": 2 }, { "islem": "enerji", "delta": -1 }, { "kaynak": "Alageyik", "delta": 1 }] }
+    },
+    "2": {
+      "Kurt": { "etiket": "Fırsatı kimseye bırakma", "metin": "Hepsini sen aldın: +1 Güç, +1 Bilgi, -1 İtibar, +1 Kurt", "etkiler": [{ "kaynak": "Güç", "delta": 1 }, { "kaynak": "Bilgi", "delta": 1 }, { "kaynak": "İtibar", "delta": -1 }, { "kaynak": "Kurt", "delta": 1 }] },
+      "Alageyik": { "etiket": "Fırsatı yol arkadaşlarıyla paylaş", "metin": "Paylaştıkça çoğaldı: +1 İtibar, +1 İrade, +1 Alageyik", "etkiler": [{ "kaynak": "İtibar", "delta": 1 }, { "kaynak": "İrade", "delta": 1 }, { "kaynak": "Alageyik", "delta": 1 }] }
+    },
+    "3": {
+      "Kurt": { "etiket": "Dişini sık, kimseye minnet etme", "metin": "Talihsizliği sırtladın, yoruldun ama kaybetmedin: -1 Enerji, +1 Kurt", "etkiler": [{ "islem": "enerji", "delta": -1 }, { "kaynak": "Kurt", "delta": 1 }] },
+      "Alageyik": { "etiket": "Sakin kal, yardım iste", "metin": "Yoldan geçen biri el verdi: -1 Enerji, +1 İrade, +1 Alageyik", "etkiler": [{ "islem": "enerji", "delta": -1 }, { "kaynak": "İrade", "delta": 1 }, { "kaynak": "Alageyik", "delta": 1 }] }
+    },
+    "4": {
+      "Kurt": { "etiket": "Kendi çıkarını seç", "metin": "Vicdan sustu, kol güçlendi: +2 Güç, -1 İrade, +1 Kurt", "etkiler": [{ "kaynak": "Güç", "delta": 2 }, { "kaynak": "İrade", "delta": -1 }, { "kaynak": "Kurt", "delta": 1 }] },
+      "Alageyik": { "etiket": "Vicdanını dinle", "metin": "Zor olanı seçtin: +2 İrade, -1 Güç, +1 Alageyik", "etkiler": [{ "kaynak": "İrade", "delta": 2 }, { "kaynak": "Güç", "delta": -1 }, { "kaynak": "Alageyik", "delta": 1 }] }
+    },
+    "5": {
+      "Kurt": { "etiket": "Avcı gibi sez, üstüne git", "metin": "Sırrı zorla söktün: +2 Bilgi, -1 Enerji, +1 Kurt", "etkiler": [{ "kaynak": "Bilgi", "delta": 2 }, { "islem": "enerji", "delta": -1 }, { "kaynak": "Kurt", "delta": 1 }] },
+      "Alageyik": { "etiket": "Saygıyla yaklaş, bekle", "metin": "Kendini sana açtı: +1 Bilgi, +1 İrade, +1 Alageyik", "etkiler": [{ "kaynak": "Bilgi", "delta": 1 }, { "kaynak": "İrade", "delta": 1 }, { "kaynak": "Alageyik", "delta": 1 }] }
+    }
+  }
+}

@@ -1,0 +1,831 @@
+{
+  "aciklama": "BUDALA eşya kataloğu (FAZ 5). tur: tuketim=kullanınca biter, birkez=etkisi bir kez, eşya kalır, kalici=bohçada durdukça işler, gorev=belli yerde kullanılır, takas=tüccar malı. bulunma: kartlardaki adsız '+1 Eşya' çekilişindeki ağırlık (0 = rastgele bulunmaz). kullan.etkiler kart etkileriyle aynı dildedir. fiyat: seviye 3 tüccarda alış bedeli (seviye 4 +1, 5 +2; Alageyik indirimi düşer). nadirlik: 1 her tüccarda, 2 seviye 4+, 3 yalnız seviye 5 (Büyük Kasaba). satis: tüccara satınca alınan.",
+  "esyalar": [
+    {
+      "id": "erzak",
+      "ad": "Erzak",
+      "yuk": 1,
+      "tur": "tuketim",
+      "aciklama": "Kuru ekmek, peynir, bir avuç kuru üzüm: +2 Enerji.",
+      "kullan": {
+        "fiil": "Ye",
+        "etkiler": [
+          {
+            "islem": "enerji",
+            "delta": 2
+          }
+        ]
+      },
+      "bulunma": 30,
+      "fiyat": {
+        "kaynak": "İrade",
+        "miktar": 1
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "İrade",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "sifali_ot",
+      "ad": "Şifalı Ot",
+      "yuk": 1,
+      "tur": "tuketim",
+      "aciklama": "Yol kenarından toplanmış kekik ve adaçayı.",
+      "kullan": {
+        "fiil": "Demle",
+        "etkiler": [
+          {
+            "kaynak": "Güç",
+            "delta": 1
+          },
+          {
+            "kaynak": "İrade",
+            "delta": 1
+          }
+        ]
+      },
+      "bulunma": 8,
+      "fiyat": {
+        "kaynak": "Bilgi",
+        "miktar": 1
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "Bilgi",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "sifa_iksiri",
+      "ad": "Şifa İksiri",
+      "yuk": 1,
+      "tur": "tuketim",
+      "aciklama": "Koyu renkli, acı kokulu küçük bir şişe.",
+      "kullan": {
+        "fiil": "İç",
+        "etkiler": [
+          {
+            "kaynak": "Güç",
+            "delta": 3
+          }
+        ]
+      },
+      "bulunma": 2,
+      "fiyat": {
+        "kaynak": "İrade",
+        "miktar": 3
+      },
+      "nadirlik": 2,
+      "satis": {
+        "kaynak": "İrade",
+        "miktar": 2
+      }
+    },
+    {
+      "id": "su_matarasi",
+      "ad": "Su Matarası",
+      "yuk": 1,
+      "tur": "tuketim",
+      "aciklama": "Serin su; yorgun bacaklara can verir: +1 Enerji, sonraki zara +1.",
+      "kullan": {
+        "fiil": "İç",
+        "etkiler": [
+          {
+            "islem": "enerji",
+            "delta": 1
+          },
+          {
+            "islem": "hareket_zari_bonus",
+            "delta": 1,
+            "tur": 1
+          }
+        ]
+      },
+      "bulunma": 8,
+      "fiyat": {
+        "kaynak": "Güç",
+        "miktar": 1
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "Güç",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "bal_kavanozu",
+      "ad": "Bal Kavanozu",
+      "yuk": 1,
+      "tur": "tuketim",
+      "aciklama": "Yaylanın balı; ikram edene kapılar açılır.",
+      "kullan": {
+        "fiil": "İkram et",
+        "etkiler": [
+          {
+            "kaynak": "İtibar",
+            "delta": 2
+          }
+        ]
+      },
+      "bulunma": 4,
+      "fiyat": {
+        "kaynak": "İrade",
+        "miktar": 2
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "İrade",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "mum",
+      "ad": "Mum",
+      "yuk": 1,
+      "tur": "tuketim",
+      "aciklama": "Gece okumaya, karanlıkta düşünmeye.",
+      "kullan": {
+        "fiil": "Yak",
+        "etkiler": [
+          {
+            "kaynak": "Bilgi",
+            "delta": 1
+          },
+          {
+            "kaynak": "İrade",
+            "delta": 1
+          }
+        ]
+      },
+      "bulunma": 5,
+      "fiyat": {
+        "kaynak": "Güç",
+        "miktar": 1
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "Güç",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "harita",
+      "ad": "Harita",
+      "yuk": 1,
+      "tur": "tuketim",
+      "aciklama": "Eksik ama dürüst bir yol haritası. Bohçada durdukça bir kutu fazla görürsün; açınca 2 yol açılır.",
+      "pasif": {
+        "sis_pencere": 1
+      },
+      "kullan": {
+        "fiil": "Aç",
+        "etkiler": [
+          {
+            "islem": "bolge_goster",
+            "adet": 2
+          }
+        ]
+      },
+      "bulunma": 4,
+      "fiyat": {
+        "kaynak": "İtibar",
+        "miktar": 2
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "İtibar",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "kemik_zar",
+      "ad": "Kemik Zar",
+      "yuk": 1,
+      "tur": "tuketim",
+      "aciklama": "Yaşlı bir falcının zarı; bir kez senin istediğini söyler.",
+      "kullan": {
+        "fiil": "At",
+        "etkiler": [
+          {
+            "islem": "sonraki_kader_zarini_sec",
+            "adet": 1
+          }
+        ]
+      },
+      "bulunma": 3,
+      "fiyat": {
+        "kaynak": "Bilgi",
+        "miktar": 3
+      },
+      "nadirlik": 2,
+      "satis": {
+        "kaynak": "Bilgi",
+        "miktar": 2
+      }
+    },
+    {
+      "id": "nazar_boncugu",
+      "ad": "Nazar Boncuğu",
+      "yuk": 1,
+      "tur": "tuketim",
+      "aciklama": "Kötü bakışı üstüne alır, sonra çatlar.",
+      "kullan": {
+        "fiil": "Tak",
+        "etkiler": [
+          {
+            "islem": "sonraki_talihsizlik_yok_say"
+          }
+        ]
+      },
+      "bulunma": 4,
+      "fiyat": {
+        "kaynak": "İtibar",
+        "miktar": 2
+      },
+      "nadirlik": 2,
+      "satis": {
+        "kaynak": "İtibar",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "kucuk_sandik",
+      "ad": "Küçük Sandık",
+      "yuk": 3,
+      "tur": "tuketim",
+      "aciklama": "Ağır, kilidi paslı. İçinde ne var?",
+      "kullan": {
+        "fiil": "Aç",
+        "etkiler": [
+          {
+            "islem": "esya_bul",
+            "adet": 2
+          }
+        ]
+      },
+      "bulunma": 4,
+      "fiyat": {
+        "kaynak": "Güç",
+        "miktar": 3
+      },
+      "nadirlik": 2,
+      "satis": {
+        "kaynak": "Güç",
+        "miktar": 2
+      }
+    },
+    {
+      "id": "kitap",
+      "ad": "Kitap",
+      "yuk": 2,
+      "tur": "birkez",
+      "aciklama": "Yıpranmış bir yol kitabı.",
+      "kullan": {
+        "fiil": "Oku",
+        "etkiler": [
+          {
+            "kaynak": "Bilgi",
+            "delta": 2
+          },
+          {
+            "islem": "defter",
+            "kayit": "Eski Kitap İzi"
+          }
+        ]
+      },
+      "bulunma": 3,
+      "fiyat": {
+        "kaynak": "İrade",
+        "miktar": 2
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "İrade",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "eski_kitap",
+      "ad": "Eski Kitap",
+      "yuk": 2,
+      "tur": "birkez",
+      "aciklama": "Mühürlü sayfaları olan kadim bir cilt.",
+      "kullan": {
+        "fiil": "Oku",
+        "etkiler": [
+          {
+            "kaynak": "Bilgi",
+            "delta": 3
+          },
+          {
+            "islem": "defter",
+            "kayit": "Eski Kitap İzi"
+          }
+        ]
+      },
+      "bulunma": 1,
+      "fiyat": {
+        "kaynak": "İtibar",
+        "miktar": 4
+      },
+      "nadirlik": 3,
+      "satis": {
+        "kaynak": "İtibar",
+        "miktar": 3
+      }
+    },
+    {
+      "id": "tas_tablet",
+      "ad": "Taş Tablet",
+      "yuk": 3,
+      "tur": "birkez",
+      "aciklama": "Üzerinde unutulmuş bir dilde yazı.",
+      "kullan": {
+        "fiil": "Çöz",
+        "etkiler": [
+          {
+            "kaynak": "Bilgi",
+            "delta": 3
+          },
+          {
+            "islem": "defter",
+            "kayit": "Kadim Yazıt İzi"
+          }
+        ]
+      },
+      "bulunma": 1,
+      "fiyat": {
+        "kaynak": "Bilgi",
+        "miktar": 4
+      },
+      "nadirlik": 3,
+      "satis": {
+        "kaynak": "Bilgi",
+        "miktar": 3
+      }
+    },
+    {
+      "id": "eski_yolcu_yadigari",
+      "ad": "Eski Yolcu Yadigârı",
+      "yuk": 1,
+      "tur": "birkez",
+      "aciklama": "Senden önce bu yolu yürüyen birinden kalma.",
+      "kullan": {
+        "fiil": "Hatırla",
+        "etkiler": [
+          {
+            "kaynak": "İrade",
+            "delta": 1
+          },
+          {
+            "kaynak": "Alageyik",
+            "delta": 1
+          }
+        ]
+      },
+      "bulunma": 0
+    },
+    {
+      "id": "kurt_disi_kolye",
+      "ad": "Kurt Dişi Kolye",
+      "yuk": 1,
+      "tur": "birkez",
+      "aciklama": "Avcıların taktığı, sahibine yalnızlığı hatırlatan kolye.",
+      "kullan": {
+        "fiil": "Tak",
+        "etkiler": [
+          {
+            "kaynak": "İrade",
+            "delta": 1
+          },
+          {
+            "kaynak": "Kurt",
+            "delta": 1
+          }
+        ]
+      },
+      "bulunma": 2,
+      "fiyat": {
+        "kaynak": "Güç",
+        "miktar": 3
+      },
+      "nadirlik": 2,
+      "satis": {
+        "kaynak": "Güç",
+        "miktar": 2
+      }
+    },
+    {
+      "id": "pusula",
+      "ad": "Pusula",
+      "yuk": 1,
+      "tur": "kalici",
+      "aciklama": "Kavşakta sisli yolların ilk 3 kutusunu gösterir.",
+      "pasif": {
+        "sis_onizleme": 3
+      },
+      "bulunma": 2,
+      "fiyat": {
+        "kaynak": "İrade",
+        "miktar": 2
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "İrade",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "durbun",
+      "ad": "Dürbün",
+      "yuk": 2,
+      "tur": "kalici",
+      "aciklama": "Kavşakta sisli yolların ilk 6 kutusunu gösterir.",
+      "pasif": {
+        "sis_onizleme": 6
+      },
+      "bulunma": 1,
+      "fiyat": {
+        "kaynak": "Bilgi",
+        "miktar": 4
+      },
+      "nadirlik": 3,
+      "satis": {
+        "kaynak": "Bilgi",
+        "miktar": 3
+      }
+    },
+    {
+      "id": "bicak",
+      "ad": "Bıçak",
+      "yuk": 1,
+      "tur": "kalici",
+      "aciklama": "Güç isteyen seçeneklerde Gücün 1 fazla sayılır.",
+      "pasif": {
+        "guc_sarti": 1
+      },
+      "bulunma": 3,
+      "fiyat": {
+        "kaynak": "Güç",
+        "miktar": 2
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "Güç",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "silah",
+      "ad": "Silah",
+      "yuk": 2,
+      "tur": "kalici",
+      "aciklama": "Güç isteyen seçeneklerde Gücün 2 fazla sayılır.",
+      "pasif": {
+        "guc_sarti": 2
+      },
+      "bulunma": 1,
+      "fiyat": {
+        "kaynak": "Bilgi",
+        "miktar": 4
+      },
+      "nadirlik": 3,
+      "satis": {
+        "kaynak": "Bilgi",
+        "miktar": 3
+      }
+    },
+    {
+      "id": "fener",
+      "ad": "Fener",
+      "yuk": 2,
+      "tur": "kalici",
+      "aciklama": "Karanlıkta cesaret: İrade isteyen seçeneklerde İraden 1 fazla sayılır.",
+      "pasif": {
+        "irade_sarti": 1
+      },
+      "bulunma": 2,
+      "fiyat": {
+        "kaynak": "İrade",
+        "miktar": 3
+      },
+      "nadirlik": 2,
+      "satis": {
+        "kaynak": "İrade",
+        "miktar": 2
+      }
+    },
+    {
+      "id": "halat",
+      "ad": "Halat",
+      "yuk": 2,
+      "tur": "kalici",
+      "aciklama": "Dağ geçidinde yük sınırın 2 artar.",
+      "pasif": {
+        "dag_siniri": 2
+      },
+      "bulunma": 3,
+      "fiyat": {
+        "kaynak": "Güç",
+        "miktar": 2
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "Güç",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "heybe",
+      "ad": "Heybe",
+      "yuk": 1,
+      "tur": "kalici",
+      "aciklama": "Omuza asılan ikinci torba: bohça kapasitesi +3.",
+      "pasif": {
+        "kapasite": 3
+      },
+      "bulunma": 2,
+      "fiyat": {
+        "kaynak": "İtibar",
+        "miktar": 3
+      },
+      "nadirlik": 2,
+      "satis": {
+        "kaynak": "İtibar",
+        "miktar": 2
+      }
+    },
+    {
+      "id": "yurume_degnegi",
+      "ad": "Yürüme Değneği",
+      "yuk": 2,
+      "tur": "kalici",
+      "aciklama": "Hareket zarı 1 ya da 2 gelirse 1 kutu fazla yürürsün.",
+      "pasif": {
+        "dusuk_zar": 1
+      },
+      "bulunma": 3,
+      "fiyat": {
+        "kaynak": "Güç",
+        "miktar": 2
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "Güç",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "carik",
+      "ad": "Çarık",
+      "yuk": 1,
+      "tur": "kalici",
+      "aciklama": "Sağlam ayakkabı: hareket cezaları 1 azalır.",
+      "pasif": {
+        "ceza_azalt": 1
+      },
+      "bulunma": 3,
+      "fiyat": {
+        "kaynak": "İrade",
+        "miktar": 2
+      },
+      "nadirlik": 1,
+      "satis": {
+        "kaynak": "İrade",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "kaval",
+      "ad": "Kaval",
+      "yuk": 1,
+      "tur": "kalici",
+      "aciklama": "Köy ve kasabada durunca çalarsın: +1 İtibar.",
+      "pasif": {
+        "kasaba_itibar": 1
+      },
+      "bulunma": 2,
+      "fiyat": {
+        "kaynak": "İtibar",
+        "miktar": 2
+      },
+      "nadirlik": 2,
+      "satis": {
+        "kaynak": "İtibar",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "esrarengiz_nesne",
+      "ad": "Esrarengiz Nesne",
+      "yuk": 1,
+      "tur": "kalici",
+      "aciklama": "Ne olduğu belli değil; yanında taşıdıkça bir şeyler öğreniyorsun (kartın etkisi).",
+      "bulunma": 0
+    },
+    {
+      "id": "muhurlu_mektup",
+      "ad": "Mühürlü Mektup",
+      "yuk": 1,
+      "tur": "gorev",
+      "aciklama": "Bir kasabaya ulaştırılmayı bekliyor.",
+      "kullan": {
+        "fiil": "Teslim et",
+        "yer": "kasaba",
+        "etkiler": [
+          {
+            "kaynak": "İtibar",
+            "delta": 2
+          },
+          {
+            "islem": "defter",
+            "kayit": "Mektup İzi"
+          }
+        ]
+      },
+      "bulunma": 0
+    },
+    {
+      "id": "ozel_esya",
+      "ad": "Özel Eşya",
+      "yuk": 1,
+      "tur": "takas",
+      "aciklama": "Tüccarların gözünü parlatan bir şey.",
+      "bulunma": 0,
+      "satis": {
+        "kaynak": "Bilgi",
+        "miktar": 3
+      }
+    },
+    {
+      "id": "gumus_akce",
+      "ad": "Gümüş Akçe",
+      "yuk": 1,
+      "tur": "takas",
+      "aciklama": "Tüccarda kaynak yerine geçer (FAZ 6).",
+      "bulunma": 6,
+      "satis": {
+        "kaynak": "İtibar",
+        "miktar": 2
+      }
+    },
+    {
+      "id": "kilim",
+      "ad": "Kilim",
+      "yuk": 3,
+      "tur": "takas",
+      "aciklama": "El dokuması, ağır ama değerli.",
+      "bulunma": 2,
+      "satis": {
+        "kaynak": "İtibar",
+        "miktar": 3
+      }
+    },
+    {
+      "id": "bakir_kazan",
+      "ad": "Bakır Kazan",
+      "yuk": 3,
+      "tur": "takas",
+      "aciklama": "Köy düğünlerinin kazanı; kasabada iyi para eder.",
+      "bulunma": 2,
+      "satis": {
+        "kaynak": "İrade",
+        "miktar": 3
+      }
+    },
+    {
+      "id": "emanet",
+      "ad": "Emanet",
+      "yuk": 1,
+      "tur": "gorev",
+      "aciklama": "Birinin sana güvenip verdiği bohça. Hedefe varınca teslim edilir: +2 İtibar, +1 Alageyik ve bir hediye.",
+      "kullan": {
+        "fiil": "Aç (Kurt yolu)",
+        "etkiler": [
+          {
+            "islem": "esya_bul"
+          },
+          {
+            "kaynak": "Kurt",
+            "delta": 1
+          },
+          {
+            "kaynak": "İtibar",
+            "delta": -1
+          }
+        ]
+      },
+      "bulunma": 0
+    },
+    {
+      "id": "muhur",
+      "ad": "Kasaba Mührü",
+      "yuk": 1,
+      "tur": "gorev",
+      "aciklama": "Mibo kadısının mührü. Taşıyana şehrin kapıları İtibar sormadan açılır.",
+      "bulunma": 0
+    },
+    {
+      "id": "gaz_lambasi",
+      "ad": "Gaz Lambası",
+      "yuk": 2,
+      "tur": "kalici",
+      "aciklama": "Yolda önündeki iki kutu daha net görünür.",
+      "pasif": {
+        "isik": 2
+      },
+      "bulunma": 2,
+      "fiyat": {
+        "kaynak": "Bilgi",
+        "miktar": 3
+      },
+      "nadirlik": 2,
+      "satis": {
+        "kaynak": "Bilgi",
+        "miktar": 1
+      }
+    },
+    {
+      "id": "el_feneri",
+      "ad": "El Feneri",
+      "yuk": 1,
+      "tur": "kalici",
+      "aciklama": "Girdiğin yol sonuna kadar aydınlanır.",
+      "pasif": {
+        "sis_tam": 1
+      },
+      "bulunma": 1,
+      "fiyat": {
+        "kaynak": "Bilgi",
+        "miktar": 5
+      },
+      "nadirlik": 3,
+      "satis": {
+        "kaynak": "Bilgi",
+        "miktar": 2
+      }
+    },
+    {
+      "id": "tablo",
+      "ad": "Tablo",
+      "yuk": 2,
+      "tur": "gorev",
+      "aciklama": "Nevzat Bey'in Çanlıkule kâhyasına gönderdiği tablo. Kırma!",
+      "bulunma": 0
+    },
+    {
+      "id": "kayip_tablo",
+      "ad": "Sisli Sabah (tablo)",
+      "yuk": 2,
+      "tur": "gorev",
+      "aciklama": "Galericinin babasından kalan değerli tablo.",
+      "bulunma": 0
+    },
+    {
+      "id": "paket",
+      "ad": "Mühürlü Paket",
+      "yuk": 1,
+      "tur": "gorev",
+      "aciklama": "Bıçkın Rıza'nın paketi. Açma, dedi.",
+      "bulunma": 0
+    }
+  ],
+  "atlar": [
+    {
+      "id": "alaca",
+      "ad": "Alaca Atı",
+      "fiyat": [
+        {
+          "kaynak": "İrade",
+          "miktar": 5
+        }
+      ]
+    },
+    {
+      "id": "isabel",
+      "ad": "Isabel Atı",
+      "fiyat": [
+        {
+          "kaynak": "Bilgi",
+          "miktar": 5
+        }
+      ]
+    },
+    {
+      "id": "ahalTeke",
+      "ad": "Ahal Teke Atı",
+      "fiyat": [
+        {
+          "kaynak": "İrade",
+          "miktar": 6
+        },
+        {
+          "kaynak": "Bilgi",
+          "miktar": 2
+        }
+      ]
+    }
+  ]
+}

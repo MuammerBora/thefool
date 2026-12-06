@@ -1,0 +1,5 @@
+Açılış fotoğrafı buraya konur.
+
+Dosya adı tam olarak: acilis.jpg
+Fotoğraf varsa BUDALA yazısından sonra tam ekran görünür; yoksa oyun doğrudan menüye geçer.
+Ayarlar ekranından "Açılış fotoğrafı" kapatılabilir.
