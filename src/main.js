@@ -24,9 +24,11 @@ import { SavedGamesScreen } from './ui/screens/SavedGamesScreen.js';
 import { OnlineScreen } from './ui/screens/OnlineScreen.js';
 import { LocalRoomStore } from './net/RoomStore.js';
 import { FirebaseRoomStore } from './net/FirebaseRoomStore.js';
+import { AudioManager } from './audio/AudioManager.js';
 import { SaveRepository } from './save/SaveRepository.js';
 import { CardRequirements } from './rules/CardRequirements.js';
 import { ItemCatalog } from './items/ItemCatalog.js';
+import { registerPwa } from './core/Pwa.js';
 
 async function start() {
   const root = document.getElementById('app');
@@ -41,12 +43,21 @@ async function start() {
     const { deckManager, effectProcessor } = createCardSystem(cards);
 
     const router = new ScreenManager(root);
+    // Ses (FAZ 11): tarayıcı ilk dokunuş/tuştan önce ses çalmaz; ilk etkileşimde açılır
+    const settings = SettingsStore.forBrowser(GameConfig.defaultSettings);
+    let soundFiles = {};
+    try { soundFiles = await (await fetch('./data/sesler.json')).json(); } catch { soundFiles = {}; }
+    const audio = new AudioManager(settings, soundFiles);
+    const unlock = () => audio.unlock();
+    document.addEventListener('pointerdown', unlock, { once: false, passive: true });
+    document.addEventListener('keydown', unlock, { once: false });
 
     // Bütün ekranların paylaştığı bağımlılıklar
     const devTools = DevTools.forBrowser(); // geliştirici hileleri (kodla açılır)
     const context = {
       texts: new Texts(texts),
-      settings: SettingsStore.forBrowser(GameConfig.defaultSettings),
+      settings,
+      audio,
       dev: devTools,
       dice: new DevDice(new DiceService(), devTools),
       saves: SaveRepository.forBrowser(),
@@ -102,4 +113,4 @@ async function start() {
   }
 }
 
-start();
+start().finally(() => registerPwa()); // FAZ 12: telefona kurulabilir, internetsiz açılır

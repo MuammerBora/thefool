@@ -3,6 +3,8 @@
 
 import { Screen } from '../Screen.js';
 import { el, menuButton } from '../dom.js';
+import { radioWidget } from '../components/RadioWidget.js';
+import { GameConfig } from '../../core/GameConfig.js';
 
 export class MainMenuScreen extends Screen {
   mount(root) {
@@ -36,7 +38,13 @@ export class MainMenuScreen extends Screen {
     dev.addEventListener('click', () => router.show('diagnostic'));
     wrap.append(dev);
 
-    root.append(wrap);
+    // (FAZ 11.9.1) Kapak resmi arka planda, solda Oyun Radyosu; menüde kullanıcının parçaları çalar
+    wrap.classList.add('menu-cover');
+    wrap.style.setProperty('--cover', `url("${new URL(GameConfig.splash.coverPath, document.baseURI).href}")`);
+    const radio = radioWidget((k, v) => this.t(k, v), this.context.audio);
+    radio.classList.add('menu-radio');
+    this.context.audio?.menuMusic();
+    root.append(wrap, radio);
     list.querySelector('button:not([disabled])')?.focus();
   }
 }

@@ -32,11 +32,12 @@ export const MoveStatus = Object.freeze({
   DONE: 'bitti'                // yürüyüş bitti (kalan puan 0 ya da # noktası)
 });
 
-export const LockReason = Object.freeze({ CAME_FROM: 'geri', LOAD: 'yuk', WILL: 'irade', REPUTATION: 'itibar' });
+export const LockReason = Object.freeze({ CAME_FROM: 'geri', LOAD: 'yuk', WILL: 'irade', REPUTATION: 'itibar', GARRISON: 'garnizon' });
 
 const MAX_STEPS_PER_CALL = 1000;
 
 export class MovementEngine {
+  endScenes = false; // (FAZ 11.5) TurnFlow konuşmalarla kurulunca açılır: bitiş sahneleri ve eve dönüş
   #graph;
   #fog;
 
@@ -63,7 +64,14 @@ export class MovementEngine {
   }
 
   // Zar atıldıktan sonra: bu turun yürüyüşü başlar
+  // (FAZ 11.9) "Eve yürü" diyen yolcu varken ev yolu (GameConfig.homeRoad, belgede tek yönlü) geri yürünebilir
+  #syncHomeRoad(state) {
+    const open = state.players.some((p) => p.story?.flags?.eve_donuyor && !p.finished);
+    if (open) this.#graph.openOneWay.add(GameConfig.homeRoad); else this.#graph.openOneWay.delete(GameConfig.homeRoad);
+  }
+
   begin(state) {
+    this.#syncHomeRoad(state);
     const player = state.currentPlayer;
     const total = Math.max(0, state.lastRoll?.effectiveMovement ?? 0);
     state.move = {
@@ -104,10 +112,30 @@ export class MovementEngine {
       if (pos.nodeId) {
         const node = this.#graph.getNode(pos.nodeId);
         // Son noktaya bu tur varıldıysa yolcu seçer: bitir ya da devam et (geri dön). Turu orada başlatan normal yürür.
+        // (FAZ 11.5) Sahnesi olan bitiş noktası (map.json "sahne"): yürüyüş durur, karar sahnenin sonunda verilir
+        if (node.kind === 'end' && node.sahne && this.endScenes && move.trail.length > 0) {
+          move.remaining = 0;
+          move.status = MoveStatus.DONE;
+          state.addLog('varis', { yer: node.id });
+          break;
+        }
+        // (FAZ 11.9) "Eve yürü ve orada bitir" diyen yolcu eve varınca durur; evine girer (konuşma, sonra yolculuk biter)
+        if (node.kind === 'start' && this.endScenes && move.trail.length > 0 && this.#party(state).some((m) => m.story?.flags?.eve_donuyor)) {
+          move.remaining = 0;
+          move.status = MoveStatus.DONE;
+          state.addLog('eve_vardi', {});
+          break;
+        }
         if (node.kind === 'end' && move.trail.length > 0) {
           move.remaining = 0;
           move.status = MoveStatus.END_CHOICE;
           state.addLog('varis', { yer: node.id });
+          break;
+        }
+        // (kullanıcı, 2026-12-06) Bozkurt Ormanı gibi çıkmaz yerler: varınca yürüyüş durur (orada bir yer var; geri dönülür)
+        if (node.cikmaz && move.trail.length > 0) {
+          move.remaining = 0;
+          move.status = MoveStatus.DONE;
           break;
         }
         if (move.remaining <= 0) {
@@ -162,6 +190,7 @@ export class MovementEngine {
 
   // Kavşaktaki çıkışlar: [{ code, toward, towardName, steps, kind, hasBridge, limit, lock, waiver }]
   exitOptions(state) {
+    this.#syncHomeRoad(state);
     const move = state.move;
     const player = state.players[move?.playerIndex ?? state.currentPlayerIndex];
     const nodeId = this.#graph.canonicalId(player.position.nodeId);
@@ -206,6 +235,7 @@ export class MovementEngine {
       }
       if (!option.lock && waivers.length) option.waiver = waivers;
       if (!option.lock) option.lock = this.#gateLock(party, road, toward);
+      if (!option.lock && !option.back) option.lock = this.#garrisonLock(party, nodeId);
       return option;
     });
 
@@ -242,6 +272,15 @@ export class MovementEngine {
     }
     if (road.kind === 'bridge' || road.bridgesAfterTile.length > 0) return GameConfig.roadLimits.bridge;
     return null;
+  }
+
+  // Yüksek Geçit garnizonu: geldiğin yol hariç çıkışlar için yanındakilerden birinde belge (ya da bir kerelik kaçış)
+  #garrisonLock(party, nodeId) {
+    const g = GameConfig.garrison;
+    if (!g || nodeId !== g.node) return null;
+    if (party.some((m) => g.documents.some((d) => m.bundle.hasItem(d)))) return null;
+    if (party.some((m) => m.story?.flags?.[g.escapeFlag])) return null;
+    return { sebep: LockReason.GARRISON };
   }
 
   // Kapılar: dağ geçidine İrade, yerleşime İtibar (birlikte yürüyenlerin her biri)
@@ -374,6 +413,12 @@ export class MovementEngine {
   #enter(state, player, option, walked) {
     const road = this.#graph.getRoad(option.code);
     const from = this.#graph.canonicalId(player.position.nodeId);
+    // Garnizondan kaçış bir kerelik: belgesiz çıkınca harcanır
+    const g = GameConfig.garrison;
+    if (g && from === g.node && !option.back) {
+      const party = this.#party(state);
+      if (!party.some((m) => g.documents.some((d) => m.bundle.hasItem(d)))) for (const m of party) if (m.story?.flags?.[g.escapeFlag]) delete m.story.flags[g.escapeFlag];
+    }
     if (option.code === player.lastRoadCode) player.mapRights.returnOnce = false; // geri dönüş hakkı kullanıldı
     for (const index of option.waiver || []) state.players[index].mapRights.bridgeFree = false; // köprü hakkı kullanıldı
     this.#fog.revealWindow(player, option.code, from, 0); // önündeki 6 kutu (Harita +1)
@@ -461,6 +506,71 @@ export class MovementEngine {
     }
     move.status = MoveStatus.DONE;
     state.addLog('varis_devam', { yer: node.id });
+  }
+
+  // (FAZ 11.5) Eve dönüş açık mı: en az bir bitiş noktasına varılmış ya da en az bir görev bitmiş (kullanıcı onayı)
+  static homeOpen(player) {
+    const flags = player.story?.flags ?? {};
+    return Object.keys(flags).some((k) => k.startsWith('varis_') && flags[k]) || Quests.finishedCount(player) >= 1;
+  }
+
+  // (FAZ 11.9) Üstteki "Yolculuğu Bitir": 'burada' (olduğu yerde biter) ya da 'eve' (eve yürüyüp evde bitirecek)
+  endJourney(state, playerIndex, mode) {
+    const player = state.players[playerIndex];
+    const party = this.#party(state).includes(player) ? this.#party(state) : [player];
+    if (mode === 'eve') {
+      for (const m of party) { m.story ??= {}; m.story.flags ??= {}; m.story.flags.eve_donuyor = true; }
+      this.#syncHomeRoad(state);
+      state.addLog('eve_donuyor', {});
+      return;
+    }
+    const pos = player.position;
+    let here = pos.nodeId ? this.#graph.canonicalId(pos.nodeId) : null;
+    if (!here) { // yolun ortasında: yakın uç (ev değilse)
+      const road = this.#graph.getRoad(pos.roadCode);
+      const from = this.#graph.canonicalId(pos.fromNodeId);
+      const other = road.from === from ? road.to : road.from;
+      here = pos.step < road.steps / 2 ? from : other;
+      if (here === 'START') here = here === from ? other : from;
+    }
+    this.#finishParty(state, party, here, null);
+  }
+
+  // Bitenlerin haritası tamamen açılır (kullanıcı: oyun bitince bütün harita görünsün)
+  #finishParty(state, party, endId, fromEnd) {
+    const roads = this.#graph.allRoads().map((r) => r.code), nodes = this.#graph.allNodeIds();
+    for (const m of party) {
+      m.finished = true;
+      m.endNodeId = endId;
+      m.story ??= {}; m.story.flags ??= {};
+      if (fromEnd) m.story.flags.donus_yeri = fromEnd;
+      if (endId === 'START' && (fromEnd || m.story.flags.eve_donuyor)) m.story.flags.eve_girdi = true; // haritada görünmez: evine girdi
+      m.fog = { roads: [...roads], nodes: [...nodes], partial: {} };
+    }
+    if (state.move) { state.move.remaining = 0; state.move.status = MoveStatus.DONE; }
+    this.#syncHomeRoad(state);
+    state.addLog('yolculuk_bitti', { yer: endId });
+  }
+
+  // (FAZ 11.5) Bitiş sahnesinin ya da evin kararı: 'bitir' (burada biter), 'eve' (bitişten eve dönüş sonu), 'devam'
+  settleEnd(state, playerIndex, mode) {
+    const player = state.players[playerIndex];
+    const node = this.#graph.getNode(player.position.nodeId);
+    if (!node) return;
+    const party = this.#party(state).includes(player) ? this.#party(state) : [player];
+    for (const m of party) {
+      m.story ??= {}; m.story.flags ??= {};
+      if (node.kind === 'end') m.story.flags[`varis_${node.id}`] = true;
+    }
+    if (mode === 'devam') {
+      for (const m of party) m.mapRights.returnOnce = true;
+      state.addLog('varis_devam', { yer: node.id });
+      return;
+    }
+    // Evde: yürüyerek dönen yolcu; nereden döndüğü, vardığı son bitiş noktasıdır
+    const lastEnd = Object.keys(player.story.flags).filter((k) => k.startsWith('varis_')).pop()?.slice(6) ?? null;
+    if (node.kind === 'start') return this.#finishParty(state, party, 'START', lastEnd);
+    this.#finishParty(state, party, mode === 'eve' ? 'START' : node.id, mode === 'eve' ? node.id : null);
   }
 
   #finishJourney(state, player, node) {

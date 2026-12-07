@@ -32,6 +32,11 @@ export class MapGraph {
     this.#indexLinks();
     this.splits = [...(rawMap.splits ?? [])];
     this.rerouted = [...(rawMap.rerouted ?? [])];
+    this.openOneWay = new Set(); // (FAZ 11.9) eve dönen yolcu varken tek yönlü ev yolu iki yönlü olur (MovementEngine ayarlar)
+    this.regions = [...(rawMap.bolgeler ?? [])]; // FAZ 11 bölgeleri (yalnız çizim; Harita 2.6)
+    this.rivers = [...(rawMap.irmaklar ?? [])];
+    this.boatRoutes = [...(rawMap.sandal_rotalari ?? [])];
+    this.regionReveals = [...(rawMap.acilislar ?? [])];
     this.decor = [...(rawMap.dekor ?? [])]; // göl, orman gibi yalnız çizim süsleri (Harita 2.5) // ucu değişen yollar (Harita 2.3) // ikiye bölünen yollar (eski kayıtları taşımak için)
   }
 
@@ -150,7 +155,7 @@ export class MapGraph {
     const id = this.canonicalId(nodeId);
     return this.roadsAt(id)
       .map((code) => this.getRoad(code))
-      .filter((road) => !(road.oneWay && road.to === id && road.from !== id))
+      .filter((road) => !(road.oneWay && !this.openOneWay.has(road.code) && road.to === id && road.from !== id))
       .map((road) => ({ code: road.code, toward: road.from === id ? road.to : road.from }));
   }
 
@@ -162,7 +167,7 @@ export class MapGraph {
       throw new Error(`${roadCode} yolu ${fromNodeId} düğümüne bağlı değil.`);
     }
     const forward = road.from === from;
-    if (!forward && road.oneWay) {
+    if (!forward && road.oneWay && !this.openOneWay.has(road.code)) {
       throw new Error(`${roadCode} tek yönlü; ${fromNodeId} tarafından girilemez.`);
     }
     const middle = road.middleTiles.map((t) => t.id);

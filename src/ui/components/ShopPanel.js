@@ -104,7 +104,9 @@ export class ShopPanel {
         const missing = this.#flow.shop && this.#missing(player, verir);
         const noRoom = entry && !player.bundle.canAdd(entry.yuk);
         const buy = el('button', 'choice primary-choice', this.#t('dukkan.al'));
-        buy.disabled = Boolean(problem) || missing.length > 0 || noRoom;
+        const hasHorse = offer.tur === 'at' && Boolean(player.horse); // atın varken at alınmaz
+        buy.disabled = Boolean(problem) || missing.length > 0 || noRoom || hasHorse;
+        if (hasHorse) buy.title = this.#t('dukkan.at_var');
         if (missing.length) buy.title = this.#t('ticaret.kilit', { eksik: missing.map((m) => `${m.ad} ${m.mevcut}/${m.gerekli}`).join(', ') });
         if (noRoom) buy.title = this.#t('bohca.yer_yok');
         buy.addEventListener('click', () => this.#act(state, () => {

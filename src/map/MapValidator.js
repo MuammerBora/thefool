@@ -78,7 +78,7 @@ export class MapValidator {
     // Çıkışsız kalan (son nokta olmayan) düğüm var mı: geldiğin yola dönülemediği için en az 2 yol gerekir
     for (const id of graph.allNodeIds()) {
       const node = graph.getNode(id);
-      if (node.kind === 'end' || node.kind === 'start') continue;
+      if (node.kind === 'end' || node.kind === 'start' || node.cikmaz) continue; // cikmaz: bilerek çıkmaz yer (Bozkurt Ormanı; geri dönülür)
       if (graph.exitsFrom(id).length < 2) warnings.push(`${id} düğümünden tek çıkış var (çıkmaz olabilir)`);
     }
 

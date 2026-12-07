@@ -112,6 +112,7 @@ export class TownShop {
     const offer = this.stock(state).find((o) => o.key === offerKey);
     if (!offer) throw new Error('Tezgâhta böyle bir mal yok.');
     if (offer.tur === 'esya' && !player.bundle.canAdd(ItemCatalog.get(offer.id).yuk)) throw new Error('Bohçada yer yok.');
+    if (offer.tur === 'at' && player.horse) throw new Error('Zaten bir atın var.'); // (kullanıcı, 2026-12-06)
 
     let paid = [];
     if (steal) {

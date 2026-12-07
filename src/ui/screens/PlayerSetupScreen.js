@@ -7,10 +7,13 @@ import { el } from '../dom.js';
 import { GameConfig } from '../../core/GameConfig.js';
 import { GameSetup } from '../../core/GameSetup.js';
 import { GameState } from '../../core/state/GameState.js';
-import { Gender, spriteCanvas } from '../../render/CharacterSprites.js';
+import { Gender, spriteCanvas, characterCanvas } from '../../render/CharacterSprites.js';
+import { CharacterLook, LOOK_OPTIONS } from '../../render/CharacterLook.js';
 
 export class PlayerSetupScreen extends Screen {
-  #drafts = [];  // [{ name, gender }]
+  #drafts = [];  // [{ name, gender, look }]
+  #previews = new Set(); // canlı önizleme tuvalleri (yürüyen figür)
+  #anim = null;
   #error;
   #modeId;
 
@@ -71,6 +74,7 @@ export class PlayerSetupScreen extends Screen {
     nameLabel.append(input);
     card.append(nameLabel);
 
+    let redrawLook = () => {};
     // Kız / Erkek seçimi: her düğmede figür önizlemesi
     const choices = el('div', 'gender-choices');
     const options = [[Gender.FEMALE, this.t('kurulum.kiz')], [Gender.MALE, this.t('kurulum.erkek')]];
@@ -78,7 +82,10 @@ export class PlayerSetupScreen extends Screen {
       const button = el('button', 'gender-btn');
       button.append(spriteCanvas(gender, color, 5), el('span', null, label));
       button.addEventListener('click', () => {
+        const changed = draft.gender !== gender;
         draft.gender = gender;
+        if (changed && !draft.customized) draft.look = CharacterLook.defaults(gender, color);
+        redrawLook();
         choices.querySelectorAll('.gender-btn').forEach((b) => b.classList.remove('selected'));
         button.classList.add('selected');
         this.#error.textContent = '';
@@ -87,8 +94,65 @@ export class PlayerSetupScreen extends Screen {
     }
     card.append(choices);
 
-    card.append(el('p', 'muted small', this.t('kurulum.gorunum_yakinda')));
+    // Görünüm (FAZ 11): saç, saç rengi, başlık, kıyafet, renk, aksesuar + yürüyen önizleme
+    draft.look ??= CharacterLook.defaults(Gender.FEMALE, color);
+    const lookBox = el('div', 'look-editor');
+    redrawLook = () => lookBox.replaceChildren(...this.#lookEditor(draft, color, redrawLook));
+    redrawLook();
+    card.append(lookBox);
     return card;
+  }
+
+  // Görünüm seçenekleri ve canlı önizleme (öne, yana, arkaya yürür)
+  #lookEditor(draft, color, redraw) {
+    const g = draft.gender ?? Gender.FEMALE;
+    const look = CharacterLook.normalize(draft.look, g, draft.look?.renk ?? color);
+    draft.look = look;
+    const preview = el('div', 'look-preview');
+    const cv = document.createElement('canvas');
+    cv.width = 3 * 16 * 4 + 16; cv.height = 16 * 4;
+    cv.className = 'pixel';
+    cv._draw = (frame) => {
+      const c = cv.getContext('2d');
+      c.clearRect(0, 0, cv.width, cv.height);
+      ['on', 'yan', 'arka'].forEach((dir, i) => c.drawImage(characterCanvas(draft.look, draft.gender ?? Gender.FEMALE, dir, frame, 4), i * (16 * 4 + 8), 0));
+    };
+    cv._draw(0);
+    this.#previews.add(cv);
+    this.#startAnim();
+    preview.append(cv);
+    const rows = [preview];
+    const pick = (key, value) => { draft.look = { ...draft.look, [key]: value }; draft.customized = true; redraw(); };
+    for (const key of ['sac', 'sacRenk', 'baslik', 'kiyafet', 'renk', 'aksesuar']) {
+      const row = el('div', 'look-row');
+      row.append(el('span', 'look-label', this.t(`kurulum.gorunum.${key}`)));
+      const group = el('div', 'look-choices');
+      for (const value of LOOK_OPTIONS[key]) {
+        const isColor = key === 'renk' || key === 'sacRenk';
+        const b = el('button', `look-btn${look[key] === value ? ' selected' : ''}${isColor ? ' swatch' : ''}`, isColor ? '' : this.t(`kurulum.gorunum.secenek.${value}`));
+        if (isColor) { b.style.background = value; b.title = value; }
+        b.addEventListener('click', () => pick(key, value));
+        group.append(b);
+      }
+      row.append(group);
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  #startAnim() {
+    if (this.#anim) return;
+    let f = 0;
+    this.#anim = setInterval(() => {
+      f = (f + 1) % 4;
+      const frame = [0, 1, 0, 2][f];
+      for (const cv of [...this.#previews]) { if (!cv.isConnected) this.#previews.delete(cv); else cv._draw(frame); }
+    }, 220);
+  }
+
+  unmount() {
+    clearInterval(this.#anim);
+    this.#anim = null;
   }
 
   #start() {

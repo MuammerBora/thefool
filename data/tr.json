@@ -60,6 +60,10 @@
     "normal": "Normal",
     "hizli": "Hızlı",
     "foto": "Açılış fotoğrafı",
+    "grafik": "Harita çözünürlüğü (zayıf telefonda Düşük)",
+    "grafik_dusuk": "Düşük",
+    "grafik_oto": "Otomatik",
+    "grafik_yuksek": "Yüksek",
     "sifirla": "Varsayılanlara dön"
   },
   "kurulum": {
@@ -491,7 +495,7 @@
     "ad": "Enerji",
     "yorgun": "Yorgun",
     "bitkin": "Bitkin",
-    "aciklama": "Enerji (en çok 20): yürüdüğün her tur 1 düşer, yerleşime girmek 1, dağ yolu 1 daha. 4 ve altı yorgunsun (hareket −1), 0'da dinlenmek zorunlu. Dinlenmek +5, Erzak +2.",
+    "aciklama": "Enerji (en çok 20): yürüdüğün her tur 1 düşer, yerleşime girmek 1, dağ yolu 1 daha. 4 ve altı yorgunsun (hareket −1), 0'da dinlenmek zorunlu. Dinlenmek +5, Erzak +5.",
     "dustu": "{ad}: {n} Enerji ({sebep})",
     "yorgun_ceza": "(yorgun −{n})",
     "sebep": {

@@ -12,6 +12,7 @@
 import { GameEvent } from '../core/GameEvents.js';
 import { MerchantTrade, MerchantAccess } from './MerchantTrade.js';
 import { GameConfig } from '../core/GameConfig.js';
+import { spendFor } from './CardRequirements.js';
 import { AlignmentOptions, ALIGNMENT_OPTION } from '../cards/AlignmentOptions.js';
 import { BurdenEffects, Burden } from './BurdenEffects.js';
 
@@ -71,6 +72,19 @@ export class CardFlow {
       if (road?.region && road.region !== 'D') tags.add(road.region);
       if (road?.bridgesAfterTile?.length) tags.add('kopru');
     }
+    // (FAZ 11.5, A2) Geniş etiketler: orman, nehir, dag, koy, sehir (Mibo), kanyon, deniz. Eski L/S/R/kopru aynen kalır.
+    const node = nodeId ? this.#graph.getNode(nodeId) : null;
+    const road = !nodeId && roadCode ? this.#graph.getRoad(roadCode) : null;
+    const region = node?.region ?? road?.region;
+    const city = Boolean(node?.sehir || road?.street || road?.inner || (road && this.#graph.getNode(road.from)?.sehir && this.#graph.getNode(road.to)?.sehir));
+    if (city) tags.add('sehir');
+    else if (region === 'S') tags.add('orman');
+    if (region === 'L' && !city) tags.add('nehir');
+    if (region === 'R' || road?.kind === 'mountain') tags.add('dag');
+    if (node && ['village', 'town'].includes(node.kind)) tags.add('koy');
+    for (const [tag, place] of Object.entries(GameConfig.cardPlaces ?? {})) {
+      if ((node && place.nodes.includes(node.id)) || (road && place.roads.includes(road.code))) tags.add(tag);
+    }
     return tags;
   }
 
@@ -81,8 +95,17 @@ export class CardFlow {
     const deck = this.#deckManager.getDeck(deckId);
     const eligible = deck.cards.filter((c) => tags.has(c.region));
     if (eligible.length === 0) return null;
-
-    const card = eligible[Math.floor(this.#rng() * eligible.length)];
+    // (FAZ 11.5) Kart hafızası: önce hiç görülmemiş kartlar, sonra en az görülenler; son çekilen
+    // GameConfig.cards.memory kart (seçenek kaldıkça) yeniden gelmez. Havuz hiç kurumaz.
+    const recent = player.recentCards ?? [];
+    const counts = player.cardCounts ?? {};
+    const notRecent = eligible.filter((c) => !recent.includes(c.id));
+    const base = notRecent.length ? notRecent : eligible;
+    const least = Math.min(...base.map((c) => counts[c.id] ?? 0));
+    const pool = base.filter((c) => (counts[c.id] ?? 0) === least);
+    const card = pool[Math.floor(this.#rng() * pool.length)];
+    player.cardCounts = { ...counts, [card.id]: (counts[card.id] ?? 0) + 1 };
+    player.recentCards = [...recent.filter((id) => id !== card.id), card.id].slice(-(GameConfig.cards?.memory ?? 8));
     const variant = this.#pickVariant(card, player);
     const entry = {
       deckId,
@@ -100,7 +123,12 @@ export class CardFlow {
       entry.merchant = { level: this.#merchant.levelAt(player.position), access: this.#merchant.encounter(player) };
     }
 
-    if (deckId === MISFORTUNE_DECK && player.flags.skipNextMisfortune) {
+    // (FAZ 11.9) Gazinin tüfeği: yol kesen çete kartı tüfeği görünce etkisiz kalır
+    if ((GameConfig.bandits?.cards ?? []).includes(card.id) && player.bundle.hasItem('tufek')) {
+      entry.cancelled = true;
+      entry.cancelReason = 'tufek';
+    }
+    if (deckId === MISFORTUNE_DECK && player.flags.skipNextMisfortune && !entry.cancelled) {
       entry.cancelled = true;
       player.flags.skipNextMisfortune = false;
     }
@@ -163,11 +191,13 @@ export class CardFlow {
       if (!result.takas) return this.#withWatched(card, entry, player, { ...opt, kilit: this.#lockReason(card, opt.anahtar, player) });
       const { verir, surcharge, discount } = this.#merchant.adjustCost(player, result.takas.verir ?? [], entry.merchant.level);
       const eksik = this.#merchant.missing(player, verir);
+      // (kullanıcı, 2026-12-06) Atın varken yeni at alınamaz
+      const horseBuy = this.#merchant.gainEffects(result.takas.alir ?? []).some((e) => e.islem === 'at_al');
       return {
         ...opt,
         teklif: MerchantTrade.describe(verir, result.takas.alir ?? []),
         indirim: discount > 0,
-        kilit: eksik.length ? { sebep: 'bedel', eksik } : null,
+        kilit: horseBuy && player.horse ? { sebep: 'at_var' } : eksik.length ? { sebep: 'bedel', eksik } : null,
         calinabilir: this.#merchant.canSteal(player) && (result.takas.alir ?? []).length > 0,
         _surcharge: surcharge
       };
@@ -251,6 +281,9 @@ export class CardFlow {
           ? card.resolve(entry.variant)
           : card.resolve(optionKey, entry.variant, player.cardView());
       const { changes, choices } = this.#applier.applyResult(resolved.result, player, { deckId: entry.deckId, cardId: entry.cardId });
+      // (FAZ 11.9) Şartlı seçenek: istenen kaynak harcanır
+      const rule = own ? null : this.#requirements?.rule?.(entry.cardId, optionKey);
+      if (rule) changes.push(...this.#applier.applyResult({ metin: '', etkiler: spendFor(rule, player) }, player, null).changes);
       if (resolved.result.takas) changes.push({ tur: 'takas_sonra' }); // tüccar takası FAZ 6'da
       // Gözetlenme: gizli seçeneğin ek bedeli (yük düzeltmesi yok: bağlamsız uygulanır)
       if (option?.gozetlenme) {

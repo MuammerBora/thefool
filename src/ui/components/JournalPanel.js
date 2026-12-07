@@ -158,7 +158,7 @@ export class JournalPanel {
     ctx.fillStyle = bg; ctx.fillRect(14, 14, W - 28, H - 28);
     // Zemin
     ctx.fillStyle = '#4a3a2a'; ctx.fillRect(14, H - 60, W - 28, 46);
-    const sprite = spriteCanvas(player.gender, player.color, 8);
+    const sprite = spriteCanvas(player.gender, player.color, 8, player.look);
     ctx.drawImage(sprite, (W - sprite.width) / 2, H - 60 - sprite.height + 18);
     // Simge
     ctx.fillStyle = frame;

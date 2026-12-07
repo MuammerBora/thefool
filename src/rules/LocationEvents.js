@@ -17,9 +17,18 @@ import { AlignmentPerks } from './AlignmentPerks.js';
 import { GameConfig } from '../core/GameConfig.js';
 import { CardEffectApplier } from './CardEffectApplier.js';
 import { MovementEngine } from './MovementEngine.js';
+import { Duel } from './Duel.js';
+import { itemBonus, spendFor } from './CardRequirements.js';
 
 export const LocationStage = Object.freeze({ CHOOSE: 'secim', RESULT: 'sonuc' });
 const SETTLEMENTS = new Set(['village', 'town', 'bigtown']);
+// (FAZ 11.5) Düello elleri: seçenek olarak görünür (anahtarlar A/B/C)
+const DUEL_OPTIONS = Object.freeze([
+  { id: 'duel_saldir', etiket: 'Saldır', not: "Bekle'yi yener" },
+  { id: 'duel_savus', etiket: 'Savuş', not: "Saldır'ı yener" },
+  { id: 'duel_bekle', etiket: 'Bekle', not: "Savuş'u yener" }
+]);
+const DUEL_WORD = Object.freeze({ saldir: 'saldırdı', savus: 'savuştu', bekle: 'bekledi' });
 
 export class LocationEvents {
   #graph;
@@ -98,11 +107,14 @@ export class LocationEvents {
       const repeat = this.#data.tekrarGiris?.[nodeId];
       interactionId = story.done[first] && repeat ? repeat : first;
       if (story.done[interactionId] && this.interaction(interactionId)?.tekrar !== 'her_zaman') interactionId = null;
+      // (FAZ 11.5) Etkileşimin kendi koşulu (ör. eve dönüş ancak bir bitişe varınca ya da bir görev bitince açılır)
+      if (interactionId && !this.#meets(player, this.interaction(interactionId)?.kosul, this.#party(state, player))) interactionId = null;
     } else if (SETTLEMENTS.has(node.kind) || (this.#data.karsilasmalar ?? []).some((e) => e.yer === nodeId)) {
       // Köy/kasaba ya da kendine özel karşılaşması olan bir kavşak (ör. Taşoluk Tepesi'nde Rıfat Bey)
       interactionId = this.#questBusy(state, player) ? null : this.#pickEncounter(state, player, node);
     }
     if (!interactionId) return null;
+    interactionId = this.#banditCheck(state, player, interactionId);
     state.locationVisit = { playerIndex: player.index, nodeId, interactionId, used: [], stage: LocationStage.CHOOSE, result: null };
     state.addLog('mekan', { yer: nodeId, etkilesim: interactionId });
     return state.locationVisit;
@@ -130,15 +142,24 @@ export class LocationEvents {
       if (tile && tile.type !== 'plain') return null;
       const open = ev.havuz.filter((x) => this.interaction(x) && !story.done[x] && this.#meets(player, this.interaction(x).kosul)
         && !this.claimedByOther(state, player, x));
-      if (!open.length) return null;
+      if (!open.length) return ev.yolOlayi ? this.#wanderer(state, player) : null; // (FAZ 11.5) yolun olayları bitti: gezginler sürer
       chance = ev.olasilikAyari ? ev.olasilikAyari.split('.').reduce((o, key) => o?.[key], GameConfig) ?? chance : chance;
-      if (this.#rng() >= chance) return null;
-      id = open[Math.floor(this.#rng() * open.length) % open.length];
+      if (this.#rng() >= chance) return ev.yolOlayi ? this.#wanderer(state, player) : null;
+      // Yolun kendine özgü olayı (havuzun ilki) önce gelir, sonra bölgenin ortak yolcuları
+      id = ev.yolOlayi && open.includes(ev.havuz[0]) ? ev.havuz[0] : open[Math.floor(this.#rng() * open.length) % open.length];
     } else if (this.#rng() >= chance) return null;
+    id = this.#banditCheck(state, player, id);
     state.locationVisit = { playerIndex: player.index, nodeId: null, roadCode: player.position.roadCode, interactionId: id,
       used: [], stage: LocationStage.CHOOSE, result: null };
     state.addLog('yol_olayi', { yol: player.position.roadCode, etkilesim: id });
     return state.locationVisit;
+  }
+
+  // (FAZ 11.9) Gazinin tüfeği: yolcunun ya da yanındakinin bohçasında tüfek varsa çete yolu kesmez, kaçar
+  #banditCheck(state, player, id) {
+    const b = GameConfig.bandits;
+    if (!b?.interactions.includes(id) || !this.interaction(b.scared)) return id;
+    return this.#party(state, player).some((p) => p.bundle.hasItem('tufek')) ? b.scared : id;
   }
 
   // Yolda gezgin biri: yalnız düz kutuda (özel kutunun kartı varken araya girmez)
@@ -213,11 +234,16 @@ export class LocationEvents {
     const story = LocationEvents.story(player);
     if (kosul.bayrak && !story.flags[kosul.bayrak]) return false;
     if (kosul.bayrakYok && story.flags[kosul.bayrakYok]) return false;
+    if (kosul.bayrakHicbiri && kosul.bayrakHicbiri.some((b) => story.flags[b])) return false; // hiçbiri yoksa (ör. evcil hayvanı yok)
     if (kosul.bayraklar && !kosul.bayraklar.every((b) => story.flags[b])) return false;      // hepsi varsa
     if (kosul.bayraklarDegil && kosul.bayraklarDegil.every((b) => story.flags[b])) return false; // hepsi birden değilse
     if (kosul.esya && !party.some((p) => p.bundle.hasItem(kosul.esya))) return false;      // bohçada (çiftte ikisinden birinde) şu eşya varsa
     if (kosul.esyaYok && party.some((p) => p.bundle.hasItem(kosul.esyaYok))) return false; // yoksa
     if (kosul.gorevBitti && Quests.all(player)[kosul.gorevBitti]?.durum !== 'bitti') return false;
+    if (kosul.gorevYok && Quests.active(player).length) return false;
+    if (kosul.cift && party.length < 2) return false;                     // çift modda, yanında yol arkadaşı varken
+    if (kosul.evAcik && !party.some((p) => LocationEvents.homeOpen(p))) return false;   // elinde süren görev yoksa (bir görev bitmeden yenisi açılmaz)
+    if (kosul.gorevVar && !Quests.active(player).length) return false;
     if (kosul.yonelim && AlignmentPerks.level(player, kosul.yonelim) < GameConfig.alignment.perks.cardOptionAt) return false;
     if (kosul.karakter) {
       const npc = story.npc[kosul.karakter];
@@ -227,10 +253,16 @@ export class LocationEvents {
     return true;
   }
 
+  // (FAZ 11.5) Eve dönüş açık mı: en az bir bitiş noktasına varılmış ya da en az bir görev bitmiş
+  static homeOpen(player) {
+    return MovementEngine.homeOpen(player);
+  }
+
   // Ekrandaki seçenekler (kilitliler dahil)
   options(state) {
     const visit = state.locationVisit;
     if (!visit) return [];
+    if (visit.duel && !visit.duel.bitti) return DUEL_OPTIONS.map((o) => ({ ...o, kilit: null, duello: true }));
     const player = state.players[visit.playerIndex];
     const story = LocationEvents.story(player);
     const inter = this.interaction(visit.interactionId);
@@ -255,7 +287,7 @@ export class LocationEvents {
   // Bedel ödenemiyorsa kilit: { kaynak, gerekli, mevcut }
   #lock(player, option) {
     for (const [k, n] of Object.entries(option.gerekir ?? {})) {
-      const have = k === 'Enerji' ? player.energy : player.resources.get(k);
+      const have = k === 'Enerji' ? player.energy : player.resources.get(k) + itemBonus(player, k);
       if (have < n) return { ad: k, gerekli: n, mevcut: have };
     }
     for (const b of option.bedel ?? []) {
@@ -271,6 +303,7 @@ export class LocationEvents {
   choose(state, optionId, applier = this.#applier) {
     const visit = state.locationVisit;
     if (!visit || visit.stage !== LocationStage.CHOOSE) throw new Error('Seçim yapılacak mekân yok.');
+    if (visit.duel && !visit.duel.bitti) return this.#duelRound(state, visit, optionId, applier);
     let option = this.options(state).find((o) => o.id === optionId);
     if (!option) throw new Error(`Geçersiz seçenek: ${optionId}`);
     if (option.kilit) throw new Error('Bu seçenek kilitli.');
@@ -285,11 +318,13 @@ export class LocationEvents {
     // Sınama (ör. sürtüşmede Güç): eşiğe ulaşamazsan "basarisiz" kolu geçerli olur
     let test = null;
     if (option.sinav) {
-      const have = player.resources.get(option.sinav.kaynak);
+      const have = player.resources.get(option.sinav.kaynak) + itemBonus(player, option.sinav.kaynak); // Bıçak/Silah/Fener sayılır
       test = { kaynak: option.sinav.kaynak, esik: option.sinavEsik, mevcut: have, basari: have >= option.sinavEsik };
       if (!test.basari) option = { ...option, ...option.sinav.basarisiz, id: option.id, etiket: option.etiket, soz: option.soz };
     }
     const { changes, choices } = applier.applyResult({ metin: option.metin, etkiler: option.etkiler ?? [] }, player, { deckId: 'mekan', cardId: visit.interactionId });
+    // (FAZ 11.9, kullanıcı) "İrade 4 gerekir" gibi şartlı seçenek seçilince o kaynak harcanır
+    if (option.gerekir) changes.push(...applier.applyResult({ metin: '', etkiler: spendFor(option.gerekir, player) }, player, null).changes);
     // Rastgele eşya kaybı (kapkaç): seçim sorulmaz
     for (let i = 0; i < (option.rastgeleKayip ?? 0) && player.bundle.items.length; i++) {
       const item = player.bundle.items[Math.floor(this.#rng() * player.bundle.items.length)];
@@ -313,8 +348,13 @@ export class LocationEvents {
       }
     }
     if (option.iz) {
-      if (!player.journal.includes(option.iz)) player.journal.push(option.iz);
+      // izOrtak: çift modda yol arkadaşının defterine de yazılır (ör. bitişte bırakılan hatıra)
+      for (const p of option.izOrtak ? this.#party(state, player) : [player]) if (!p.journal.includes(option.iz)) p.journal.push(option.iz);
       changes.push({ tur: 'defter', iz: option.iz });
+    }
+    if (option.gorunum) { // (FAZ 11.5) görünüm açar: ör. Liman'da kasket, Kaynak'ta çiçek tacı (yalnız görsel)
+      for (const p of this.#party(state, player).filter((x) => x === player || option.gorunumOrtak)) p.look = { ...(p.look ?? {}), ...option.gorunum };
+      changes.push({ tur: 'gorunum', ad: option.gorunumAd ?? '' });
     }
     (story.used[visit.interactionId] ??= []).includes(option.id) || story.used[visit.interactionId].push(option.id);
     story.log.push({ tur: state.round, yer: visit.nodeId, etkilesim: visit.interactionId, secim: option.id });
@@ -324,13 +364,44 @@ export class LocationEvents {
     visit.stage = LocationStage.RESULT;
     const next = !moved && option.sonraki ? option.sonraki : null;
     visit.result = { optionId: option.id, label: option.etiket, soz: Boolean(option.soz), text: option.metin, changes, choices,
-      devam: (Boolean(option.devam) || Boolean(next)) && !moved, sonraki: next, moved, emanet: option.emanet ?? null, sinav: test };
+      devam: (Boolean(option.devam) || Boolean(next)) && !moved, sonraki: next, moved, emanet: option.emanet ?? null, sinav: test,
+      son: option.son ?? null };
+    if (option.duello) { // (FAZ 11.5) mini düello başlar: sonuçtan sonra üç el sorulur
+      visit.duel = Duel.start(option.duello);
+      visit.result.devam = true;
+      visit.result.sonraki = null;
+    }
     if (!visit.result.devam && this.interaction(visit.interactionId)?.tekrar !== 'her_zaman') {
       story.done[visit.interactionId] = true;
       // Konuşma bittiyse başladığı etkileşim de biter (ör. kale_konus → kale_ilk)
       for (const id of Object.keys(visit.seen ?? {})) if (this.interaction(id)?.tekrar !== 'her_zaman') story.done[id] = true;
     }
     state.addLog('mekan_secim', { etkilesim: visit.interactionId, secim: option.id });
+    return visit.result;
+  }
+
+  // Düellonun bir eli. Son elde düello tanımındaki kazan / kaybet / berabere sonucu uygulanır.
+  #duelRound(state, visit, optionId, applier) {
+    const move = String(optionId).replace(/^duel_/, '');
+    const player = state.players[visit.playerIndex];
+    const story = LocationEvents.story(player);
+    const d = visit.duel;
+    const r = Duel.round(d, player, move, this.#rng);
+    const who = r.kazanan === 'biz' ? 'Eli sen aldın.' : r.kazanan === 'onlar' ? `Eli ${d.rakip} aldı.` : 'El berabere.';
+    let text = `${r.el}. el: sen ${DUEL_WORD[r.hamle]} (${r.bizim}), ${d.rakip} ${DUEL_WORD[r.rakipHamle]} (${r.onlarin}). ${who} (${d.biz}–${d.onlar})`;
+    let changes = [], choices = [];
+    if (r.bitti) {
+      const out = d.def[r.sonuc] ?? (r.sonuc === 'berabere' ? { metin: 'Berabere. İkiniz de güldünüz.', etkiler: [] } : d.def.kaybet);
+      ({ changes, choices } = applier.applyResult({ metin: out.metin, etkiler: out.etkiler ?? [] }, player, { deckId: 'mekan', cardId: visit.interactionId }));
+      text += `\n${out.metin}`;
+      if (out.bayrak) story.flags[out.bayrak] = true;
+      if (out.iz) { if (!player.journal.includes(out.iz)) player.journal.push(out.iz); changes.push({ tur: 'defter', iz: out.iz }); }
+    }
+    visit.stage = LocationStage.RESULT;
+    visit.result = { optionId, label: DUEL_OPTIONS.find((o) => o.id === optionId)?.etiket ?? move, soz: false, text, changes, choices,
+      devam: true, sonraki: null, moved: null, emanet: null, sinav: null, son: null,
+      duello: { el: r.el, biz: d.biz, onlar: d.onlar, bitti: r.bitti, sonuc: r.sonuc, rakip: d.rakip } };
+    state.addLog('duello', { etkilesim: visit.interactionId, el: r.el, sonuc: r.sonuc });
     return visit.result;
   }
 

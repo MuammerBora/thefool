@@ -1,0 +1,17 @@
+{
+  "name": "BUDALA: Bitmeyen Yolculuk",
+  "short_name": "BUDALA",
+  "description": "İki kişilik, zar atıp yol seçilen pixel art masa oyunu.",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1d1a16",
+  "theme_color": "#2b2620",
+  "icons": [
+    { "src": "assets/ikon/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

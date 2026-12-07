@@ -9,7 +9,7 @@ import { GameConfig } from '../GameConfig.js';
 
 export class PlayerState {
   constructor({
-    index, name, gender, color,
+    index, name, gender, color, look = null,
     resources, alignment, bundle,
     horse = null,
     position = { nodeId: 'START', roadCode: null, fromNodeId: null, step: 0 },
@@ -19,6 +19,8 @@ export class PlayerState {
     endNodeId = null,
     turnsPlayed = 0,
     seenVariants = {},
+    recentCards = [],
+    cardCounts = {},
     rollModifiers = [],
     chooseFateCount = 0,
     flags = {},
@@ -44,6 +46,7 @@ export class PlayerState {
     this.name = name;
     this.gender = gender;
     this.color = color;
+    this.look = look; // FAZ 11: karakter görünümü (saç, başlık, kıyafet, renk, aksesuar); yalnız görsel
     this.resources = resources ?? new ResourcePool();
     this.alignment = alignment ?? new AlignmentScore();
     this.bundle = bundle ?? new Bundle();
@@ -56,6 +59,8 @@ export class PlayerState {
     this.endNodeId = endNodeId;
     this.turnsPlayed = turnsPlayed;
     // Kartlardan gelen kalıcı/süreli durumlar
+    this.recentCards = [...recentCards];
+    this.cardCounts = { ...cardCounts };              // (FAZ 11.5) kart kimliği -> kaç kez çekildi (az görülen önce gelir)             // (FAZ 11.5) son çekilen kartlar: yakında tekrar gelmesin
     this.seenVariants = { ...seenVariants };        // kartId -> görülen varyant numaraları (3'ü görülmeden tekrar yok)
     this.rollModifiers = rollModifiers.map((m) => ({ ...m })); // [{ delta, turnsLeft }] sonraki zarlara +/-
     this.chooseFateCount = chooseFateCount;         // kaç kez kart zarını kendisi seçebilir
@@ -109,6 +114,7 @@ export class PlayerState {
       name: setupPlayer.name,
       gender: setupPlayer.gender,
       color: setupPlayer.color,
+      look: setupPlayer.look ?? null,
       resources: new ResourcePool(GameConfig.resources.start),
       alignment: new AlignmentScore(GameConfig.alignment.start),
       bundle: new Bundle()
@@ -127,6 +133,7 @@ export class PlayerState {
       name: this.name,
       gender: this.gender,
       color: this.color,
+      look: this.look ? { ...this.look } : null,
       resources: this.resources.toJSON(),
       alignment: this.alignment.toJSON(),
       bundle: this.bundle.toJSON(),
@@ -138,6 +145,8 @@ export class PlayerState {
       endNodeId: this.endNodeId,
       turnsPlayed: this.turnsPlayed,
       seenVariants: { ...this.seenVariants },
+      recentCards: [...this.recentCards],
+      cardCounts: { ...this.cardCounts },
       rollModifiers: this.rollModifiers.map((m) => ({ ...m })),
       chooseFateCount: this.chooseFateCount,
       flags: { ...this.flags },

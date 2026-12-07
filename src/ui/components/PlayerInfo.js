@@ -15,7 +15,7 @@ export function playerPanel(p, t, { active = false, place = '', promiseName = nu
   if (active) panel.classList.add('active');
 
   const head = el('div', 'panel-head');
-  head.append(spriteCanvas(p.gender, p.color, 4), el('strong', null, p.name));
+  head.append(spriteCanvas(p.gender, p.color, 4, p.look), el('strong', null, p.name));
   panel.append(head);
   if (place) panel.append(el('p', 'detail muted', place));
 

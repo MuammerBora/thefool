@@ -4,6 +4,7 @@
 
 import { GameConfig } from './GameConfig.js';
 import { Gender } from './Gender.js';
+import { CharacterLook } from '../render/CharacterLook.js';
 
 export class GameSetup {
   // modeId: 'single' | 'couple' | 'multi'
@@ -33,7 +34,8 @@ export class GameSetup {
       index,
       name,
       gender: player.gender,
-      color: GameConfig.players.colors[index]
+      color: GameConfig.players.colors[index],
+      look: CharacterLook.normalize(player.look, player.gender, player.look?.renk ?? GameConfig.players.colors[index])
     };
   }
 }

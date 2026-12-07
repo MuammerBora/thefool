@@ -194,6 +194,25 @@ export const GameConfig = Object.freeze({
     multi: Object.freeze({ id: 'multi', players: 2, maxPlayers: 4, enabled: true, together: false }) // 2–4 yolcu (FAZ 10, kullanıcı)
   }),
 
+  // FAZ 11 görsel ödüller (Claude önerisi, kullanıcı "önerilerini uygula" dedi): yönelim 16'da (Korkulan/Arınmış)
+  // Alageyik ya da Kurt uzaktan eşlik eder, 25'te (tam) yanında yürür. Yalnız görsel: kaynak vermez, kural değiştirmez.
+  // (kullanıcı, 2026-12-06) Yüksek Geçit'te her zaman bir garnizon: geldiğin yol dışındaki çıkışlar için belge ister.
+  // Belge: Geçit Belgesi ya da Kasaba Mührü (Claude önerisi; kullanıcı "önerilerini uygula" dedi). Kaçış bir kerelik.
+  // (FAZ 11.5, kullanıcı onayı) Kart hafızası: yolcunun son çektiği bu kadar kart yeniden çekilmez
+  cards: Object.freeze({ memory: 8 }),
+  // (FAZ 11.9) Gazinin tüfeği: bu çete konuşmaları ve kartları tüfeği görünce yolu kesmez
+  bandits: Object.freeze({ interactions: Object.freeze(['kapkac', 'kasaba_cete']), cards: Object.freeze(['3.10']), scared: 'tufek_korku' }),
+  homeRoad: 'D', // (FAZ 11.9) eve dönen yolcu için iki yönlü olan ev yolu (belgede START -> D15 tek yönlü)
+  // (FAZ 11.5) Yol olayları: düz kutuda yürüyüşü bitirince bu olasılıkla yolun (görülmemiş) bir konuşması açılır (VARSAYILAN)
+  roads: Object.freeze({ eventChance: 0.35 }),
+  // (FAZ 11.5) Kart bölge etiketleri için özel yerler (A2)
+  cardPlaces: Object.freeze({
+    kanyon: Object.freeze({ roads: ['RRSU'], nodes: ['RRSS12'] }),
+    deniz: Object.freeze({ roads: ['LLLL', 'LLL'], nodes: ['LLL20', 'LLLL25#', 'L10'] })
+  }),
+  garrison: Object.freeze({ node: 'RRSD12', documents: Object.freeze(['gecit_belgesi', 'muhur']), escapeFlag: 'garnizon_kacis' }),
+  visual: Object.freeze({ spiritFar: 16, spiritNear: 25, sparkleMs: 900 }),
+
   // Oyuncu görünümü: sıraya göre giysi rengi; ad boş bırakılırsa "Budala 1" gibi
   players: Object.freeze({
     maxNameLength: 16,
@@ -201,14 +220,27 @@ export const GameConfig = Object.freeze({
   }),
 
   // Açılış: BUDALA ekranı, sonra varsa özel fotoğraf (assets/acilis.jpg). Dosya yoksa atlanır.
+  // (FAZ 11.9.1) Kullanıcının kapak resmi (assets/kapak.jpg, "Budala: Bitmeyen Yolculuk") özel fotoğraf yoksa gösterilir;
+  // ana menünün arka planı da odur. Özel fotoğraf (acilis.*) yayına konmaz, kapak konur.
   splash: Object.freeze({
-    photoPath: 'assets/acilis.jpg'
+    photoPath: 'assets/acilis.jpg',
+    coverPath: 'assets/kapak.jpg'
   }),
 
   // Ayarların varsayılanları (oyuncu değiştirince tarayıcıda saklanır)
   defaultSettings: Object.freeze({
     sound: true,
+    musicVolume: 64,   // FAZ 11: Yolculuk Radyosu
+    natureVolume: 45,  // Doğa sesleri
+    sfxVolume: 80,     // Oyun efektleri
+    radio: 'orman',    // 'orman' | 'han' | 'sessiz'
+    radioTrack: '',     // (FAZ 11.9.1) Oyun Radyosu: çalan parça ('' = listenin ilki)
+    radioShuffle: true, // karışık çal
+    radioPaused: false,
     animationSpeed: 'normal', // 'yavas' | 'normal' | 'hizli'
-    showSplashPhoto: true
-  })
+    showSplashPhoto: true,
+    graphics: 'oto'   // (FAZ 12) harita çözünürlüğü: 'dusuk' | 'oto' | 'yuksek'
+  }),
+  // (FAZ 12) Haritanın çizildiği ekran ölçeği üst sınırı. Zayıf telefonda 'dusuk' akıcılığı artırır.
+  graphics: Object.freeze({ dusuk: 1, oto: 2, yuksek: 4 })
 });

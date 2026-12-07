@@ -37,11 +37,13 @@ export class Endings {
     else if (dostlar.length >= 4) parts.push(s.unvan?.dostlu);
     else if (Quests.finishedCount(player) >= 3) parts.push(s.unvan?.gorevli);
     parts.push(s.unvan?.[`${yon}_${tier}`] ?? s.unvan?.[yon] ?? 'Yolcu');
+    if (flags.eve_girdi && s.unvan?.donen) parts.unshift(s.unvan.donen); // (FAZ 11.5/11.9) eve dönen
     const unvan = parts.filter(Boolean).join(' ');
 
     const p = [];
     const end = player.endNodeId;
-    p.push(fill(s.varis?.[end] ?? s.varis?.genel ?? '{ad} yolun sonuna vardı.', { ad: player.name, yer: nodeName(end) }));
+    if (end === 'START' && flags.donus_yeri && s.varis?.donus) p.push(fill(s.varis.donus, { ad: player.name, yer: nodeName(flags.donus_yeri) }));
+    else p.push(fill(s.varis?.[end] ?? s.varis?.genel ?? '{ad} yolun sonuna vardı.', { ad: player.name, yer: nodeName(end) }));
     p.push(fill(s.yonelim?.[`${yon}_${tier}`] ?? s.yonelim?.[yon] ?? '', { ad: player.name }));
     // Yaptıkları: özel cümlesi olan izler (en çok 3), yoksa sayı
     const deeds = (player.journal ?? []).filter((iz) => s.izler?.[iz]).slice(0, 3).map((iz) => s.izler[iz]);

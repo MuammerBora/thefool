@@ -5,6 +5,7 @@
 
 import { Screen } from '../Screen.js';
 import { el } from '../dom.js';
+import { radioWidget } from '../components/RadioWidget.js';
 import { spriteCanvas } from '../../render/CharacterSprites.js';
 import { GameConfig } from '../../core/GameConfig.js';
 import { GameEvents, GameEvent } from '../../core/GameEvents.js';
@@ -36,6 +37,9 @@ import { ItemCatalog } from '../../items/ItemCatalog.js';
 import { Character } from '../../rules/Character.js';
 import { Energy } from '../../rules/Energy.js';
 import { Errands } from '../../rules/Errands.js';
+import { Terrain } from '../../audio/Terrain.js';
+import { Atmosphere } from '../../rules/Atmosphere.js';
+import { soundPanel } from '../components/SoundPanel.js';
 import { AlignmentPerks } from '../../rules/AlignmentPerks.js';
 import { BurdenEffects } from '../../rules/BurdenEffects.js';
 import { LocationEvents } from '../../rules/LocationEvents.js';
@@ -128,11 +132,22 @@ export class GameScreen extends Screen {
       graph,
       layout,
       renderer: new MapRenderer(graph, layout),
+      pixelRatio: () => GameConfig.graphics[this.context.settings.get('graphics')] ?? GameConfig.graphics.oto,
       stepMs: () => GameConfig.movement.stepMs[this.context.settings.get('animationSpeed')] ?? GameConfig.movement.stepMs.normal,
       onFigureClick: (index) => this.#openInfo(index),
       onExitClick: (code) => this.#chooseExit(code),
-      onIdle: () => this.#render()
+      onIdle: () => this.#render(),
+      onStep: (index, pointId) => {
+        // Adım sesi: yalnız sırası gelenin figürü (çiftte iki kez çalmasın), zemine göre
+        if (index === this.#state.currentPlayerIndex) this.context.audio?.play('adim', { zemin: Terrain.ground(graph, pointId) });
+      }
     });
+    // Efektler (FAZ 11)
+    const audio = this.context.audio;
+    events.on(GameEvent.DICE_ROLLED, () => audio?.play('zar'));
+    events.on(GameEvent.CARD_DRAWN, () => audio?.play('kart'));
+    events.on(GameEvent.CARD_RESOLVED, () => audio?.play('sonuc'));   // kart seçildikten sonra küçük ses
+    events.on(GameEvent.CARD_FINISHED, () => audio?.play('sayfa'));
 
     // Üst çubuk
     const top = el('header', 'hud hud-top');
@@ -142,7 +157,12 @@ export class GameScreen extends Screen {
     const tools = el('div', 'hud-tools');
     this.#ui.overviewBtn = this.#smallButton(this.t('harita.genel_bakis'), () => this.#toggleOverview());
     this.#ui.shopBtn = this.#smallButton(this.t('dukkan.ac'), () => this.#toggleShop());
+    // (FAZ 11.9, kullanıcı) Yolculuk bir yere varınca kendiliğinden bitmez; buradan bitirilir (tur sonunda)
+    this.#ui.journeyBtn = this.#smallButton(this.t('bitis.dugme'), () => this.#toggleEndJourney());
+    this.#ui.journeyBtn.classList.add('end-journey-btn');
     tools.append(
+      this.#ui.journeyBtn,
+      this.#smallButton(this.t('ses.dugme'), () => this.#toggleSound()),
       this.#ui.shopBtn,
       this.#smallButton(this.t('bohca.ac'), () => this.#toggleBundle()),
       this.#smallButton(this.t('defter.ac'), () => this.#toggleJournal()),
@@ -151,6 +171,11 @@ export class GameScreen extends Screen {
       ...(this.context.dev?.enabled ? [this.#smallButton(this.t('hile.dugme'), () => this.#toggleDev())] : []),
       this.#smallButton(this.t('oyun.ana_menu'), () => this.#askMenu())
     );
+    // (FAZ 12, telefon) Dar ekranda araç düğmeleri "☰" menüsünün içinde; bir düğmeye basınca menü kapanır
+    const menuToggle = el('button', 'choice hud-menu-toggle', '☰');
+    menuToggle.title = this.t('oyun.menu_dugme');
+    menuToggle.addEventListener('click', () => top.classList.toggle('tools-open'));
+    tools.addEventListener('click', (e) => { if (e.target.closest('button')) top.classList.remove('tools-open'); });
     const titles = el('div', 'hud-titles');
     this.#ui.cityBadge = el('span', 'city-badge');
     this.#ui.cityBadge.hidden = true;
@@ -160,8 +185,10 @@ export class GameScreen extends Screen {
     badges.append(this.#ui.cityBadge, this.#ui.heavyBadge);
     this.#ui.netBar = el('span', 'net-bar small');
     this.#ui.netBar.hidden = !this.#net;
-    titles.append(this.#ui.turn, this.#ui.place, this.#ui.netBar, badges);
-    top.append(titles, this.#ui.saved, tools);
+    this.#ui.effects = el('div', 'effects-row');
+    this.#ui.effects.hidden = true;
+    titles.append(this.#ui.turn, this.#ui.place, this.#ui.netBar, badges, this.#ui.effects);
+    top.append(titles, this.#ui.saved, menuToggle, tools);
 
     // Zar paneli
     const action = el('section', 'hud hud-dice act-layer');
@@ -218,12 +245,15 @@ export class GameScreen extends Screen {
     this.#ui.cardLayer.hidden = true;
     this.#cardPanel = new CardPanel(this.#ui.cardLayer, this.#cards, this.context.texts,
       () => this.#render(), () => this.#cardFinished());
-    this.#ui.locLayer = el('div', 'card-overlay act-layer');
+    this.#ui.locLayer = el('div', 'card-overlay act-layer scene-layer');
     this.#ui.locLayer.hidden = true;
-    this.#locPanel = new LocationPanel(this.#ui.locLayer, this.#flow, (k, v) => this.t(k, v), ({ moved }) => {
+    this.#locPanel = new LocationPanel(this.#ui.locLayer, this.#flow, (k, v) => this.t(k, v), ({ moved, bitti }) => {
       if (moved) { for (const p of this.#state.players) this.#map.snap(p.index); this.#map.recenter(); }
+      // (FAZ 11.5) Bitiş sahnesinde ya da evde yolculuk bitti: konuşma kapanınca son ve portre gösterilir
+      if (bitti !== undefined && bitti !== null) this.#pendingFinish = bitti;
+      if (this.#pendingFinish !== null && !this.#state.locationVisit) { const i = this.#pendingFinish; this.#pendingFinish = null; this.#announceFinish(i); }
       this.#render();
-    });
+    }, { audio: this.context.audio, speed: () => this.context.settings.get('animationSpeed') });
     this.#ui.infoLayer = el('div', 'card-overlay info-overlay');
     this.#ui.infoLayer.hidden = true;
     this.#ui.infoLayer.addEventListener('click', (e) => {
@@ -278,9 +308,18 @@ export class GameScreen extends Screen {
     this.#ui.confirmLayer.append(confirmBox);
     this.#ui.confirmYes = yes;
 
+    this.#ui.soundLayer = el('div', 'card-overlay bundle-overlay');
+    this.#ui.soundLayer.hidden = true;
+    this.#ui.endLayer = el('div', 'card-overlay bundle-overlay');
+    this.#ui.endLayer.hidden = true;
+    this.#ui.endLayer.addEventListener('click', (e) => { if (e.target === this.#ui.endLayer) this.#toggleEndJourney(); });
     this.#ui.devLayer = el('div', 'dev-panel');
     this.#ui.devLayer.hidden = true;
-    wrap.append(mapLayer, top, action, this.#ui.prompt, this.#ui.players, this.#ui.toast, this.#ui.cardLayer, this.#ui.locLayer, this.#ui.infoLayer, this.#ui.bundleLayer, this.#ui.journalLayer, this.#ui.shopLayer, this.#ui.confirmLayer, this.#ui.devLayer);
+    wrap.append(mapLayer, top, action, this.#ui.prompt, this.#ui.players, this.#ui.toast, this.#ui.cardLayer, this.#ui.locLayer, this.#ui.infoLayer, this.#ui.bundleLayer, this.#ui.journalLayer, this.#ui.shopLayer, this.#ui.confirmLayer, this.#ui.soundLayer, this.#ui.endLayer, this.#ui.devLayer);
+    // (FAZ 11.9.1) Solda Oyun Radyosu
+    const radio = radioWidget((k, v) => this.t(k, v), this.context.audio, { compact: true });
+    radio.classList.add('hud', 'game-radio');
+    wrap.append(radio);
     root.append(wrap);
 
     // Çevrimiçi: sırası gelenin hamlesi odaya yazılır, başkasının hamlesi buraya gelir
@@ -315,6 +354,10 @@ export class GameScreen extends Screen {
         event.preventDefault();
         this.#closeMenuQuestion();
       }
+      return;
+    }
+    if (!this.#ui.soundLayer.hidden) {
+      if (event.key === 'Escape' || event.key === 'Enter') { event.preventDefault(); this.#toggleSound(); }
       return;
     }
     if (this.#infoIndex !== null) {
@@ -358,11 +401,13 @@ export class GameScreen extends Screen {
       else if (k === 'b') this.#toggleBundle();
       return;
     }
-    if (event.key.toLowerCase() === 't' && this.#flow.shop.available(this.#state) && !this.#state.activeCard && !this.#map.busy) {
+    // (hata, kullanıcı 2026-12-06) Kart ya da konuşma açıkken harf tuşları seçenek içindir: B bohçayı, T tezgâhı açmasın
+    const dialogOpen = Boolean(this.#state.activeCard || this.#state.locationVisit);
+    if (event.key.toLowerCase() === 't' && this.#flow.shop.available(this.#state) && !dialogOpen && !this.#map.busy) {
       this.#toggleShop();
       return;
     }
-    if (event.key.toLowerCase() === 'b' && !(this.#state.activeCard && !this.#map.busy)) {
+    if (event.key.toLowerCase() === 'b' && !dialogOpen) {
       this.#toggleBundle();
       return;
     }
@@ -542,6 +587,103 @@ export class GameScreen extends Screen {
   }
 
   // ---- Geliştirici hile paneli (yalnız kodla açılır) ----
+  // Durum değişince çalan sesler: bölge ortamı, konuşma açıldı, görev değişti
+  #cue = { visit: null, quests: null };
+  #soundCues(state) {
+    const audio = this.context.audio;
+    if (!audio) return;
+    audio.setBiome(Terrain.biome(this.context.graph, state.currentPlayer.position));
+    const atmos = Atmosphere.of(this.context.graph, state.round, state.currentPlayer.position);
+    this.#map.setAtmosphere(atmos);
+    audio.setWeather?.(atmos.hava, atmos.siddet);
+    const visit = state.locationVisit?.interactionId ?? null;
+    if (visit && visit !== this.#cue.visit) audio.play('sayfa');
+    this.#cue.visit = visit;
+    // (FAZ 12, kullanıcı) görev başlayınca ve bitince ayrı ses; ara adımda eski kısa nağme
+    const quests = state.players.map((p) => Object.entries(p.story?.gorevler ?? {}).map(([id, q]) => `${id}:${q.durum}:${q.adim}`).join(',')).join('|');
+    if (this.#cue.quests !== null && quests !== this.#cue.quests) {
+      const before = new Map(this.#cue.quests.split(/[|,]/).filter(Boolean).map((s) => { const [id, d] = s.split(':'); return [id, d]; }));
+      const now = quests.split(/[|,]/).filter(Boolean).map((s) => s.split(':'));
+      if (now.some(([id, d]) => d === 'bitti' && before.get(id) !== 'bitti')) audio.play('gorev_bitti');
+      else if (now.some(([id, d]) => d === 'aktif' && before.get(id) !== 'aktif')) audio.play('gorev_basladi');
+      else audio.play('gorev');
+    }
+    this.#cue.quests = quests;
+  }
+
+  // (kullanıcı, 2026-12-06) Sol üstte "Etkiler": o an hareketi ve görüşü etkileyen her şey; kalkınca listeden gider.
+  // Şehir ve ağır bohça rozetleri de bu listenin parçası. Kural uygulamaz; yalnız gösterir.
+  #renderEffects(player, { inCity, heavy }) {
+    const box = this.#ui.effects;
+    const list = [];
+    const add = (text, kind) => list.push({ text, kind });
+    if (player.story?.hiz) add(this.t('etki.hiz', { n: player.story.hiz }), 'pos');
+    if (player.horse === 'isabel') add(this.t('etki.at_hiz', { n: GameConfig.horses.isabel.movementBonus }), 'pos');
+    else if (player.horse) add(this.t(`etki.at_${player.horse}`), 'pos');
+    const light = ItemCatalog.passiveOf(player, 'isik');
+    if (light) add(this.t('etki.isik', { n: light }), 'pos');
+    if (ItemCatalog.passiveOf(player, 'sis_tam')) add(this.t('etki.fener'), 'pos');
+    // (FAZ 11.9, kullanıcı: "bazı eşyalar sırf var olmak için var gibi") bohçadaki eşyaların sürekli etkileri de görünsün
+    const pas = (k) => ItemCatalog.passiveOf(player, k);
+    if (pas('guc_sarti')) add(this.t('etki.guc_esya', { n: pas('guc_sarti') }), 'pos');
+    if (pas('irade_sarti')) add(this.t('etki.irade_esya', { n: pas('irade_sarti') }), 'pos');
+    if (pas('dusuk_zar')) add(this.t('etki.degnek'), 'pos');
+    if (pas('ceza_azalt')) add(this.t('etki.carik'), 'pos');
+    if (pas('dag_siniri')) add(this.t('etki.halat', { n: pas('dag_siniri') }), 'pos');
+    if (pas('kasaba_itibar')) add(this.t('etki.kaval'), 'pos');
+    if (pas('dinlenme_bilgi')) add(this.t('etki.nesne'), 'pos');
+    if (player.bundle.hasItem('tufek')) add(this.t('etki.tufek'), 'pos');
+    if (inCity) add(this.t('harita.sehir_ici_etiket', { n: GameConfig.city.innerSlow }), 'neg');
+    if (heavy) add(this.t('bohca.agir_uyari', { yuk: player.bundle.load, kap: player.bundle.capacity }), 'neg');
+    if (Energy.tired(player)) add(this.t('etki.yorgun'), 'neg');
+    if (player.banditCurse) add(this.t('etki.lanet'), 'neg');
+    if (player.movementPenalty) add(this.t('etki.ceza', { n: player.movementPenalty }), 'neg');
+    box.replaceChildren();
+    box.hidden = list.length === 0;
+    if (!list.length) return;
+    box.append(el('span', 'effects-title', this.t('etki.baslik')));
+    for (const e of list) box.append(el('span', `effect-chip ${e.kind}`, e.text));
+    this.#ui.cityBadge.hidden = true;  // eski rozetler artık listede
+    this.#ui.heavyBadge.hidden = true;
+  }
+
+  // (FAZ 11.9) Yolculuğu Bitir: burada bitir ya da eve yürüyüp evde bitir
+  #toggleEndJourney() {
+    const layer = this.#ui.endLayer;
+    if (!layer.hidden) { layer.hidden = true; layer.replaceChildren(); return; }
+    if (!this.#myTurn() || !this.#flow.canEndJourney(this.#state)) return;
+    const p = this.#state.currentPlayer;
+    const box = el('div', 'bundle-card end-card');
+    const here = this.context.graph.getNode(p.position.nodeId ?? p.position.fromNodeId)?.name ?? '';
+    box.append(el('h3', 'bundle-title', this.t('bitis.baslik')), el('p', 'small', this.t('bitis.metin', { yer: here })));
+    const row = el('div', 'choice-group wrap');
+    const close = () => { layer.hidden = true; layer.replaceChildren(); };
+    const here_ = el('button', 'choice', this.t('bitis.burada', { yer: here }));
+    here_.addEventListener('click', () => { const i = p.index; this.#flow.endJourney(this.#state, 'burada'); close(); this.#announceFinish(i); this.#render(); });
+    const home = el('button', 'choice primary-choice', this.t('bitis.eve'));
+    home.addEventListener('click', () => { this.#flow.endJourney(this.#state, 'eve'); close(); this.#toast(this.t('bitis.eve_toast')); this.#render(); });
+    const cancel = el('button', 'choice', this.t('bitis.vazgec'));
+    cancel.addEventListener('click', close);
+    if (p.position.nodeId === 'START') row.append(here_, cancel); else row.append(here_, home, cancel);
+    box.append(row);
+    layer.replaceChildren(box);
+    layer.hidden = false;
+  }
+
+  // Ses paneli (üst çubuktaki "Ses" düğmesi): müzik, doğa, efekt düzeyleri ve radyo
+  #toggleSound() {
+    const layer = this.#ui.soundLayer;
+    if (!layer.hidden) { layer.hidden = true; layer.replaceChildren(); return; }
+    this.context.audio?.unlock();
+    const box = el('div', 'bundle-card');
+    box.append(el('h3', 'bundle-title', this.t('ses.baslik')), soundPanel((k, v) => this.t(k, v), this.context.settings, this.context.audio));
+    const close = el('button', 'card-continue', this.t('defter.kapat'));
+    close.addEventListener('click', () => this.#toggleSound());
+    box.append(close);
+    layer.replaceChildren(box);
+    layer.hidden = false;
+  }
+
   // Çevrimiçi: bu cihaz şu an oynayabilir mi (yerel oyunda hep evet)
   #myTurn() {
     return !this.#net || this.#net.canAct(this.#state);
@@ -680,6 +822,7 @@ export class GameScreen extends Screen {
   // Başarımlar: kazanılanları kaydet, yenileri duyur
   #recordAchievements(player) {
     for (const a of Achievements.collect(player, this.context.locations?.basarimlar)) {
+      this.context.audio?.play('basarim');
       this.#map.float(player.index, this.t('defter.yeni_basarim', { ad: a.ad }), '#f0d070');
     }
   }
@@ -751,9 +894,10 @@ export class GameScreen extends Screen {
     return out;
   }
 
+  #pendingFinish = null;
   #announceFinish(index) {
     const player = this.#state.players[index];
-    if (player.finished && this.#state.move?.status === MoveStatus.DONE) {
+    if (player.finished && (!this.#state.move || this.#state.move.status === MoveStatus.DONE)) {
       this.#toast(this.t('harita.bitti', { ad: player.name, yer: this.context.graph.getNode(player.endNodeId).name }));
       this.#recordAchievements(player);
       if (!this.#journal.open) this.#journal.show(this.#state, player.index, 'yolculuk'); // yolculuk sonu: portre ve son
@@ -788,6 +932,7 @@ export class GameScreen extends Screen {
   #render() {
     const state = this.#state;
     this.#renderNetBar();
+    this.#soundCues(state);
     // Hile: sınırsız enerji, tam açık harita
     const dev = this.context.dev;
     if (dev?.enabled && dev.get('infiniteEnergy')) for (const p of state.players) p.energy = GameConfig.character.energy.max;
@@ -811,6 +956,7 @@ export class GameScreen extends Screen {
     this.#ui.heavyBadge.hidden = !heavy;
     if (heavy) this.#ui.heavyBadge.textContent = this.t('bohca.agir_uyari', { yuk: player.bundle.load, kap: player.bundle.capacity });
     this.#ui.cityBadge.textContent = this.t('harita.sehir_ici_etiket', { n: GameConfig.city.innerSlow });
+    this.#renderEffects(player, { inCity, heavy });
 
     const roll = state.lastRoll;
     const showRoll = roll && state.phase === TurnPhase.ACTING;
@@ -836,6 +982,14 @@ export class GameScreen extends Screen {
     this.#shopPanel.render(state);
     const shopReady = !busy && this.#flow.shop.available(state) && !state.activeCard;
     this.#ui.shopBtn.hidden = !shopReady;
+    {
+      const cur = this.#state.currentPlayer;
+      const homeward = Boolean(cur.story?.flags?.eve_donuyor);
+      this.#ui.journeyBtn.hidden = !this.#myTurn() || cur.finished;
+      this.#ui.journeyBtn.textContent = homeward ? this.t('bitis.eve_gidiyor') : this.t('bitis.dugme');
+      this.#ui.journeyBtn.disabled = homeward || !this.#flow.canEndJourney(this.#state);
+      this.#ui.journeyBtn.title = this.#ui.journeyBtn.disabled && !homeward ? this.t('bitis.ipucu') : '';
+    }
     if (!shopReady && this.#shopPanel.open) this.#shopPanel.hide();
     if (!busy) this.#afterMove();
 
@@ -965,6 +1119,7 @@ export class GameScreen extends Screen {
         if (o.lock?.sebep === LockReason.LOAD) notes.push(this.t('harita.kilit_yuk', o.lock));
         if (o.lock?.sebep === LockReason.WILL) notes.push(this.t('harita.kilit_irade', o.lock));
         if (o.lock?.sebep === LockReason.REPUTATION) notes.push(this.t('harita.kilit_itibar', o.lock));
+        if (o.lock?.sebep === LockReason.GARRISON) notes.push(this.t('harita.kilit_garnizon'));
         button.append(el('span', 'exit-note', notes.join(' · ')));
         if (o.lock) button.disabled = true;
         else button.addEventListener('click', () => this.#chooseExit(o.code));
@@ -1204,7 +1359,7 @@ export class GameScreen extends Screen {
       );
       text.append(alignmentBar(p, (k, v) => this.t(k, v), { compact: true }));
       text.append(energyBar(p, (k, v) => this.t(k, v), { compact: true }));
-      chip.append(spriteCanvas(p.gender, p.color, 2), text);
+      chip.append(spriteCanvas(p.gender, p.color, 2, p.look), text);
       chip.title = this.t('harita.tikla');
       chip.addEventListener('click', () => this.#openInfo(p.index));
       return chip;

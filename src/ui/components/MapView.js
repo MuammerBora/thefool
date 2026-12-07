@@ -7,6 +7,8 @@
 import { GameConfig } from '../../core/GameConfig.js';
 import { MovementEngine } from '../../rules/MovementEngine.js';
 import { Quests } from '../../rules/Quests.js';
+import { AlignmentPerks } from '../../rules/AlignmentPerks.js';
+import { Energy } from '../../rules/Energy.js';
 
 const CLICK_TOLERANCE = 5; // bu kadar pikselden az kaydıysa sürükleme değil tıklama
 
@@ -33,14 +35,26 @@ export class MapView {
   #savedZoom = GameConfig.map.zoom.follow;
   #hits = [];
   #floats = []; // { index, text, color, born }
-  #revealAll = false; // geliştirici: haritayı tamamen göster
+  #revealAll = false;
+  #atmos = null; // geliştirici: haritayı tamamen göster
   #drag = null;
+  #pointers = new Map(); // dokunmatik: parmaklar (iki parmakla yakınlaştırma)
+  #pinch = null;
+  #lastDraw = 0;
+  #minFrameMs = (typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches) ? 33 : 0; // telefon ~30 FPS (pil)
+  #prevPending = new Set();
+  #dissolves = [];       // yeni açılan kutularda dağılan bulutlar { x, y, born, seed }
   #frame = 0;
   #last = 0;
   #wasBusy = false;
   #resizeObserver;
 
-  constructor(container, { graph, layout, renderer, stepMs, onFigureClick, onExitClick, onIdle }) {
+  #onStep;
+
+  #pixelRatio;
+  constructor(container, { graph, layout, renderer, stepMs, onFigureClick, onExitClick, onIdle, onStep = null, pixelRatio = null }) {
+    this.#pixelRatio = pixelRatio;
+    this.#onStep = onStep; // her kutuya varışta (adım sesi)
     this.#graph = graph;
     this.#layout = layout;
     this.#renderer = renderer;
@@ -109,6 +123,11 @@ export class MapView {
     Object.assign(fig, { x: p.x, y: p.y, queue: [], from: null, t: 0 });
   }
 
+  // Hava ve vakit (FAZ 11; GameScreen her çizimde verir)
+  setAtmosphere(a) {
+    this.#atmos = a;
+  }
+
   setRevealAll(on) {
     this.#revealAll = on;
   }
@@ -118,7 +137,11 @@ export class MapView {
     // Aynı anda gelen yazılar üst üste binmesin: sırayla yükselir
     const now = performance.now();
     const last = this.#floats.reduce((m, f) => Math.max(m, f.born), -Infinity);
-    this.#floats.push({ index: playerIndex, text, color, born: Math.max(now, last + 700) });
+    const born = Math.max(now, last + 700);
+    this.#floats.push({ index: playerIndex, text, color, born });
+    // İyi bir şey olunca (+…) figürün çevresinde minik parıltı
+    const fig = this.#figures.get(playerIndex);
+    if (fig && /^\+/.test(String(text).trim())) fig.sparkleUntil = born + GameConfig.visual.sparkleMs;
   }
 
   toggleOverview() {
@@ -157,7 +180,7 @@ export class MapView {
   }
 
   #resize() {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, this.#pixelRatio?.() ?? Infinity); // FAZ 12: çözünürlük ayarı
     const { width, height } = this.#viewSize();
     this.#canvas.width = Math.round(width * dpr);
     this.#canvas.height = Math.round(height * dpr);
@@ -183,7 +206,7 @@ export class MapView {
     this.#last = time;
     this.#advanceFigures(dt);
     if (this.#follow) this.#centerOnActive(false);
-    this.#draw(time);
+    if (time - this.#lastDraw >= this.#minFrameMs - 1) { this.#lastDraw = time; this.#draw(time); }
 
     const busy = this.busy;
     if (this.#wasBusy && !busy) this.#onIdle?.();
@@ -193,7 +216,7 @@ export class MapView {
 
   #advanceFigures(dt) {
     const stepMs = Math.max(16, this.#stepMs());
-    for (const fig of this.#figures.values()) {
+    for (const [index, fig] of this.#figures) {
       if (!fig.queue.length) continue;
       if (!fig.from) {
         fig.from = { x: fig.x, y: fig.y };
@@ -204,10 +227,16 @@ export class MapView {
       const k = Math.min(1, fig.t);
       fig.x = fig.from.x + (target.x - fig.from.x) * k;
       fig.y = fig.from.y + (target.y - fig.from.y) * k;
-      if (Math.abs(target.x - fig.from.x) > 1) fig.flip = target.x < fig.from.x; // gittiği yöne baksın
+      // Gittiği yöne baksın (FAZ 11: dört yön): dikey ağırlıklıysa öne/arkaya, değilse yana (sola = aynalı)
+      const mx = target.x - fig.from.x, my = target.y - fig.from.y;
+      if (Math.abs(my) > Math.abs(mx) * 1.2) fig.dir = my < 0 ? 'arka' : 'on';
+      else if (Math.abs(mx) > 1) { fig.dir = 'yan'; fig.flip = mx < 0; }
       fig.walk = k;          // adımın neresinde (0-1)
       fig.steps = (fig.steps ?? 0) + (k >= 1 ? 1 : 0);
       if (k >= 1) {
+        this.#onStep?.(index, target.id);
+        // (kullanıcı, FAZ 11) kanyonun engebesi hissedilsin: uçurum yolunda her adımda kamera hafifçe sarsılır (yalnız görünüm)
+        if (/^RRSU/.test(String(target.id ?? ''))) this.#shakeUntil = performance.now() + 240;
         fig.queue.shift();
         fig.from = null;
         if (!fig.queue.length) fig.walk = 0;
@@ -215,9 +244,12 @@ export class MapView {
     }
   }
 
+  #shakeUntil = 0;
   #draw(time) {
     if (!this.#state) return;
-    const view = { ...this.#viewSize(), cam: this.#cam };
+    const left = this.#shakeUntil - performance.now();
+    const cam = left > 0 ? { ...this.#cam, x: this.#cam.x + Math.sin(left / 18) * 3 * (left / 240), y: this.#cam.y + Math.cos(left / 23) * 2 * (left / 240) } : this.#cam;
+    const view = { ...this.#viewSize(), cam };
     let viewer = this.#state.currentPlayer;
     if (this.#revealAll) {
       // Sis yokmuş gibi: bütün yollar ve düğümler açık (kayda dokunmaz)
@@ -240,12 +272,35 @@ export class MapView {
         pointId: MovementEngine.pointIdOf(this.#graph, p.position), // durduğu kutu (öbür yolcunun yeri sisli olsa da görünür)
         // Yürürken: her adımda bir zıplama, bacaklar sırayla, ayakta toz
         hop: fig.queue.length ? Math.sin(fig.walk * Math.PI) : 0,
-        frame: fig.queue.length && fig.walk > 0.25 && fig.walk < 0.75 ? 1 : 0,
+        // Yürüyüş: adımlar sırayla sol-sağ (kare 1 ve 2), dururken kare 0
+        frame: fig.queue.length && fig.walk > 0.2 && fig.walk < 0.8 ? ((fig.steps ?? 0) % 2 ? 2 : 1) : 0,
+        dir: fig.dir ?? 'on',
+        look: p.look ?? null,
         flip: Boolean(fig.flip),
-        dust: fig.queue.length ? Math.max(0, 1 - fig.walk * 3) : 0
+        dust: fig.queue.length ? Math.max(0, 1 - fig.walk * 3) : 0,
+        // FAZ 11: at üstünde, Alageyik/Kurt eşliği, durum işaretleri
+        horse: p.horse ?? null,
+        spirit: this.#spiritOf(p),
+        tired: Energy.tired(p),
+        uneasy: p.bundle?.burdens?.includes('Huzursuzluk') ?? false,
+        // Şile barınağından can dostu (çiftte yalnız önden gidenin yanında)
+        pet: GameConfig.modes[this.#state.modeId]?.together && p.index !== this.#state.currentPlayerIndex ? null
+          : (['kopek', 'kedi', 'tavsan'].find((t) => p.story?.flags?.[`evcil_${t}`]) ?? null),
+        walking: fig.queue.length > 0,
+        atStart: p.position?.nodeId === 'START' && this.#state.round === 1 && !fig.queue.length,
+        sparkle: (fig.sparkleUntil ?? 0) > time ? ((fig.sparkleUntil - time) / GameConfig.visual.sparkleMs) : 0
       };
-    });
+    }).filter((f) => !(this.#state.players[f.index].story?.flags?.eve_girdi && !this.#state.players[f.index].position?.roadCode && !this.#figures.get(f.index)?.queue.length)); // (FAZ 11.9) evine girdi: haritada görünmez
     this.#floats = this.#floats.filter((f) => time - f.born < 1800);
+    // Figür vardıkça açılan kutular: orada bulut dağılır
+    const pending = new Set([...this.#figures.values()].flatMap((f) => f.queue.map((q) => q.id)));
+    for (const id of this.#prevPending) {
+      if (pending.has(id) || this.#dissolves.length > 24) continue;
+      const p = this.#layout.pointOf(id);
+      if (p) this.#dissolves.push({ x: p.x, y: p.y, born: time, seed: (id.length * 7 + id.charCodeAt(id.length - 1)) % 97 });
+    }
+    this.#prevPending = pending;
+    this.#dissolves = this.#dissolves.filter((d) => time - d.born < 750);
     this.#hits = this.#renderer.draw(this.#ctx, view, {
       viewer,
       figures,
@@ -253,9 +308,11 @@ export class MapView {
       preview: this.busy ? 0 : this.#preview,
       aheadPreview: this.busy ? 0 : this.#aheadPreview,
       // Henüz yürünmemiş kutular: sis figür vardıkça açılır
-      pending: new Set([...this.#figures.values()].flatMap((f) => f.queue.map((q) => q.id))),
+      pending,
+      dissolves: this.#dissolves.map((d) => ({ ...d, age: (time - d.born) / 750 })),
       ghost: this.busy ? 0 : GameConfig.fog.ghostTiles,
       window: this.#window, // net açık kutu sayısı: yarı saydamlar bundan sonra başlar
+      atmos: this.#atmos,
       floats: this.#floats.map((f) => ({ ...f, age: (time - f.born) / 1800 })),
       time
     });
@@ -265,9 +322,43 @@ export class MapView {
     const canvas = this.#canvas;
     canvas.addEventListener('pointerdown', (e) => {
       canvas.setPointerCapture(e.pointerId);
+      this.#pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.#pointers.size === 2) {
+        // İki parmak: yakınlaştırma başlar; sürükleme tıklama sayılmaz
+        const [a, b] = [...this.#pointers.values()];
+        this.#pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, zoom: this.#cam.zoom };
+        if (this.#drag) this.#drag.moved = true;
+        return;
+      }
       this.#drag = { x: e.clientX, y: e.clientY, camX: this.#cam.x, camY: this.#cam.y, moved: false };
     });
+    const release = (e) => {
+      this.#pointers.delete(e.pointerId);
+      if (this.#pointers.size < 2 && this.#pinch) {
+        this.#pinch = null;
+        // Kalan parmak sürüklemeyi bulunduğu yerden sürdürür (kamera sıçramasın)
+        const rest = [...this.#pointers.values()][0];
+        this.#drag = rest ? { x: rest.x, y: rest.y, camX: this.#cam.x, camY: this.#cam.y, moved: true } : null;
+      }
+    };
+    canvas.addEventListener('pointercancel', (e) => { release(e); this.#drag = null; });
     canvas.addEventListener('pointermove', (e) => {
+      if (this.#pointers.has(e.pointerId)) this.#pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (this.#pinch && this.#pointers.size >= 2) {
+        const [a, b] = [...this.#pointers.values()];
+        const rect = canvas.getBoundingClientRect();
+        const mid = { x: (a.x + b.x) / 2 - rect.left, y: (a.y + b.y) / 2 - rect.top };
+        const view = this.#viewSize();
+        // Parmakların ortasındaki nokta yerinde kalsın
+        const world = { x: this.#cam.x + (mid.x - view.width / 2) / this.#cam.zoom, y: this.#cam.y + (mid.y - view.height / 2) / this.#cam.zoom };
+        const { min, max } = GameConfig.map.zoom;
+        this.#cam.zoom = Math.max(min, Math.min(max, this.#pinch.zoom * (Math.hypot(a.x - b.x, a.y - b.y) / this.#pinch.dist)));
+        this.#cam.x = world.x - (mid.x - view.width / 2) / this.#cam.zoom;
+        this.#cam.y = world.y - (mid.y - view.height / 2) / this.#cam.zoom;
+        this.#follow = false;
+        this.#overview = false;
+        return;
+      }
       if (!this.#drag) {
         const hit = this.#hitAt(e);
         canvas.style.cursor = hit ? 'pointer' : 'grab';
@@ -284,6 +375,9 @@ export class MapView {
       }
     });
     canvas.addEventListener('pointerup', (e) => {
+      const pinching = this.#pointers.size >= 2;
+      release(e);
+      if (pinching) return; // ikinci parmak kalktı: sürükleme yeniden başlamasın
       const drag = this.#drag;
       this.#drag = null;
       if (drag && !drag.moved) {
@@ -299,6 +393,16 @@ export class MapView {
       this.#cam.zoom = Math.max(min, Math.min(max, this.#cam.zoom * factor));
       this.#overview = false;
     }, { passive: false });
+  }
+
+  // Yönelim eşiğinde eşlik eden hayvan: { tur: 'geyik'|'kurt', yakin } | null
+  #spiritOf(p) {
+    const { spiritFar, spiritNear } = GameConfig.visual;
+    for (const [yon, tur] of [['Alageyik', 'geyik'], ['Kurt', 'kurt']]) {
+      const lv = AlignmentPerks.level(p, yon);
+      if (lv >= spiritFar) return { tur, yakin: lv >= spiritNear };
+    }
+    return null;
   }
 
   #hitAt(event) {

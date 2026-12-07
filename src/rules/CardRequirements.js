@@ -8,6 +8,23 @@ import { BurdenEffects } from './BurdenEffects.js';
 // Bohçadaki eşyanın şarta kattığı (FAZ 5): Bıçak/Silah Güce, Fener İradeye
 const ITEM_BONUS = Object.freeze({ 'Güç': 'guc_sarti', 'İrade': 'irade_sarti' });
 
+// (FAZ 11.9) Bohçadaki eşyanın bir kaynağa şartlarda kattığı (Bıçak/Silah Güç, Fener İrade): kartta, mekânda, düelloda
+export function itemBonus(player, kaynak) {
+  return ITEM_BONUS[kaynak] ? ItemCatalog.passiveOf(player, ITEM_BONUS[kaynak]) : 0;
+}
+
+// (FAZ 11.9, kullanıcı) "4 İrade istiyor" denen seçenek seçilince o kadar kaynak harcanır; eşyanın kattığı kısım harcanmaz.
+// Dönen: etkiler listesi (uygulayıcıya verilir)
+export function spendFor(rule, player) {
+  const out = [];
+  for (const [kaynak, gerekli] of Object.entries(rule ?? {})) {
+    const n = Math.max(0, gerekli - itemBonus(player, kaynak));
+    if (!n) continue;
+    out.push(kaynak === 'Enerji' ? { islem: 'enerji', delta: -n } : { kaynak, delta: -n });
+  }
+  return out;
+}
+
 export class CardRequirements {
   #active;
   #rules;
@@ -19,6 +36,11 @@ export class CardRequirements {
 
   get active() {
     return this.#active;
+  }
+
+  // Seçeneğin şartı (yoksa null)
+  rule(cardId, optionKey) {
+    return this.#active ? this.#rules[`${cardId}:${optionKey}`] ?? null : null;
   }
 
   // Şart tutmuyorsa { kaynak, gerekli, mevcut } döner; tutuyorsa ya da şart yoksa null

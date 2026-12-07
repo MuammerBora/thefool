@@ -1,9 +1,10 @@
 // BUDALA — Ayarlar
 // Ses, animasyon hızı ve açılış fotoğrafı. Değişiklik anında kaydedilir.
-// Ses ve animasyon hızı şimdilik sadece saklanıyor; etkileri ilgili fazlarda (hareket, ses) bağlanacak.
+// Ses (FAZ 11): Müzik / Doğa / Efekt düzeyleri ve radyo kanalı SoundPanel'de; AudioManager'a anında bağlı.
 
 import { Screen } from '../Screen.js';
 import { el } from '../dom.js';
+import { soundPanel } from '../components/SoundPanel.js';
 
 export class SettingsScreen extends Screen {
   #list;
@@ -17,6 +18,7 @@ export class SettingsScreen extends Screen {
     const reset = el('button', 'link-btn', this.t('ayarlar.sifirla'));
     reset.addEventListener('click', () => {
       this.context.settings.resetToDefaults();
+      this.context.audio?.applySettings();
       this.#renderRows();
     });
     const back = el('button', 'link-btn', this.t('genel.geri'));
@@ -29,14 +31,17 @@ export class SettingsScreen extends Screen {
 
   #renderRows() {
     this.#list.replaceChildren(
-      this.#choiceRow('sound', this.t('ayarlar.ses'), [
-        [true, this.t('genel.acik')],
-        [false, this.t('genel.kapali')]
-      ]),
+      el('h3', 'setting-title', this.t('ses.baslik')),
+      soundPanel((k, v) => this.t(k, v), this.context.settings, this.context.audio),
       this.#choiceRow('animationSpeed', this.t('ayarlar.animasyon'), [
         ['yavas', this.t('ayarlar.yavas')],
         ['normal', this.t('ayarlar.normal')],
         ['hizli', this.t('ayarlar.hizli')]
+      ]),
+      this.#choiceRow('graphics', this.t('ayarlar.grafik'), [
+        ['dusuk', this.t('ayarlar.grafik_dusuk')],
+        ['oto', this.t('ayarlar.grafik_oto')],
+        ['yuksek', this.t('ayarlar.grafik_yuksek')]
       ]),
       this.#choiceRow('showSplashPhoto', this.t('ayarlar.foto'), [
         [true, this.t('genel.acik')],

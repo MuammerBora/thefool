@@ -44,7 +44,13 @@ export class InventoryPanel {
     const inventory = this.#flow.inventory;
     const movement = this.#flow.movement;
     const box = el('div', 'bundle-card');
-    box.append(el('h3', 'bundle-title', this.#t('bohca.baslik')));
+    // (FAZ 11.9) Başlıkta da kapatma düğmesi: bohça uzayınca alttaki "Kapat"ı aramak gerekmesin
+    const head = el('div', 'bundle-title-row');
+    const x = el('button', 'choice close-x', '✕');
+    x.title = this.#t('bohca.kapat');
+    x.addEventListener('click', () => { this.hide(); this.#onChange(); });
+    head.append(el('h3', 'bundle-title', this.#t('bohca.baslik')), x);
+    box.append(head);
 
     const canDrop = state.move ? movement.canDropAtNode(state) : false;
     for (const member of inventory.partyOf(state)) {

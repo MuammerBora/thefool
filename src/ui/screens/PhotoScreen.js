@@ -17,8 +17,11 @@ export class PhotoScreen extends Screen {
     img.addEventListener('load', () => {
       wrap.append(img, el('p', 'blink', this.t('acilis.devam')));
     });
-    img.addEventListener('error', () => this.#continue()); // fotoğraf yok: atla
-    img.src = GameConfig.splash.photoPath;
+    // Özel fotoğraf yoksa kapak resmi; o da yoksa atla
+    const paths = [GameConfig.splash.photoPath, GameConfig.splash.coverPath].filter(Boolean);
+    let i = 0;
+    img.addEventListener('error', () => { i += 1; if (i < paths.length) img.src = paths[i]; else this.#continue(); });
+    img.src = paths[0];
 
     wrap.addEventListener('click', () => this.#continue());
     root.append(wrap);

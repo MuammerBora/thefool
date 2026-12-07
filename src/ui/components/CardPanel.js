@@ -4,6 +4,7 @@
 
 import { el } from '../dom.js';
 import { CardStage } from '../../rules/CardFlow.js';
+import { cardArt } from '../../render/CardArt.js';
 
 // Destelerin kart üstü renk şeridi
 const DECK_COLORS = Object.freeze({
@@ -17,6 +18,7 @@ export class CardPanel {
   #texts;
   #onChange;
   #onFinished;
+  #seen = { card: null, stage: null }; // açılış ve sonuç animasyonu yalnız ilk görünüşte
 
   // onChange: kart üzerinde bir şey değişince oyun ekranı kendini yeniden çizsin
   // onFinished: kart kapanınca (harita etkileri uygulansın diye)
@@ -42,15 +44,21 @@ export class CardPanel {
     const card = this.#flow.cardOf(entry);
     const player = state.players[entry.playerIndex];
 
-    const box = el('article', 'card');
+    const box = el('article', `card deck-${entry.deckId}`);
     box.style.setProperty('--deck-color', DECK_COLORS[entry.deckId] ?? '#888');
+    // FAZ 11: kart açılırken dönerek gelir; sonuç açılınca parıltı
+    const cardKey = `${entry.playerIndex}|${entry.deckId}|${entry.cardId}|${state.round}`;
+    if (this.#seen.card !== cardKey) { box.classList.add('card-enter'); this.#seen = { card: cardKey, stage: entry.stage }; }
+    else if (this.#seen.stage !== entry.stage) { box.classList.add('card-reveal'); this.#seen.stage = entry.stage; }
 
     const head = el('header', 'card-head');
     head.append(
       el('span', 'card-deck', this.#flow.deckName(entry.deckId)),
       el('span', 'card-owner', player.name)
     );
-    box.append(head, el('h3', 'card-title', card.title));
+    const art = el('div', 'card-art-frame');
+    art.append(cardArt(entry.deckId, { id: entry.cardId, title: card.title }));
+    box.append(head, art, el('h3', 'card-title', card.title));
 
     const text = el('p', card.textType === 'diyalog' ? 'card-text dialog' : 'card-text', card.textType === 'diyalog' ? `“${card.text}”` : card.text);
     box.append(text);
@@ -65,7 +73,7 @@ export class CardPanel {
     const wrap = el('div', 'card-options');
 
     if (entry.cancelled) {
-      wrap.append(el('p', 'ok', this.#t('kart.iptal_edildi')));
+      wrap.append(el('p', 'ok', this.#t(entry.cancelReason === 'tufek' ? 'kart.iptal_tufek' : 'kart.iptal_edildi')));
       wrap.append(this.#button(this.#t('kart.devam'), () => this.#choose(state, null), 'card-continue'));
       return wrap;
     }
@@ -203,6 +211,7 @@ export class CardPanel {
       return lock.esya ? this.#t('kart.kilit_sart_esya', lock) : this.#t('kart.kilit_sart', lock);
     }
     if (lock.sebep === 'esya') return this.#t('kart.kilit_esya', lock);
+    if (lock.sebep === 'at_var') return this.#t('dukkan.at_var');
     if (lock.sebep === 'gozetlenme') return this.#t('kart.kilit_gozetlenme', lock);
     return this.#t('kart.kilitli');
   }

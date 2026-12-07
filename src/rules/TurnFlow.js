@@ -7,6 +7,7 @@
 
 import { Quests } from './Quests.js';
 import { Wishes } from './Wishes.js';
+import { ItemCatalog } from '../items/ItemCatalog.js';
 import { GameEvent } from '../core/GameEvents.js';
 import { TurnPhase } from '../core/state/GameState.js';
 import { MoveStatus } from './MovementEngine.js';
@@ -35,6 +36,7 @@ export class TurnFlow {
   constructor({ turns, movement, cards, mapEffects, graph, events, inventory = null, shop = null, trade = null, errands = null, locations = null }) {
     this.#errands = errands ?? new Errands(graph);
     this.#locations = locations;
+    movement.endScenes = Boolean(locations); // (FAZ 11.5) bitiş sahneleri ve ev ancak konuşmalar varken
     this.#inventory = inventory;
     this.#shop = shop;
     this.#trade = trade;
@@ -75,6 +77,26 @@ export class TurnFlow {
     this.#moved(state);
   }
 
+  // (FAZ 11.9, kullanıcı) Üstteki "Yolculuğu Bitir": tur sonunda; 'burada' ya da 'eve' (eve yürüyüp evde bitir)
+  canEndJourney(state) {
+    const p = state.currentPlayer;
+    return !p.finished && this.canEndTurn(state) && !p.story?.flags?.eve_donuyor;
+  }
+
+  endJourney(state, mode) {
+    if (!this.canEndJourney(state)) throw new Error('Şu an yolculuk bitirilemez.');
+    const p = state.currentPlayer;
+    this.#movement.endJourney(state, p.index, mode);
+    for (const m of this.#movement.party(state)) {
+      if (!m.finished) continue;
+      if (BurdenEffects.breakPromiseOnFinish(m)) TurnFlow.notice(state, m.index, 'yuk.ihanet', { ad: m.name });
+      const w = Wishes.finalize(m);
+      if (w !== null) TurnFlow.notice(state, m.index, w ? 'dilek.gerceklesti' : 'dilek.olmadi', { ad: m.name, dilek: Wishes.of(m).ad });
+    }
+    this.#events.emit(GameEvent.MAP_CHANGED, { state, effects: [] });
+    return p.finished;
+  }
+
   get errands() {
     return this.#errands;
   }
@@ -96,6 +118,17 @@ export class TurnFlow {
       }
     } else if (result.emanet === 'yuzlesme') {
       Errands.settleOpened(talker);
+    }
+    // (FAZ 11.5) Bitiş sahnesi ya da evde karar: yolculuk biter, eve dönülür ya da devam edilir
+    if (result.son) {
+      this.#movement.settleEnd(state, talker.index, result.son);
+      for (const p of this.#movement.party(state)) {
+        if (!p.finished) continue;
+        if (BurdenEffects.breakPromiseOnFinish(p)) TurnFlow.notice(state, p.index, 'yuk.ihanet', { ad: p.name });
+        const w = Wishes.finalize(p);
+        if (w !== null) TurnFlow.notice(state, p.index, w ? 'dilek.gerceklesti' : 'dilek.olmadi', { ad: p.name, dilek: Wishes.of(p).ad });
+      }
+      if (talker.finished) result.bitti = talker.index;
     }
     this.#perkGifts(state);
     this.#events.emit(GameEvent.ITEM_CHANGED, { state });
@@ -356,6 +389,9 @@ export class TurnFlow {
       const p = state.players[r.playerIndex];
       const pos = p.position;
       const inCity = pos.nodeId ? Boolean(this.#graph.getNode(pos.nodeId)?.sehir) : Boolean(this.#graph.getRoad(pos.roadCode)?.street);
+      // (FAZ 11.9) Esrarengiz Nesne: her dinlenişte +1 Bilgi
+      const learn = ItemCatalog.passiveOf(p, 'dinlenme_bilgi');
+      if (learn) { p.resources.add('Bilgi', learn); TurnFlow.notice(state, p.index, 'esya.nesne_bilgi', { ad: p.name, n: learn }); }
       if (p.story?.flags?.mibo_evi && inCity) {
         r.ev = Energy.add(p, GameConfig.city.homeRest);
         if (r.ev) TurnFlow.notice(state, p.index, 'mimar.ev_dinlenme', { n: r.ev });

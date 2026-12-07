@@ -59,6 +59,7 @@ export class Wishes {
       case 'esya': return player.bundle.hasItem(k.id);
       case 'varis': return player.endNodeId === k.yer || Boolean(story.flags?.[`varis_${k.yer}`]);
       case 'bayrak': return Boolean(story.flags?.[k.ad]);
+      case 'bayrak_biri': return (k.adlar ?? []).some((ad) => Boolean(story.flags?.[ad])); // (FAZ 11.5) bayraklardan biri
       case 'gorev': return Quests.finishedCount(player) >= k.en_az;
       case 'yonelim': return AlignmentPerks.level(player, k.yon) >= k.en_az;
       case 'kaynak': return player.resources.get(k.ad) >= k.en_az;
