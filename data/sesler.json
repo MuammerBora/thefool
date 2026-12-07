@@ -1,0 +1,49 @@
+{
+  "_not": "Oyun Radyosu (FAZ 11.9.1): kullanıcının parçaları. Yeni parça eklemek için dosyayı assets/ses/ içine koy ve buraya bir satır ekle. Oyunun ürettiği kanallar listeye kendiliğinden eklenir. Play Store'da yayımlamadan önce her parçanın lisansının ticari kullanıma izin verdiğinden emin ol.",
+  "parcalar": [
+    {
+      "ad": "Balkan Kelt",
+      "dosya": "assets/ses/Balkan-Celtic.mp3"
+    },
+    {
+      "ad": "Ama Neden",
+      "dosya": "assets/ses/But Why.mp3"
+    },
+    {
+      "ad": "Enerji",
+      "dosya": "assets/ses/Energy.mp3"
+    },
+    {
+      "ad": "Kaval Havası",
+      "dosya": "assets/ses/Flutism.mp3"
+    },
+    {
+      "ad": "Hebu",
+      "dosya": "assets/ses/Hebu.mp3"
+    },
+    {
+      "ad": "Kemençe",
+      "dosya": "assets/ses/Kemence.mp3"
+    },
+    {
+      "ad": "Orta Çağ",
+      "dosya": "assets/ses/Medieval.mp3"
+    },
+    {
+      "ad": "Yeni Yol",
+      "dosya": "assets/ses/NewRoad.mp3"
+    },
+    {
+      "ad": "Piksel Budala",
+      "dosya": "assets/ses/Pixel The Fool.mp3"
+    },
+    {
+      "ad": "Güneş",
+      "dosya": "assets/ses/Sunshine.mp3"
+    },
+    {
+      "ad": "Kış",
+      "dosya": "assets/ses/Winter.mp3"
+    }
+  ]
+}

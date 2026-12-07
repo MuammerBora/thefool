@@ -6,6 +6,27 @@
     },
     "SL8": {
       "giris": "koy_terk"
+    },
+    "RRSD12": {
+      "giris": "garnizon_ilk"
+    },
+    "SSSL25#": {
+      "giris": "bozkurt_ilk"
+    },
+    "LLLL25#": {
+      "giris": "liman_varis"
+    },
+    "RRSS25#": {
+      "giris": "yayla_varis"
+    },
+    "RRRL25#": {
+      "giris": "kaynak_varis"
+    },
+    "RRRR25#": {
+      "giris": "zirve_varis"
+    },
+    "START": {
+      "giris": "ev_donus"
     }
   },
   "karakterler": {
@@ -140,6 +161,180 @@
     },
     "rifat": {
       "ad": "Rıfat Bey"
+    },
+    "yigit": {
+      "ad": "Yiğit"
+    },
+    "gecit_zabiti": {
+      "ad": "Garnizon Zabiti"
+    },
+    "demirci_dayi": {
+      "ad": "İhtiyar Demirci"
+    },
+    "asker": {
+      "ad": "Er Kâzım"
+    },
+    "fenerci": {
+      "ad": "Fenerci Nadide"
+    },
+    "tarlaci_kadin": {
+      "ad": "Harmandaki Kadın"
+    },
+    "camasirci_kizlar": {
+      "ad": "Dere Başındaki Kızlar"
+    },
+    "cinar_delikanli": {
+      "ad": "Ağaç Oyan Delikanlı"
+    },
+    "sapanci_cocuk": {
+      "ad": "Sapanlı Çocuk"
+    },
+    "degirmen_ciragi": {
+      "ad": "Değirmen Çırağı"
+    },
+    "kamis_dede": {
+      "ad": "Kamışçı Dede"
+    },
+    "oduncular": {
+      "ad": "Oduncular"
+    },
+    "inekli_kiz": {
+      "ad": "İneğini Arayan Kız"
+    },
+    "tasci_usta": {
+      "ad": "Taşçı Usta"
+    },
+    "kervanci": {
+      "ad": "Kervancı"
+    },
+    "ag_ustasi": {
+      "ad": "Ağ Ören Balıkçı"
+    },
+    "satranc_ihtiyarlar": {
+      "ad": "Satranççı İhtiyarlar"
+    },
+    "marangoz": {
+      "ad": "Marangoz"
+    },
+    "ardicci": {
+      "ad": "Ardıç Toplayan Kadın"
+    },
+    "kopru_bekcisi": {
+      "ad": "Sahte Köprü Bekçisi"
+    },
+    "yorgun_ulak": {
+      "ad": "Yorgun Ulak"
+    },
+    "yoruk_coban": {
+      "ad": "Yörük Çoban"
+    },
+    "yabanci_denizci": {
+      "ad": "Yabancı Denizci"
+    },
+    "canci": {
+      "ad": "Çan Bekçisi"
+    },
+    "avci": {
+      "ad": "Avcı"
+    },
+    "hanci_cirak": {
+      "ad": "Hancının Çırağı"
+    },
+    "yazit_okuyan": {
+      "ad": "Yazıt Okuyan Derviş"
+    },
+    "testili_kizlar": {
+      "ad": "Testili Kızlar"
+    },
+    "dagci": {
+      "ad": "Zirveden Dönen Dağcı"
+    },
+    "yol_iscileri": {
+      "ad": "Yol İşçileri"
+    },
+    "sis_rehberi": {
+      "ad": "Sis Rehberi"
+    },
+    "sapka_peşinde": {
+      "ad": "Şapkasını Kovalayan Adam"
+    },
+    "merakli_cocuklar": {
+      "ad": "Meraklı Çocuklar"
+    },
+    "donen_koylu": {
+      "ad": "Köyüne Dönen Adam"
+    },
+    "nalbant": {
+      "ad": "Nalbant"
+    },
+    "nobetci": {
+      "ad": "Yüksek Yol Nöbetçisi"
+    },
+    "bulut_cobani": {
+      "ad": "Bulut Çobanı"
+    },
+    "kovaci": {
+      "ad": "Kuyucu Kadın"
+    },
+    "acemi_asker": {
+      "ad": "Acemi Er"
+    },
+    "kedici_teyze": {
+      "ad": "Kedili Teyze"
+    },
+    "simitci_cirak": {
+      "ad": "Fırıncı Çırağı"
+    },
+    "ihtiyar_yolcu": {
+      "ad": "Yaşlı Yolcu"
+    },
+    "gezgin_ressam": {
+      "ad": "Gezgin Ressam"
+    },
+    "mantarci": {
+      "ad": "Mantarcı"
+    },
+    "sal_ustasi": {
+      "ad": "Salcı"
+    },
+    "keci_cobani": {
+      "ad": "Keçi Çobanı"
+    },
+    "sokak_calgicisi": {
+      "ad": "Sokak Çalgıcısı"
+    },
+    "yaban_arisi": {
+      "ad": "Arıcı"
+    },
+    "liman_reisi": {
+      "ad": "Gemici Reis Hızır"
+    },
+    "sapkaci": {
+      "ad": "Şapkacı Kadın"
+    },
+    "yayla_cobani": {
+      "ad": "Çoban Dursun"
+    },
+    "kaynak_anasi": {
+      "ad": "Su Bekçisi Ana"
+    },
+    "kaptan": {
+      "ad": "Kaptan Nuri"
+    },
+    "gazi": {
+      "ad": "Temel Gazi"
+    },
+    "erzakci": {
+      "ad": "Erzakçı Hasanoğlu"
+    },
+    "mirasci_kardes": {
+      "ad": "Mirasçı Kardeşler"
+    },
+    "yabanci_cilgin": {
+      "ad": "Yabancı Çılgın"
+    },
+    "tuana": {
+      "ad": "Tuana"
     }
   },
   "etkilesimler": {
@@ -7772,9 +7967,4068 @@
           }
         }
       ]
+    },
+    "sile_barinak": {
+      "baslik": "Miray'ın Barınağı",
+      "konusan": "vet_miray",
+      "metin": "Miray seni evin arkasındaki küçük barınağa götürdü. Çakıl sepetten başını uzattı. \"Burada yuva bekleyen üç can var. Biri seninle yola çıkmak ister mi dersin? Merak etme, öbürleri burada bana yük değil, can yoldaşı.\"",
+      "secenekler": [
+        {
+          "id": "kopek",
+          "etiket": "Karabaş'ı al (köpek)",
+          "metin": "Karabaş kuyruğunu öyle salladı ki az kalsın Çakıl'ı devirecekti. Artık yolda yalnız değilsin.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 1
+            }
+          ],
+          "bayrak": "evcil_kopek",
+          "iz": "Can Dostu: Karabaş",
+          "tutum": {
+            "karakter": "vet_miray",
+            "guven": 1
+          }
+        },
+        {
+          "id": "kedi",
+          "etiket": "Tekir'i al (kedi)",
+          "metin": "Tekir önce seni bir süzdü, sonra bohçanın üstüne kıvrılıp yattı. Seçen o oldu galiba.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 1
+            }
+          ],
+          "bayrak": "evcil_kedi",
+          "iz": "Can Dostu: Tekir",
+          "tutum": {
+            "karakter": "vet_miray",
+            "guven": 1
+          }
+        },
+        {
+          "id": "tavsan",
+          "etiket": "Pamuk'u al (tavşan)",
+          "metin": "Pamuk Çakıl'la burun buruna veda etti; sonra ayaklarının dibine sokuldu.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 1
+            }
+          ],
+          "bayrak": "evcil_tavsan",
+          "iz": "Can Dostu: Pamuk",
+          "tutum": {
+            "karakter": "vet_miray",
+            "guven": 1
+          }
+        },
+        {
+          "id": "sonra",
+          "etiket": "Şimdilik değil",
+          "metin": "\"Kapı hep açık,\" dedi Miray. \"Onlar seni bekler.\"",
+          "etkiler": []
+        }
+      ],
+      "tekrar": "her_zaman"
+    },
+    "yigit_tanisma": {
+      "baslik": "Kartal Kayası",
+      "konusan": "yigit",
+      "metin": "Kayanın en uç taşında, boşluğa bacaklarını sarkıtmış bir delikanlı oturuyor. Sağ omzunda bir kartal; adamın her kahkahasında kanatlarını biraz açıyor. \"Hey yolcu! Bu kanyonu bilen var mı sanıyorsun? Bir ben varım, bir de bu kuş. Dibine taş atsan sesini ertesi gün duyarsın. Gel, gezdireyim seni; Yüksek Geçit'e çıkarız, oradan Aşıt'a ineriz. Halamın evinde bana ait bir şey var, onu da alırız.\"",
+      "secenekler": [
+        {
+          "id": "gezdir",
+          "etiket": "\"Gezdir bakalım, kanyon senin.\"",
+          "metin": "Yiğit ayağa fırladı; kartal omzunda sallanmadı bile. \"Uçurumun kenarından yürü, ortasından değil. Ortası sıkıcı.\"",
+          "etkiler": [],
+          "soz": true,
+          "gorev": {
+            "id": "yigit_kanyon",
+            "islem": "baslat"
+          },
+          "tutum": {
+            "karakter": "yigit",
+            "durum": "dost",
+            "guven": 1
+          }
+        },
+        {
+          "id": "kartal",
+          "etiket": "Kartala elini uzat",
+          "metin": "Kartal başını yana eğdi, uzun uzun baktı, sonra parmağını hafifçe gagaladı. Yiğit güldü: \"Seni sevdi. Beni üç ay gagaladı.\"",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "tekSefer": true,
+          "devam": true
+        },
+        {
+          "id": "inanma",
+          "etiket": "\"Ertesi gün mü? Uydurma.\"",
+          "metin": "\"Uydurma mı?\" Yiğit bir taş alıp boşluğa bıraktı. Beklediniz. Ses gelmedi. \"Gördün mü? Yarın gelir.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "tekSefer": true,
+          "devam": true
+        },
+        {
+          "id": "gec",
+          "etiket": "\"Başka zaman, delikanlı.\"",
+          "metin": "\"Kanyon kaçmaz,\" dedi Yiğit, \"ama ben kaçabilirim.\" Kartal da aynı fikirde gibiydi.",
+          "etkiler": []
+        }
+      ]
+    },
+    "yigit_sohbet_1": {
+      "baslik": "Yiğit",
+      "konusan": "yigit",
+      "metin": "Yol uçurumun dudağından geçiyor; aşağıda kızıl kayalar katman katman, sanki biri dağın kitabını açmış bırakmış. Yiğit bir ayağını boşluğa uzatıp çekiyor: \"Burası dünyanın en güzel yeri. Herkes korkuyor diye kimse bilmiyor.\"",
+      "secenekler": [
+        {
+          "id": "cesur",
+          "etiket": "Sen de kenara yürü",
+          "metin": "Rüzgâr ceketini çekiştirdi, dizlerin bir an titredi; sonra kanyon önünde açıldı, uçsuz bucaksız. Yiğit omzuna vurdu: \"İşte! Şimdi biliyorsun.\"",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "temkin",
+          "etiket": "\"Ortası sıkıcı olabilir ama sağlam.\"",
+          "metin": "Yiğit dudak büktü ama senin yanına, yolun ortasına geçti. Kartal ikinizi de onaylamadı.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "tekrar": "her_zaman"
+    },
+    "yigit_sohbet_2": {
+      "baslik": "Yiğit",
+      "konusan": "yigit",
+      "metin": "\"Bu kartalı yuvadan düşmüş buldum,\" diyor Yiğit, kuşun göğsünü kaşıyarak. \"Kanadı kırıktı. İyileşti, gitmedi. Bazen düşünüyorum: ben mi onu tuttum, o mu beni?\"",
+      "secenekler": [
+        {
+          "id": "o",
+          "etiket": "\"Bence o seni tutuyor.\"",
+          "metin": "Yiğit bir süre sustu; bu, onun için bir rekordu.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "isim",
+          "etiket": "\"Adı ne?\"",
+          "metin": "\"Adı yok. Ad koyarsam gider diye korkuyorum.\" Sonra güldü: \"Saçma, değil mi?\" Değildi.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "tekrar": "her_zaman"
+    },
+    "yigit_gecit": {
+      "baslik": "Yüksek Geçit",
+      "konusan": "gecit_zabiti",
+      "metin": "Dağın sırtında taş bir kale: burçlarda nöbetçiler, avluda dizili mızraklar, kapının altından zindana inen kararmış basamaklar. Bir zabit önünüze geçti, belgenizi soracaktı ki Yiğit'i gördü; yüzü kızardı. \"Sen! Geçen bahar kartalını burca salıp sancağımızı yere indiren sensin!\" Yiğit omuz silkti: \"Sancak kötü dikilmişti, kuş düzeltti.\" Askerler yaklaşıyor.",
+      "secenekler": [
+        {
+          "id": "arabulucu",
+          "etiket": "Araya gir, ikisini barıştır (İtibar 6)",
+          "metin": "\"Zabit Bey, sancağı dikene değil rüzgâra kızın; bu delikanlı da kuşunu yanlış yere salmış, özür dileyecek.\" Yiğit dişlerinin arasından bir özür geveledi. Zabit uzun uzun baktı, sonra yazıcıya döndü: \"Bunlara belge verin. Bir daha o kuş burca konarsa ikiniz de zindandasınız.\"",
+          "etkiler": [
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            },
+            {
+              "islem": "esya_ekle",
+              "id": "gecit_belgesi"
+            }
+          ],
+          "soz": true,
+          "sinav": {
+            "kaynak": "İtibar",
+            "esik": 6,
+            "basarisiz": {
+              "metin": "Sözlerin askerlerin bağırışında kayboldu; seni tanımıyorlardı ki dinlesinler. Zabit kapıyı gösterdi: \"Belgesiz geçit yok.\" Yiğit kulağına eğildi: \"Başka yolu var. Hep vardır.\"",
+              "etkiler": [
+                {
+                  "kaynak": "İtibar",
+                  "delta": -1
+                }
+              ],
+              "gorev": null,
+              "bayrak": null,
+              "tutum": null
+            }
+          },
+          "gorev": {
+            "id": "yigit_kanyon",
+            "islem": "ilerle"
+          },
+          "bayrak": "yigit_arabulucu",
+          "tutum": {
+            "karakter": "yigit",
+            "guven": 1
+          }
+        },
+        {
+          "id": "kavga",
+          "etiket": "Yiğit'in tarafını tut, sen de bağır; sonra kaç",
+          "metin": "Bağırış büyüdü; kartal havalanıp bir askerin miğferini kaptı. Avlu birbirine girdi, siz de kapıdan sıvıştınız. Arkanızdan \"Bir daha görürsem!\" diye bağıran zabitin sesi kayaları dolaştı. Bu kez geçtiniz; bir dahakine belge şart.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "gorev": {
+            "id": "yigit_kanyon",
+            "islem": "ilerle"
+          },
+          "bayrak": "garnizon_kacis"
+        },
+        {
+          "id": "kac",
+          "etiket": "Yiğit'i kolundan çekip geri kaç",
+          "metin": "Askerler kapıda kaldı. Yiğit nefes nefese güldü: \"Kaçmak da bir gezi sayılır.\" Ama Aşıt yolu kalenin ardında; bir belge bulmadan oraya inemezsiniz.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "tekrar": "her_zaman"
+    },
+    "yigit_asit": {
+      "baslik": "Aşıt Köyü",
+      "konusan": "yigit",
+      "metin": "Aşıt'ın dik sokağında, kapısı mavi bir evin önünde yaşlı bir kadın Yiğit'i görünce kollarını açtı. \"Deli oğlan! Yine kimi peşine taktın?\" İçeriden tozlu bir gaz lambası çıkardı. Yiğit lambayı sana uzattı: \"Babamındı. Kanyonda gece yürüyenlere yol gösterirdi. Sen kenardan yürümeyi öğrendin; artık senin.\"",
+      "secenekler": [
+        {
+          "id": "al",
+          "etiket": "Lambayı al, Yiğit'in elini sık",
+          "metin": "Lambanın camında kanyonun kızıl ışığı bir an yandı. Kartal ilk kez omzuna kondu, sonra Yiğit'e döndü. \"Yolun açık olsun,\" dedi Yiğit, \"ama kenarından.\"",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 3
+            },
+            {
+              "islem": "esya_ekle",
+              "id": "gaz_lambasi"
+            }
+          ],
+          "soz": true,
+          "gorev": {
+            "id": "yigit_kanyon",
+            "islem": "bitir"
+          },
+          "bayrak": "yigit_tamam",
+          "iz": "Yiğit'le Kanyonu Gezdin",
+          "tutum": {
+            "karakter": "yigit",
+            "durum": "dost",
+            "guven": 2
+          }
+        }
+      ]
+    },
+    "garnizon_ilk": {
+      "baslik": "Yüksek Geçit Garnizonu",
+      "konusan": "gecit_zabiti",
+      "metin": "Geçidin en yüksek yerinde taş bir kale; burçlarda nöbetçiler, avluda talim eden askerler, demir parmaklıklı bir zindan kapısı. Bir zabit yolu kesti: \"Burası askerî bölgedir. Belgen?\"",
+      "secenekler": [
+        {
+          "id": "belge",
+          "etiket": "Geçit Belgesi'ni göster",
+          "metin": "Zabit mührü ışığa tuttu, başıyla geç işareti yaptı. Nöbetçiler mızraklarını kaldırdı.",
+          "etkiler": [],
+          "kosul": {
+            "esya": "gecit_belgesi"
+          }
+        },
+        {
+          "id": "muhur",
+          "etiket": "Kasaba Mührü'nü göster",
+          "metin": "\"Mibo kadısının mührü...\" Zabit istemeye istemeye selam durdu. \"Geç.\"",
+          "etkiler": [],
+          "kosul": {
+            "esya": "muhur"
+          }
+        },
+        {
+          "id": "dilekce",
+          "etiket": "Dilekçe yaz, kefil göster (İtibar 7)",
+          "metin": "Zabit dilekçeni iki kez okudu, kefillerin adını defterle karşılaştırdı. \"Peki.\" Yazıcı mühürlü bir kâğıt uzattı.",
+          "etkiler": [
+            {
+              "islem": "esya_ekle",
+              "id": "gecit_belgesi"
+            }
+          ],
+          "kosul": {
+            "esyaYok": "gecit_belgesi"
+          },
+          "sinav": {
+            "kaynak": "İtibar",
+            "esik": 7,
+            "basarisiz": {
+              "metin": "Zabit dilekçeni katlayıp cebine koydu: \"Kefillerini tanımıyorum. Zindan zaten dolu, sen de doldurma.\"",
+              "etkiler": []
+            }
+          }
+        },
+        {
+          "id": "bakis",
+          "etiket": "Zabitin gözünün içine bak",
+          "metin": "Uzun bir sessizlik. Zabit önce gözlerini kaçırdı, sonra kalemini. Belgeyi kendi eliyle yazdı.",
+          "etkiler": [
+            {
+              "islem": "esya_ekle",
+              "id": "gecit_belgesi"
+            }
+          ],
+          "kosul": {
+            "esyaYok": "gecit_belgesi"
+          },
+          "yonelim": "Kurt"
+        },
+        {
+          "id": "zindan",
+          "etiket": "Zindanın parmaklığına yaklaş",
+          "metin": "Karanlıkta biri fısıldadı: \"Kanyonun dibinde su var, kimse bilmez. Bunu sana bedava söylüyorum, çünkü buradan başka verecek bir şeyim yok.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "tekSefer": true,
+          "devam": true
+        },
+        {
+          "id": "don",
+          "etiket": "Geri dön",
+          "metin": "Nöbetçiler arkandan bakakaldı. Geçit kapısı ağır ağır kapandı.",
+          "etkiler": []
+        }
+      ]
+    },
+    "garnizon": {
+      "baslik": "Yüksek Geçit Garnizonu",
+      "konusan": "gecit_zabiti",
+      "metin": "Nöbetçi mızrağını çaprazladı; zabit defterini açtı bile. \"Yine sen. Belge.\"",
+      "secenekler": [
+        {
+          "id": "belge",
+          "etiket": "Geçit Belgesi'ni göster",
+          "metin": "Zabit mührü ışığa tuttu, başıyla geç işareti yaptı. Nöbetçiler mızraklarını kaldırdı.",
+          "etkiler": [],
+          "kosul": {
+            "esya": "gecit_belgesi"
+          }
+        },
+        {
+          "id": "muhur",
+          "etiket": "Kasaba Mührü'nü göster",
+          "metin": "\"Mibo kadısının mührü...\" Zabit istemeye istemeye selam durdu. \"Geç.\"",
+          "etkiler": [],
+          "kosul": {
+            "esya": "muhur"
+          }
+        },
+        {
+          "id": "dilekce",
+          "etiket": "Dilekçe yaz, kefil göster (İtibar 7)",
+          "metin": "Zabit dilekçeni iki kez okudu, kefillerin adını defterle karşılaştırdı. \"Peki.\" Yazıcı mühürlü bir kâğıt uzattı.",
+          "etkiler": [
+            {
+              "islem": "esya_ekle",
+              "id": "gecit_belgesi"
+            }
+          ],
+          "kosul": {
+            "esyaYok": "gecit_belgesi"
+          },
+          "sinav": {
+            "kaynak": "İtibar",
+            "esik": 7,
+            "basarisiz": {
+              "metin": "Zabit dilekçeni katlayıp cebine koydu: \"Kefillerini tanımıyorum. Zindan zaten dolu, sen de doldurma.\"",
+              "etkiler": []
+            }
+          }
+        },
+        {
+          "id": "bakis",
+          "etiket": "Zabitin gözünün içine bak",
+          "metin": "Uzun bir sessizlik. Zabit önce gözlerini kaçırdı, sonra kalemini. Belgeyi kendi eliyle yazdı.",
+          "etkiler": [
+            {
+              "islem": "esya_ekle",
+              "id": "gecit_belgesi"
+            }
+          ],
+          "kosul": {
+            "esyaYok": "gecit_belgesi"
+          },
+          "yonelim": "Kurt"
+        },
+        {
+          "id": "zindan",
+          "etiket": "Zindanın parmaklığına yaklaş",
+          "metin": "Karanlıkta biri fısıldadı: \"Kanyonun dibinde su var, kimse bilmez. Bunu sana bedava söylüyorum, çünkü buradan başka verecek bir şeyim yok.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "tekSefer": true,
+          "devam": true
+        },
+        {
+          "id": "don",
+          "etiket": "Geri dön",
+          "metin": "Nöbetçiler arkandan bakakaldı. Geçit kapısı ağır ağır kapandı.",
+          "etkiler": []
+        }
+      ],
+      "tekrar": "her_zaman"
+    },
+    "demirci_dayi": {
+      "baslik": "Dağ Kapısı",
+      "konusan": "demirci_dayi",
+      "metin": "Kavşağın kenarında, sönmeye yüz tutmuş bir ocak. Başında ak sakallı bir ihtiyar demirci, örsün üstünde bir nal döğüyor; her çekiç inişinde kıvılcımlar dağa doğru uçuyor. Seni görünce durmadan konuştu: \"Otur. Demir de insan gibidir evladım: ateşe girmeden şekil almaz, ateşte fazla kalırsa yanar.\"",
+      "secenekler": [
+        {
+          "id": "ates",
+          "etiket": "\"Ne kadar kalmalı peki ateşte?\"",
+          "metin": "İhtiyar çekici bıraktı: \"Rengine bakacaksın. Kırmızıyken acele etme, beyazlaşınca bekleme. İnsanın rengini de yanındakiler görür, kendisi göremez. O yüzden yalnız yürüme.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "sonraki": "demirci_dayi_2"
+        },
+        {
+          "id": "nal",
+          "etiket": "\"Kimin nalı bu?\"",
+          "metin": "\"Henüz kimsenin. Nal atı beklemez, at nalı bekler.\" Gülümsedi. \"Sen de yolu bekleme; yol seni beklemez ama seni bilir.\"",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "sonraki": "demirci_dayi_2"
+        },
+        {
+          "id": "gec",
+          "etiket": "Selam verip geç",
+          "metin": "İhtiyar başını salladı; çekiç yine indi, kıvılcımlar yine dağa uçtu.",
+          "etkiler": []
+        }
+      ]
+    },
+    "demirci_dayi_2": {
+      "baslik": "İhtiyar Demirci",
+      "konusan": "demirci_dayi",
+      "metin": "\"Bir soru sorayım sana,\" dedi ihtiyar, örse yaslanarak. \"Bir kılıcı döğüp bir de saban demiri döğsem, hangisi daha çok terletir beni?\"",
+      "secenekler": [
+        {
+          "id": "kilic",
+          "etiket": "\"Kılıç. Keskin olması gerekir.\"",
+          "metin": "\"Yanlış değil. Ama kılıç bir kez keser, saban her bahar. Keskin olan çabuk biter evladım; sabırlı olan doyurur.\" Kıvılcımlardan biri avucuna kondu, yakmadı.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "sonraki": "demirci_dayi_3"
+        },
+        {
+          "id": "saban",
+          "etiket": "\"Saban. Toprağı yaracak.\"",
+          "metin": "\"Aferin. Kılıcı bir hiddet döğer, sabanı bir ömür.\" İhtiyar örse bir kez daha vurdu, bu sefer sana göstermek için.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "sonraki": "demirci_dayi_3"
+        },
+        {
+          "id": "ikisi",
+          "etiket": "\"İkisi de aynı demir değil mi?\"",
+          "metin": "İhtiyar uzun uzun güldü, öksürdü, yine güldü. \"İşte asıl doğru cevap. Demir aynı; onu ne yapacağına sen karar verirsin.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            },
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "sonraki": "demirci_dayi_3"
+        }
+      ]
+    },
+    "demirci_dayi_3": {
+      "baslik": "İhtiyar Demirci",
+      "konusan": "demirci_dayi",
+      "metin": "Ocak sönüyor. İhtiyar ellerini önlüğüne sildi: \"Kırk yıl bu kavşakta oturdum. Dağa çıkanı da gördüm, dağdan ineni de. Çıkanların yüzü hep aynı: korku. İnenlerin yüzü hep farklı. Sen inerken bir uğra; yüzüne bakayım.\"",
+      "secenekler": [
+        {
+          "id": "soz",
+          "etiket": "\"Uğrarım dayı.\"",
+          "metin": "\"Söz verme, gel yeter.\" Örsün altından küçük bir nal çıkarıp avucuna koydu; ama sonra geri aldı: \"Yok, bu sende değil, yolda dursun. Uğur dediğin taşınmaz.\" Yine de içinde bir şey hafifledi.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "bayrak": "demirci_dayi_tamam",
+          "iz": "Dağ Kapısı'nın İhtiyar Demircisiyle Konuştun",
+          "tutum": {
+            "karakter": "demirci_dayi",
+            "durum": "dost",
+            "guven": 2
+          }
+        }
+      ]
+    },
+    "bozkurt_ilk": {
+      "baslik": "Bozkurt Ormanı",
+      "konusan": "asker",
+      "metin": "Çamlar o kadar sık ki öğle vakti alacakaranlık. Ormanın kalbinde, üstünde kurt başı oyulmuş yosunlu bir taş kapı: eski bir zindan. Parmaklıkların ardından kısık bir ses: \"Kim var orada? Ben Er Kâzım, Yüksek Geçit garnizonundan. Haydutlar haber götürürken yakaladı, buraya kapatıp gitti. Üç gündür kimse geçmedi.\"",
+      "secenekler": [
+        {
+          "id": "zorla",
+          "etiket": "Parmaklığı omzunla zorla (Güç 5)",
+          "metin": "Pas tutmuş demir inledi, sonra pes etti. Kâzım dışarı süründü, gözlerini kısarak ağaçlara baktı: \"Üç gündür ilk defa gökyüzü görüyorum. Beni Yüksek Geçit'e götür; zabitim beni ölü sanıyordur.\"",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "kosul": {
+            "bayrakYok": "kazim_kurtuldu",
+            "gorevYok": true
+          },
+          "sinav": {
+            "kaynak": "Güç",
+            "esik": 5,
+            "basarisiz": {
+              "metin": "Demir yerinden kıpırdamadı; omzun sızladı. Kâzım içeriden fısıldadı: \"Belki başka bir yolu vardır.\"",
+              "etkiler": [
+                {
+                  "islem": "enerji",
+                  "delta": -1
+                }
+              ],
+              "gorev": null,
+              "bayrak": null,
+              "tutum": null,
+              "devam": true
+            }
+          },
+          "gorev": {
+            "id": "bozkurt_asker",
+            "islem": "baslat"
+          },
+          "bayrak": "kazim_kurtuldu",
+          "tutum": {
+            "karakter": "asker",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "anahtar",
+          "etiket": "Yosunların altında anahtar ara (Bilgi 4)",
+          "metin": "Zindancılar anahtarı hep aynı yere saklar: kapının sağındaki üçüncü taşın altına. Taş oynadı, paslı anahtar oradaydı. Kâzım güldü: \"Sen okumuş adamsın.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "kosul": {
+            "bayrakYok": "kazim_kurtuldu",
+            "gorevYok": true
+          },
+          "sinav": {
+            "kaynak": "Bilgi",
+            "esik": 4,
+            "basarisiz": {
+              "metin": "Taşların altında yalnız böcekler vardı. Kâzım iç çekti.",
+              "etkiler": [],
+              "gorev": null,
+              "bayrak": null,
+              "tutum": null,
+              "devam": true
+            }
+          },
+          "gorev": {
+            "id": "bozkurt_asker",
+            "islem": "baslat"
+          },
+          "bayrak": "kazim_kurtuldu",
+          "tutum": {
+            "karakter": "asker",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "kir",
+          "etiket": "Zindancıların bıraktığı baltayla kilidi kır",
+          "metin": "Balta iki kez indi; kilit kurt başı oymasının dibine düştü. Orman bir an sustu, sanki onaylamış gibi. Kâzım baltayı senden aldı: \"Bunu ben taşıyayım. Sen yolu göster.\"",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "yonelim": "Kurt",
+          "kosul": {
+            "bayrakYok": "kazim_kurtuldu",
+            "gorevYok": true
+          },
+          "gorev": {
+            "id": "bozkurt_asker",
+            "islem": "baslat"
+          },
+          "bayrak": "kazim_kurtuldu",
+          "tutum": {
+            "karakter": "asker",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "mesgul",
+          "etiket": "\"Elimdeki işi bitirip döneceğim.\"",
+          "metin": "Kâzım parmaklığa alnını dayadı: \"Dönersen kapı burada. Ben de.\"",
+          "etkiler": [],
+          "kosul": {
+            "bayrakYok": "kazim_kurtuldu",
+            "gorevVar": true
+          }
+        },
+        {
+          "id": "ara",
+          "etiket": "Boş zindanı ara",
+          "metin": "Köşede, zindancıların unuttuğu bir torba buldun.",
+          "etkiler": [
+            {
+              "islem": "esya_bul"
+            }
+          ],
+          "kosul": {
+            "bayrak": "kazim_kurtuldu"
+          },
+          "tekSefer": true
+        },
+        {
+          "id": "don",
+          "etiket": "Ormandan çık",
+          "metin": "Çamların arasından geri yürüdün; arkanda kurt başı oyması seni izledi.",
+          "etkiler": []
+        }
+      ]
+    },
+    "bozkurt": {
+      "baslik": "Bozkurt Ormanı",
+      "konusan": "asker",
+      "metin": "Kurt başı oymalı zindan kapısı yine karşında. Rüzgâr çamların arasında uluyor; uzaktaki dağların karı ağaçların tepesinden görünüyor.",
+      "secenekler": [
+        {
+          "id": "zorla",
+          "etiket": "Parmaklığı omzunla zorla (Güç 5)",
+          "metin": "Pas tutmuş demir inledi, sonra pes etti. Kâzım dışarı süründü, gözlerini kısarak ağaçlara baktı: \"Üç gündür ilk defa gökyüzü görüyorum. Beni Yüksek Geçit'e götür; zabitim beni ölü sanıyordur.\"",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "kosul": {
+            "bayrakYok": "kazim_kurtuldu",
+            "gorevYok": true
+          },
+          "sinav": {
+            "kaynak": "Güç",
+            "esik": 5,
+            "basarisiz": {
+              "metin": "Demir yerinden kıpırdamadı; omzun sızladı. Kâzım içeriden fısıldadı: \"Belki başka bir yolu vardır.\"",
+              "etkiler": [
+                {
+                  "islem": "enerji",
+                  "delta": -1
+                }
+              ],
+              "gorev": null,
+              "bayrak": null,
+              "tutum": null,
+              "devam": true
+            }
+          },
+          "gorev": {
+            "id": "bozkurt_asker",
+            "islem": "baslat"
+          },
+          "bayrak": "kazim_kurtuldu",
+          "tutum": {
+            "karakter": "asker",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "anahtar",
+          "etiket": "Yosunların altında anahtar ara (Bilgi 4)",
+          "metin": "Zindancılar anahtarı hep aynı yere saklar: kapının sağındaki üçüncü taşın altına. Taş oynadı, paslı anahtar oradaydı. Kâzım güldü: \"Sen okumuş adamsın.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "kosul": {
+            "bayrakYok": "kazim_kurtuldu",
+            "gorevYok": true
+          },
+          "sinav": {
+            "kaynak": "Bilgi",
+            "esik": 4,
+            "basarisiz": {
+              "metin": "Taşların altında yalnız böcekler vardı. Kâzım iç çekti.",
+              "etkiler": [],
+              "gorev": null,
+              "bayrak": null,
+              "tutum": null,
+              "devam": true
+            }
+          },
+          "gorev": {
+            "id": "bozkurt_asker",
+            "islem": "baslat"
+          },
+          "bayrak": "kazim_kurtuldu",
+          "tutum": {
+            "karakter": "asker",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "kir",
+          "etiket": "Zindancıların bıraktığı baltayla kilidi kır",
+          "metin": "Balta iki kez indi; kilit kurt başı oymasının dibine düştü. Orman bir an sustu, sanki onaylamış gibi. Kâzım baltayı senden aldı: \"Bunu ben taşıyayım. Sen yolu göster.\"",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "yonelim": "Kurt",
+          "kosul": {
+            "bayrakYok": "kazim_kurtuldu",
+            "gorevYok": true
+          },
+          "gorev": {
+            "id": "bozkurt_asker",
+            "islem": "baslat"
+          },
+          "bayrak": "kazim_kurtuldu",
+          "tutum": {
+            "karakter": "asker",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "mesgul",
+          "etiket": "\"Elimdeki işi bitirip döneceğim.\"",
+          "metin": "Kâzım parmaklığa alnını dayadı: \"Dönersen kapı burada. Ben de.\"",
+          "etkiler": [],
+          "kosul": {
+            "bayrakYok": "kazim_kurtuldu",
+            "gorevVar": true
+          }
+        },
+        {
+          "id": "ara",
+          "etiket": "Boş zindanı ara",
+          "metin": "Köşede, zindancıların unuttuğu bir torba buldun.",
+          "etkiler": [
+            {
+              "islem": "esya_bul"
+            }
+          ],
+          "kosul": {
+            "bayrak": "kazim_kurtuldu"
+          },
+          "tekSefer": true
+        },
+        {
+          "id": "don",
+          "etiket": "Ormandan çık",
+          "metin": "Çamların arasından geri yürüdün; arkanda kurt başı oyması seni izledi.",
+          "etkiler": []
+        }
+      ],
+      "tekrar": "her_zaman"
+    },
+    "kazim_sohbet_1": {
+      "baslik": "Er Kâzım",
+      "konusan": "asker",
+      "metin": "Kâzım mızrağını omzunda taşırken ıslık çalıyor, sonra birden susuyor: \"Annem askere giderken 'Kimseyi öldürme, kimse de seni öldürmesin' dedi. İkincisini neredeyse bozuyordum.\"",
+      "secenekler": [
+        {
+          "id": "gul",
+          "etiket": "\"Annen akıllı kadın.\"",
+          "metin": "\"Akıllı ama köyden hiç çıkmadı. Belki o yüzden akıllı.\" Güldü.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "sor",
+          "etiket": "\"Haydutlar kimdi?\"",
+          "metin": "\"Yüzlerini sarmışlardı ama birinin çizmesinde Mibo kunduracısının damgası vardı. Bunu zabite söyleyeceğim.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "tekrar": "her_zaman"
+    },
+    "kazim_sohbet_2": {
+      "baslik": "Er Kâzım",
+      "konusan": "asker",
+      "metin": "\"Garnizonda herkes belge sorar ya,\" diyor Kâzım, \"aslında zabit de belgeden nefret eder. Ama dağın öbür yanından gelen kimdir, ne bilirsin? Belge, insanın yüzü yerine geçiyor.\"",
+      "secenekler": [
+        {
+          "id": "yuz",
+          "etiket": "\"Yüze bakmak daha zor.\"",
+          "metin": "\"Zor ve yavaş. Askerlik hızlı olmayı sever.\" Bir süre yürüdünüz.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "belge",
+          "etiket": "\"Bana bir belge ayarlar mısın?\"",
+          "metin": "Kâzım göz kırptı: \"Seni zabite ben götürüyorum. Daha iyi belge mi olur?\"",
+          "etkiler": [],
+          "soz": true
+        }
+      ],
+      "tekrar": "her_zaman"
+    },
+    "kazim_teslim": {
+      "baslik": "Yüksek Geçit",
+      "konusan": "gecit_zabiti",
+      "metin": "Nöbetçi Kâzım'ı görünce mızrağını düşürdü. Zabit avluya koştu, askerini kucakladı, sonra utanıp öksürdü. \"Üç gündür adını kara deftere yazmamak için direniyordum.\" Sana döndü: \"Garnizon borcunu unutmaz.\"",
+      "secenekler": [
+        {
+          "id": "odul",
+          "etiket": "Teşekkürü kabul et",
+          "metin": "Zabit kendi eliyle bir Geçit Belgesi yazıp mühürledi; askerler sıraya dizilip seni selamladı. Kâzım en sonda, gülerek.",
+          "etkiler": [
+            {
+              "islem": "esya_ekle",
+              "id": "gecit_belgesi"
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 2
+            },
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "gorev": {
+            "id": "bozkurt_asker",
+            "islem": "bitir"
+          },
+          "bayrak": "bozkurt_tamam",
+          "iz": "Er Kâzım'ı Bozkurt Ormanı'ndaki Zindandan Kurtardın",
+          "tutum": {
+            "karakter": "gecit_zabiti",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "istemez",
+          "etiket": "\"Borç yok; Kâzım'ın annesine mektup yazsın, yeter.\"",
+          "metin": "Zabit bir an durdu, sonra güldü: \"Mektubu ben yazdırırım.\" Belgeyi yine de cebine koydu: \"Bu borç değil, adet.\"",
+          "etkiler": [
+            {
+              "islem": "esya_ekle",
+              "id": "gecit_belgesi"
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 2
+            }
+          ],
+          "soz": true,
+          "gorev": {
+            "id": "bozkurt_asker",
+            "islem": "bitir"
+          },
+          "bayrak": "bozkurt_tamam",
+          "iz": "Er Kâzım'ı Bozkurt Ormanı'ndaki Zindandan Kurtardın",
+          "tutum": {
+            "karakter": "gecit_zabiti",
+            "durum": "dost",
+            "guven": 3
+          }
+        }
+      ]
+    },
+    "fener_bekcisi": {
+      "baslik": "Balıkçı İskelesi",
+      "konusan": "fenerci",
+      "metin": "İskelenin ucunda kırmızı kuşaklı bir fener. Kapısında başı yazmalı yaşlı bir kadın, elinde yağ tenekesi: \"Kırk yıldır bu kandili ben yakarım. Gemiler beni tanımaz ama ışığımı tanır. Merdiven yüz on iki basamak; çıkmak istersen ses etme, martılar uyuyor.\"",
+      "secenekler": [
+        {
+          "id": "cik",
+          "etiket": "Fenere tırman, ufka bak",
+          "metin": "Yüz on iki basamağın sonunda bütün kıyı ayağının altına serildi: ırmağın denize karıştığı yer, Şile'nin damları, uzakta yolların ince çizgileri.",
+          "etkiler": [
+            {
+              "islem": "bolge_goster",
+              "adet": 1
+            },
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "kandil",
+          "etiket": "Kandili doldurmasına yardım et (Enerji 1)",
+          "metin": "Yağı birlikte taşıdınız, fitili birlikte kestiniz. Akşam fener yandığında, uzaktan bir sandalın feneri iki kez yanıp söndü: teşekkür. Nadide Hanım gülümsedi: \"Bu gece biri eve döndü. Yarısı senin.\"",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bayrak": "fener_yandi",
+          "tutum": {
+            "karakter": "fenerci",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "hikaye",
+          "etiket": "\"Hiç gemi batırdı mı bu deniz?\"",
+          "metin": "\"Bir kere. Ben uyuyakalmıştım.\" Uzun süre denize baktı. \"O günden beri uyumuyorum, diyorlar. Uyuyorum aslında. Ama bir gözüm açık.\"",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "gec",
+          "etiket": "Selam verip geç",
+          "metin": "Martılar uyanmadı.",
+          "etkiler": []
+        }
+      ]
+    },
+    "cinar_zindan": {
+      "baslik": "Yalnız Çınar",
+      "metin": "Koca çınarın gölgesinde, otların arasında yarı gömülü bir taş ağız: aşağı inen basamaklar ve kırık bir parmaklık. Eski zindanın kimin olduğunu artık kimse hatırlamıyor; yalnız çınar biliyor, o da susuyor.",
+      "secenekler": [
+        {
+          "id": "lamba",
+          "etiket": "Gaz lambasını yak, aşağı in",
+          "metin": "Lambanın ışığında duvarlarda çentikler gördün: biri günleri saymış, sonra saymayı bırakıp duvara bir ağaç çizmiş. Ağacın dibinde unutulmuş bir şey parlıyordu.",
+          "etkiler": [
+            {
+              "islem": "esya_bul"
+            },
+            {
+              "kaynak": "Bilgi",
+              "delta": 2
+            }
+          ],
+          "soz": true,
+          "kosul": {
+            "esya": "gaz_lambasi"
+          }
+        },
+        {
+          "id": "in",
+          "etiket": "Karanlıkta basamaklardan in (İrade 4)",
+          "metin": "Elin duvarda, adım adım indin. Dipte, nemli bir köşede bir torba buldun; içindeki şey yıllardır birini bekliyormuş gibi.",
+          "etkiler": [
+            {
+              "islem": "esya_bul"
+            }
+          ],
+          "soz": true,
+          "sinav": {
+            "kaynak": "İrade",
+            "esik": 4,
+            "basarisiz": {
+              "metin": "Karanlıkta bir şey kıpırdadı; belki bir fare, belki eski bir korku. Geri çıktın.",
+              "etkiler": [
+                {
+                  "islem": "enerji",
+                  "delta": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dinlen",
+          "etiket": "Çınarın gölgesinde dinlen",
+          "metin": "Yapraklar hışırdadı. Bir süre ne zindanı düşündün ne yolu.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    "yol_D": {
+      "baslik": "Tarla Patikası",
+      "metin": "Harman yerinde bir kadın tırpanla boğuşuyor; yanındaki oğlan başakları demet yapmaya çalışıyor ama demetler hep dağılıyor. Kadın doğrulup alnını sildi: \"Yağmur gelmeden bitmez bu.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Tırpanı al, bir sıra biç",
+          "metin": "Kollar yandı, ama sıra bitti. Kadın bir avuç kavrulmuş buğday tutuşturdu: \"Yolun bereketli olsun.\"",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Oğlana demet bağlamayı göster",
+          "metin": "İki düğümü öğretince oğlanın demetleri dağılmaz oldu. Gülüşü tarlaya yayıldı.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "tarlaci_kadin"
+    },
+    "yol_L": {
+      "baslik": "Dere Boyu",
+      "metin": "Derenin taşlarında çamaşır döven kızlar bir türkü tutturmuş; tokmaklar türkünün ritmine uyuyor. Seni görünce türkü yarıda kaldı, sonra daha yüksek sesle devam etti.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Durup sonuna kadar dinle",
+          "metin": "Türkü bir gelinin dağ ardından gelişini anlatıyordu. Bitince içinde bir şey yerine oturdu.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Taştan taşa atlayarak dereyi geç",
+          "metin": "Son taşta kaydın; kızların kahkahası dereyi doldurdu. Islandın ama gülmeden edemedin.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "konusan": "camasirci_kizlar"
+    },
+    "yol_S": {
+      "baslik": "Çınar Yolu",
+      "metin": "Yol kenarındaki genç bir ağacın kabuğuna bir delikanlı bıçakla iki harf kazıyor. Seni görünce kızardı: \"Söylemezsin, değil mi? Daha kıza bile söylemedim.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "\"Söylemem. Ama kıza da söyle.\"",
+          "metin": "Delikanlı bıçağı katlayıp cebine koydu. \"Bu akşam,\" dedi, kendine söyler gibi.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "\"Ağacı yaralamadan da söylenir.\"",
+          "metin": "Delikanlı kabuğa baktı, sonra sana. \"Haklısın.\" Harflerin üstüne bir avuç çamur sürdü.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "cinar_delikanli"
+    },
+    "yol_R": {
+      "baslik": "Kayalık Yol",
+      "metin": "Kayaların arasından bir çocuk sapanıyla kargaya nişan alıyor; karga her seferinde bir taş öteye konup alay eder gibi gakgaklıyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Sapanı tutuşunu düzelt",
+          "metin": "İlk atışta taş kargayı ıskaladı ama kuş bu sefer gerçekten kaçtı. Çocuk sana hayranlıkla baktı.",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "\"Kargayı rahat bırak, o da yolcu.\"",
+          "metin": "Çocuk omuz silkti ama sapanı indirdi. Karga, sanki teşekkür eder gibi bir kez daha gakgakladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "sapanci_cocuk"
+    },
+    "yol_LL": {
+      "baslik": "Değirmen Arkı",
+      "metin": "Arkın kapağı sıkışmış; su taşıp yola yayılıyor. Değirmenin çırağı kapağın koluna asılmış, ayakları yerden kesiliyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Kola sen de asıl",
+          "metin": "İkiniz birden asılınca kapak gıcırdayarak kalktı. Çırak ıslak ellerini pantolonuna sildi: \"Ustam beni öldürecekti.\"",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Taşları dizip suya yol aç",
+          "metin": "Üç taşla suyu tarlaya değil derede geri çevirdin. Çırak hayranlıkla baktı: \"Sen mühendis misin?\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "degirmen_ciragi"
+    },
+    "yol_LS": {
+      "baslik": "Sazlık Yolu",
+      "metin": "Sazların arasında oturmuş bir dede, çakısıyla kamıştan düdük oyuyor. Yanında yarım düzine düdük; hepsinin sesi başka.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Bir düdüğü dene",
+          "metin": "Çaldığın düdük kuş gibi öttü; sazlıktan gerçek bir kuş cevap verdi. Dede kıkırdadı: \"Seni de sevdiler.\"",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Nasıl oyduğunu sor",
+          "metin": "\"Kamışın sesi içindeki boşluktan gelir evlat. İnsan da öyle.\" Elini kamış gibi oydu, gösterdi.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "kamis_dede"
+    },
+    "yol_SS": {
+      "baslik": "Oduncu Yolu",
+      "metin": "İki oduncu koca bir kütüğü yokuştan yuvarlamaya çalışıyor; kütük bir yana, oduncular öbür yana kayıyor. Biri sana bağırdı: \"Omuz ver, ikindi çayı bizden!\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Omuz ver",
+          "metin": "Kütük yuvarlandı, sen de az kalsın onunla. Çay demlenmişti; kekik kokuyordu.",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Kütüğün altına kazık koymalarını söyle",
+          "metin": "Kazıkla kütük kendiliğinden yürüdü. Oduncular birbirine baktı: \"Bunu niye düşünmedik?\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "oduncular"
+    },
+    "yol_SR": {
+      "baslik": "Ova Yolu",
+      "metin": "Yolun ortasında alaca bir inek, kılını kıpırdatmadan duruyor. Biraz ötede bir kız ağlamaklı: \"Sarıkız! Gel artık!\" İnek gelmiyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "İneği boynundan okşayıp kıza götür",
+          "metin": "Sarıkız sana uydu, kızın yanına kadar yürüdü. Kız seni kucaklayacaktı, ineği kucakladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Bir tutam taze ot göster",
+          "metin": "İnek otun peşinden kıza kadar yürüdü. \"Hep karnı,\" dedi kız gülerek.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "inekli_kiz"
+    },
+    "yol_RS": {
+      "baslik": "Taşçı Yolu",
+      "metin": "\"Dur!\" Bir taşçı usta kolunu kaldırdı. İleride bir kaya, içine çakılmış kamalarla çatırdıyor. \"Kaya karar vermeden geçme.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Bekle ve izle",
+          "metin": "Kaya ikiye ayrıldı; içi kırmızı damarlıydı. Usta damarı sana gösterdi: \"Dağın kalbi. Herkese göstermem.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "\"Kaya beni beklesin\" deyip koşarak geç",
+          "metin": "Arkanda kaya gürledi; toz bulutu seni yakaladı. Usta küfretti ama gözlerinde bir parıltı vardı.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "konusan": "tasci_usta"
+    },
+    "yol_RR": {
+      "baslik": "Kervan Yolu",
+      "metin": "Bir kervan yolun kenarına çekilmiş; öndeki deve ön ayağını yere basmıyor. Kervancı devenin ayağına bakıp başını sallıyor: \"Diken. Ama yaklaşırsan teper.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Deveyi oyalayıp dikeni çek",
+          "metin": "Kervancı devenin kafasını tuttu, sen dikeni çektin. Deve sana tükürdü; kervancı bunun teşekkür olduğuna yemin etti.",
+          "etkiler": [
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Kervancıdan yol haberi al",
+          "metin": "\"Taş Han'ın ötesinde yol ikiye ayrılır, dağ olan kısa ama soğuktur.\" Bildiklerini anlattı.",
+          "etkiler": [
+            {
+              "islem": "bolge_goster",
+              "adet": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "kervanci"
+    },
+    "yol_LLL": {
+      "baslik": "Tuna Kıyısı",
+      "metin": "Kıyıda bir balıkçı ağ örüyor; parmakları o kadar hızlı ki ilmekler kendiliğinden oluyor sanki. \"Balık beklemeyi bilene gelir,\" diyor sormadan.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Bir ilmek öğren",
+          "metin": "On denemede bir ilmek attın. Balıkçı ağına baktı: \"Bunu senin ilmeğin diye ayırırım, ilk balık ondan kaçar.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Sabah tuttuğu balıktan iste",
+          "metin": "Közde pişmiş bir balık uzattı. Tuzu deniz, dumanı söğüt kokuyordu.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "ag_ustasi"
+    },
+    "yol_LLS": {
+      "baslik": "Söğütlü Sokak",
+      "metin": "Söğüdün altında iki ihtiyar satranç oynuyor; biri yarım saattir hamle yapmıyor, öbürü uyuyakalmış gibi. Etrafta beş kişi nefesini tutmuş bekliyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Kulağına bir hamle fısılda",
+          "metin": "Hamle yapıldı, uyuyan uyandı, kalabalık patladı. Kazanan ihtiyar sana göz kırptı.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            },
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Sen de bekleyenlere katıl",
+          "metin": "Bir saat geçti. Hamle yapıldı. Kimse ne olduğunu anlamadı ama herkes mutluydu.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "satranc_ihtiyarlar"
+    },
+    "yol_SSS": {
+      "baslik": "Kereste Sokağı",
+      "metin": "Marangoz dükkânının önünde yarım bir beşik duruyor. Usta rendeyi bırakmış, beşiğe bakıyor: \"Torunum için. Ama sallanınca gıcırdıyor; çocuk gıcırtıyla mı büyüyecek?\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Beşiği salla, gıcırtının yerini bul",
+          "metin": "Sol ayağın altında bir pürüz vardı. Usta iki rende vurdu; beşik sessizce sallandı.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "\"Gıcırtı ninni olur usta.\"",
+          "metin": "Usta durdu, düşündü, güldü. \"Dedemin beşiği de gıcırdardı. Ben de iyi uyurdum.\"",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "marangoz"
+    },
+    "yol_SRS": {
+      "baslik": "Ardıç Sokağı",
+      "metin": "Ardıç ağaçlarının dibinde bir kadın mavi taneler topluyor, sepeti yarılamış. \"Öksürüğe iyi gelir. Kış uzun olacak, kokusundan belli.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Toplamasına yardım et",
+          "metin": "Parmakların reçineyle kaplandı. Kadın bir avuç taneyi mendile bağlayıp verdi: \"Yolda öksürürsen çiğne.\"",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Hangi bitkinin neye iyi geldiğini sor",
+          "metin": "Yürüyerek anlattı: kekik mideye, ıhlamur uykuya, ısırgan kana. Aklında tuttuğun kadarı senin.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "ardicci"
+    },
+    "yol_SRR": {
+      "baslik": "Köprü Yolu",
+      "metin": "Yolun ortasına bir sopa koymuş bir adam: \"Köprü parası!\" Köprü daha bir saat ötede. Adamın kavuğu kocaman, sopası küçücük.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Gülerek sopanın üstünden geç",
+          "metin": "Adam bir şey diyecekti, demedi. Arkandan \"Bir dahakine!\" diye bağırdı; bir dahaki olmadı.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "\"Köprü bekçisi köprüde durur\" diye anlat",
+          "metin": "Adam uzun uzun düşündü, sopasını alıp köprüye doğru yürüdü. Belki de gerçekten bekçi olur.",
+          "etkiler": [
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            },
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "kopru_bekcisi"
+    },
+    "yol_RRL": {
+      "baslik": "Han Yolu",
+      "metin": "Bir ulak taşın üstüne çökmüş, atı yanında soluyor. Matarası boş, dudakları çatlamış. \"Köprübaşı'na haber götürüyorum ama at da ben de bittik.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Suyunu paylaş",
+          "metin": "Ulak suyu içti, atına da içirdi. Kalkarken sana tuttuğu haberi söyledi: dağda kar erken düşmüş.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Yolun kestirmesini göster",
+          "metin": "Kestirmeyi duyunca ulak ayağa fırladı. \"Bir saat kazandım; sana borçluyum.\"",
+          "etkiler": [
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "yorgun_ulak"
+    },
+    "yol_RRS": {
+      "baslik": "Yayla Yolu",
+      "metin": "Yüzlerce koyun yolu doldurmuş; yörük çoban arkada, köpekleri iki yanda. Sürü geçene kadar yol yok. Çoban yanına gelip tütün tabakasını açtı.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Sürü geçene kadar sohbet et",
+          "metin": "Çoban yaylanın, kurdun, eski bir sevdanın hikâyesini anlattı. Sürü geçtiğinde yarım gün geçmişti, ama yorgunluk da.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 1
+            },
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Koyunların arasından yol aç",
+          "metin": "Koyunlar meleşerek ikiye ayrıldı. Köpekler hırladı, çoban kaşlarını çattı.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": -1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "yoruk_coban"
+    },
+    "yol_LLLL": {
+      "baslik": "Liman Yolu",
+      "metin": "Uzun boylu, kulağı küpeli bir denizci elinde buruşuk bir kâğıtla duruyor. Senin bilmediğin bir dilde bir şey sordu, sonra kâğıdı gösterdi: kâğıtta bir kız çizimi var.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "El kol işaretiyle Şile'yi tarif et",
+          "metin": "Anladı mı bilmiyorsun ama gülümsedi, şapkasını çıkardı, Şile'ye doğru yürüdü.",
+          "etkiler": [
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Onun dilinden birkaç söz öğren",
+          "metin": "\"Merhaba\", \"deniz\" ve galiba \"aşk\". Hepsini yanlış telaffuz ettin; denizci yine de alkışladı.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "yabanci_denizci"
+    },
+    "yol_LLLS": {
+      "baslik": "Tuna Vadisi",
+      "metin": "Vadinin daraldığı yerde sesin kayalardan üç kez döner. Bir yolcunun bıraktığı taş yığınının üstünde çiçekler var; kimin için olduğunu kimse bilmiyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Vadiye adını bağır",
+          "metin": "Adın üç kez döndü; üçüncüsü sanki başkasının sesiydi. İçin ısındı.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Yığına bir taş da sen ekle",
+          "metin": "Taşı koyunca yığın biraz daha yükseldi. Bir dahaki gelen senin taşını görecek.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ]
+    },
+    "yol_SSSS": {
+      "baslik": "Çanlıkule Yolu",
+      "metin": "Omzunda kalın bir halat taşıyan yaşlı bir adam her on adımda bir duruyor. \"Kulenin çan ipi koptu. Akşam ezanına yetiştirmezsem çan susar, çan susarsa kasaba üzülür.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Halatı sen taşı",
+          "metin": "Halat ağırdı ama yetiştirdiniz. Akşam çan çaldığında yolun ilerisindeydin; yine de duydun.",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Çanın hikâyesini sor",
+          "metin": "\"Bu çan bir gemiden kaldı. Liman'ı unutmasın diye her akşam denize doğru çalar.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "canci"
+    },
+    "yol_SSSL": {
+      "baslik": "Bozkurt Patikası",
+      "metin": "Bir avcı çömelmiş, çamurdaki büyük pençe izlerini parmaklarıyla ölçüyor. \"Bozkurt. Yalnız değil; dişi de var, yavrular da. İz sürersen yuvayı bulursun.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "İz sürmesine yardım et",
+          "metin": "Yuvayı bulmadınız ama kurdun durup size baktığı kayayı buldunuz. Avcı tüfeğini indirdi: \"Bu sefer o bizi izledi.\"",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "İzlerin üstüne yaprak serp",
+          "metin": "Avcı ne yaptığını gördü, bir şey demedi. Belki de o da içinden bunu istiyordu.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "avci"
+    },
+    "yol_SRRS": {
+      "baslik": "Hancı Yolu",
+      "metin": "Bir horoz yolda zikzak çizerek koşuyor, peşinde kan ter içinde bir çırak. \"Hancının horozu! Kaçarsa sabahları kim öttürecek?\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Horozu köşeye sıkıştır",
+          "metin": "Üç dakikalık kovalamacadan sonra horoz kucağındaydı, sen de tüy içinde. Çırak sevinçten zıpladı.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "\"Bırak gitsin, o da yolcu.\"",
+          "metin": "Çırak durdu, nefes nefese güldü. Horoz da durdu, sanki şaşırmıştı; sonra kendiliğinden hana döndü.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "hanci_cirak"
+    },
+    "yol_RRSS": {
+      "baslik": "Yayla Sırtı",
+      "metin": "Sırtın en yüksek yerinde, kayaya oyulmuş eski bir yazıt. Önünde bir derviş, parmağını harflerin üstünde gezdirerek mırıldanıyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Ne yazdığını sor",
+          "metin": "\"Burada bir kartal bir kuzuyu bıraktı,\" dedi derviş. \"Yazan bunu zafer mi saymış, yenilgi mi, bilmiyorum.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Sen de yazıta dokun",
+          "metin": "Taş güneşte ısınmıştı. Bir an, buradan geçen herkesin elini birden tuttun sandın.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "yazit_okuyan"
+    },
+    "yol_RRRL": {
+      "baslik": "Pınar Yolu",
+      "metin": "Toprak testiler taşıyan kızlar dik yokuşta duruyor; birinin testisi çatlamış, su damlıyor. \"Kaynağa kadar gidip dönmek bir öğle.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Bir testiyi sen taşı",
+          "metin": "Yokuşun sonunda kollarını hissetmiyordun. Kızlar sana testinin ilk suyunu içirdi; buz gibiydi.",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Çatlağa reçine sür",
+          "metin": "Çam reçinesiyle çatlak kapandı. Kız testiyi tıngırdattı: \"Bunu bir bilge yaptı derim.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "testili_kizlar"
+    },
+    "yol_RRRR": {
+      "baslik": "Zirve Yolu",
+      "metin": "Zirveden inen bir dağcı, eldivenlerini çıkarmış, parmaklarına üflüyor. Yüzü güneşten kararmış, gözleri ise bambaşka bir yerde.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Ellerini ellerinle ısıt",
+          "metin": "Parmaklarına kan döndü. \"Yukarıda yalnızlık soğuk, aşağıda insanlar sıcak,\" dedi.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Zirvede ne gördüğünü sor",
+          "metin": "Elindeki kömürle bir taşa yolları çizdi. \"Hepsi buradan görünüyor. Ama hiçbiri buradan gidilmiyor.\"",
+          "etkiler": [
+            {
+              "islem": "bolge_goster",
+              "adet": 1
+            },
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "dagci"
+    },
+    "yol_RSD": {
+      "baslik": "Kartal Geçidi",
+      "metin": "Gece bir heyelan yolu kapatmış; işçiler kazma kürekle taşları kaldırıyor. Ustabaşı sana baktı: \"Ya yardım et ya bekle; üstünden atlamaya kalkan geçen ay düştü.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Kazmaya sarıl",
+          "metin": "Bir saat sonra yol açıldı. İşçiler ekmeklerini bölüştü; taş tozu ekmeğe ayrı bir tat verdi.",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Taşların üstünden dikkatle tırman",
+          "metin": "Ustabaşı yüzünü buruşturdu, ama sen geçince alkışladı. Ellerin yara bere içinde.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            },
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "yol_iscileri"
+    },
+    "yol_RRR": {
+      "baslik": "Toros Geçidi",
+      "metin": "Geçide sis çökmüş; iki adım ötesi görünmüyor. Sisin içinden bir ses: \"Benim ipime tutun. Geçitte kaybolan, baharda bulunur.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "İpe tutun",
+          "metin": "Sesin sahibini hiç göremedin. Geçidin sonunda ip elinden kaydı; arkana baktığında sis de yoktu, rehber de.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Kendi başına, kayaları sayarak ilerle",
+          "metin": "Kırk iki kaya saydın, geçit bitti. Sisin içinde kendi sesini daha iyi duydun.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            },
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "sis_rehberi"
+    },
+    "yol_RRSD": {
+      "baslik": "Rüzgâr Geçidi",
+      "metin": "Rüzgâr bir şapkayı yokuştan aşağı yuvarlıyor; peşinden de şapkanın sahibi. Adam her eğildiğinde şapka bir adım öne kaçıyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Önüne geçip şapkayı yakala",
+          "metin": "Şapkayı havada kaptın. Adam şapkayı başına geçirip iki eliyle bastırdı: \"Bunu dedem Halep'ten getirmişti.\"",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Rüzgârın yönüne bakıp nereye düşeceğini kestir",
+          "metin": "\"Şu kayanın dibinde!\" Şapka gerçekten oraya düştü. Adam seni falcı sandı.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "sapka_peşinde"
+    },
+    "yol_LLK": {
+      "baslik": "Kale Yokuşu",
+      "metin": "Üç çocuk ellerinde tahta kılıçlar, kaleye doğru tırmanıyor. \"Kalede hazine var! Hayalet de var ama korkmuyoruz.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Kalenin gerçek hikâyesini anlat",
+          "metin": "Hikâye bitince kılıçları yere indirdiler. En küçüğü \"Hayalet de üzgünmüş o zaman,\" dedi.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "\"Akşam olmadan dönün\" diye tembihle",
+          "metin": "Çocuklar söylendi ama kale kapısında durdular, içeri girmediler. Annelerinden biri sana teşekkür ederdi.",
+          "etkiler": [
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "merakli_cocuklar"
+    },
+    "yol_LLKS": {
+      "baslik": "Kale Patikası",
+      "metin": "Patikanın kenarında, köklerin arasına sıkışmış eski bir kalkan. Üstündeki arma silinmiş; yalnız bir kartal kanadı seçiliyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Kalkanı çıkar, al",
+          "metin": "Kökler kalkanı bırakmak istemedi ama sonunda bıraktı. Altında birinin unuttuğu bir şey daha vardı.",
+          "etkiler": [
+            {
+              "islem": "esya_bul"
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Kalkanı olduğu yerde bırak",
+          "metin": "Bazı şeyler kimseye ait değildir artık. Kalkanı kökler korusun.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ]
+    },
+    "yol_SL": {
+      "baslik": "Terk Köy Yolu",
+      "metin": "Elinde eski bir anahtarla bir adam yürüyor. \"Yirmi yıl sonra köyüme dönüyorum. Evim hâlâ duruyor mu bilmiyorum; anahtarı hiç bırakmadım.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Köye kadar eşlik et",
+          "metin": "Ev yıkılmıştı ama kapısı ayaktaydı. Adam anahtarı kilide soktu, çevirdi. Kapı açıldı; içerisi yoktu. Yine de ağladı, gülerek.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Köyün şimdiki halini anlat",
+          "metin": "Adam dinledi, başını salladı. \"Biliyordum aslında. Ama görmeden inanmak olmuyor.\" Yoluna devam etti.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "donen_koylu"
+    },
+    "yol_SLL": {
+      "baslik": "Korkuluk Tarlası",
+      "metin": "Bir tarlanın ortasında, kollarını açmış koca bir korkuluk. Kargalar omuzlarına konmuş, keyifle dinleniyor. Korkuluğun yüzüne biri gülümseme çizmiş.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Korkuluğa kendi şapkanı giydir",
+          "metin": "Kargalar havalandı. Korkuluk artık senin gibi duruyordu; biraz tuhaf, biraz güzel.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            },
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Kargalara bir lokma bırak",
+          "metin": "Kargalar lokmayı paylaştı. Biri peşinden bir süre uçtu, sonra tarlaya döndü.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ]
+    },
+    "yol_SSR": {
+      "baslik": "Nalbant Sokağı",
+      "metin": "Nalbant körüğün başında ter içinde; bir atın arka nalı kızgın demirde. Çırağı kaçmış, körük kendi kendine çekilmiyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Körüğü çek",
+          "metin": "Ateş gürledi, nal kıvamını buldu. Nalbant çekici indirirken bağırdı: \"Senden nalbant olur!\"",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Nal çakışını izle, sor",
+          "metin": "\"Nal ayağa göre yapılır, ayak nala göre değil.\" Her vuruşta bir şey öğrettiğini fark ettin.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "nalbant"
+    },
+    "yol_RRSR": {
+      "baslik": "Yüksek Yol",
+      "metin": "Uçurumun kenarına oturmuş genç bir nöbetçi, bacakları boşlukta, aşağıdaki tünelden çıkan arabaları sayıyor. \"Bugün on bir. Dün dokuzdu. Askerlik bu.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Yanına oturup birlikte say",
+          "metin": "On iki. On üç. Nöbetçi her arabada bir hikâye uydurdu; on üçüncüsü bir gelin arabasıydı.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Garnizonu sor",
+          "metin": "\"Zabit iyidir aslında, belgeyi sever sadece. Ona kendi adını yanlış yazdırma, yeter.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "nobetci"
+    },
+    "yol_RRSY": {
+      "baslik": "Bulut Yokuşu",
+      "metin": "Yokuşun yarısında bulutun içine giriyorsun. Bulutun ortasında bir çoban ıslık çalıyor; sürü görünmüyor, yalnız çanların sesi var.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Islığa ıslıkla cevap ver",
+          "metin": "Çoban güldü, bir başka ıslık çaldı; çanlar sana doğru geldi. Bir kuzu bacağına sürtündü, sonra kayboldu.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Elini buluta uzat",
+          "metin": "Parmakların ıslandı. Bulutun içinde yürümek, bir rüyanın içinde uyanık kalmak gibiydi.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "bulut_cobani"
+    },
+    "yol_LSK": {
+      "baslik": "Dere Sokağı",
+      "metin": "Kuyunun başında bir kadın, ipin ucunda kovasız kalmış, aşağı bakıyor. \"Kova düştü. İçinde de nişan yüzüğüm.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Kancalı sopayla kovayı çıkar",
+          "metin": "Üçüncü denemede kova geldi; yüzük dibinde parlıyordu. Kadın yüzüğü taktı, sonra bir daha çıkardı, sonra yine taktı.",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "\"Kuyu yüzüğü saklar, kaybetmez\" de",
+          "metin": "Kadın gülümsedi. \"Belki de beni bekliyordur.\" Kancayı aramaya gitti.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "kovaci"
+    },
+    "yol_LLKH": {
+      "baslik": "Asker Yolu",
+      "metin": "Yolun kenarında bir acemi er, tek başına talim yapıyor: sağa dön, sola dön, yine sağa. \"Garnizona yarın gidiyorum. Sağımı solumu karıştırırsam zabit beni zindana atar.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Onunla talim yap",
+          "metin": "Yirmi dönüş sonra er sağını solunu ezberlemişti; sen de. İkiniz de sersem gibiydiniz.",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            },
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "\"Sağ elinin tersine bir nokta koy\" de",
+          "metin": "Er kömürle elinin tersine bir nokta çizdi. Bir daha hiç yanılmadı. Ya da öyle olduğunu düşündü.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "acemi_asker"
+    },
+    "yol_LSKO": {
+      "baslik": "Kedili Geçit",
+      "metin": "Dar sokakta yedi kedi bir teyzenin etrafında çember olmuş. Teyze sepetinden balık kafaları dağıtıyor, her kediyle ayrı ayrı konuşuyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Bir kediyi sev",
+          "metin": "Kedi sırtını kabarttı, sonra kucağına atladı. Teyze \"Paşa seni seçti,\" dedi. Paşa'nın tüyleri hâlâ üstünde.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Kedilerin adlarını sor",
+          "metin": "Paşa, Sultan, Hoca, Kömür, Şeker, Vezir ve Müdür. Müdür'ün neden müdür olduğunu teyze de bilmiyordu.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "kedici_teyze"
+    },
+    "yol_LLSF": {
+      "baslik": "Fırın Yolu",
+      "metin": "Fırından çıkmış bir çırak, başında koca bir simit tablasıyla yokuşu çıkıyor; tabla her adımda biraz daha eğiliyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Tablayı dengele",
+          "metin": "Tabla düzeldi, çırak yokuşu çıktı. Bir simidi senin için ayırdı; hâlâ sıcaktı.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Tablayı nasıl taşıdığını sor",
+          "metin": "\"Baş taşımaz, bel taşır.\" Göstermeye çalıştı; tabla az kalsın devriliyordu.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "simitci_cirak"
+    },
+    "ova_ressam": {
+      "baslik": "Ova Yolu",
+      "metin": "Bir ressam şövalesini yolun ortasına kurmuş, ufku boyuyor. \"Biraz kenara çekil; hayır, dur! Sen de resme girdin. Kalsan?\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Resimde kal, poz ver",
+          "metin": "Yarım saat kıpırdamadın. Resimde küçücük bir yolcu oldun, ufka bakan.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Kenara çekil",
+          "metin": "Ressam teşekkür etti, sonra resmine bir ağaç ekledi; senin durduğun yere.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "gezgin_ressam"
+    },
+    "ova_ari": {
+      "baslik": "Tarla Kenarı",
+      "metin": "Bir arıcı kovanların önünde maskesiz duruyor; arılar yüzünde yürüyor ama o gülümsüyor. \"Korkmazsan sokmazlar.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Elini uzat",
+          "metin": "Bir arı avucunda dolaştı, sonra uçtu. Sokmadı. Arıcı bir kaşık bal ikram etti.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 1
+            },
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Uzaktan selam ver",
+          "metin": "Arıcı başını salladı; arılar da sanki selam verdi.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "yaban_arisi"
+    },
+    "orman_mantar": {
+      "baslik": "Orman Yolu",
+      "metin": "Sepetini mantarla doldurmuş bir adam, birini havaya kaldırıp sana gösteriyor. \"Bu yenir mi, yenmez mi? Bilen kazanır.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "\"Altı benekliyse yenmez.\"",
+          "metin": "Mantarı çevirdi: altı benekliydi. Adam mantarı fırlattı, sana iyisinden üç tane verdi.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "\"Bilmiyorum, sen bil.\"",
+          "metin": "\"Dürüstlük de bilgidir,\" dedi ve mantarı sepete koydu.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "mantarci"
+    },
+    "orman_baykus": {
+      "baslik": "Orman Yolu",
+      "metin": "Gün ortasında bir baykuş dalda gözlerini kırpıyor. Ormanda bir an her şey susuyor, sonra bir dal kırılıyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Dal kırılan yöne bak",
+          "metin": "Bir geyik, sonra iki yavru. Sana baktılar, yollarına devam ettiler.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Baykuşla bakış",
+          "metin": "Baykuş önce gözünü kırptı. Kazandın; ne kazandığını bilmesen de.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ]
+    },
+    "nehir_sal": {
+      "baslik": "Nehir Yolu",
+      "metin": "Kıyıda bir salcı, kütükleri iple bağlıyor. \"Aşağı akıntıya kadar götürürüm. Kürek çekersen bedava.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Kürek çek",
+          "metin": "Sal suya indi, bir kıvrım boyu akıntıyla gittiniz. Kolların yandı ama ayakların dinlendi.",
+          "etkiler": [
+            {
+              "kaynak": "Güç",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Salın bağlarını kontrol et",
+          "metin": "Bir düğüm gevşekti. Salcı düğümü sıktı, sonra sana baktı: \"Hayatımı kurtardın galiba.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "sal_ustasi"
+    },
+    "nehir_kurbaga": {
+      "baslik": "Nehir Yolu",
+      "metin": "Akşamüstü kurbağalar öyle bir bağırıyor ki kendi adımlarını duyamıyorsun. Sazlığın içinde bir şey parlıyor.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Parlayan şeye uzan",
+          "metin": "Ayakların çamura gömüldü ama eline bir şey geldi.",
+          "etkiler": [
+            {
+              "islem": "esya_bul"
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Kurbağaları say",
+          "metin": "On dördüncüde vazgeçtin. Kurbağalar umursamadı.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ]
+    },
+    "dag_keci": {
+      "baslik": "Dağ Yolu",
+      "metin": "Sarp bir kayanın tepesinde keçiler, altında umursamaz bir çoban. \"Keçi dağın en iyi rehberidir: gittiği yerden yol çıkar.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Keçilerin patikasından git",
+          "metin": "Patika dikti; dizlerin titredi, nefesin kesildi. Tepeden bakınca ilerideki yolu gördün.",
+          "etkiler": [
+            {
+              "islem": "bolge_goster",
+              "adet": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "etiket": "Çobanla peynir ekmek ye",
+          "metin": "Tuzlu peynir, kara ekmek, dağ havası. Bundan iyisi yoktu.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "keci_cobani"
+    },
+    "dag_kartal": {
+      "baslik": "Dağ Yolu",
+      "metin": "Bir kartal tepende daireler çiziyor; gölgesi her turda biraz daha yakın. Yolun kenarındaki kemiklere bakınca anlıyorsun: burası onun sofrası.",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Kollarını açıp büyük görün",
+          "metin": "Kartal bir tur daha attı, sonra rüzgâra bindi gitti.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Eğilip hızla geç",
+          "metin": "Gölge bir an üstünden geçti, sonra yok oldu. Kalbin hâlâ hızlı.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ]
+    },
+    "sokak_calgi_2": {
+      "baslik": "Mibo Sokağı",
+      "metin": "Köşede bir çalgıcı kemanını akort ediyor; telin biri kopuk. \"Üç telle de çalınır ama dört telin ruhu başka.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Bir şarkı iste",
+          "metin": "Üç telle çaldı; eksik tel sanki senin içinde titredi.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Başka bir çalgıcıdan tel bul",
+          "metin": "İki sokak ötede bir saz ustası tel verdi. Çalgıcı sana bir gülümseme borçlu.",
+          "etkiler": [
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ],
+          "soz": true,
+          "bedel": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            }
+          ]
+        }
+      ],
+      "konusan": "sokak_calgicisi"
+    },
+    "sokak_ihtiyar": {
+      "baslik": "Mibo Sokağı",
+      "metin": "Bir ihtiyar sokağın ortasında durmuş, yukarı bakıyor. \"Bu ev benim doğduğum ev. Penceresinde şimdi başka biri oturuyor.\"",
+      "yolOlayi": true,
+      "secenekler": [
+        {
+          "id": "a",
+          "etiket": "Pencerede oturana el salla",
+          "metin": "Pencerede bir çocuk el salladı. İhtiyar da salladı; ikisi de gülümsedi.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "b",
+          "etiket": "Çocukluğunu sor",
+          "metin": "Sokağın eskiden toprak olduğunu, her bahar sel bastığını anlattı. Şehir bir anda yaşlandı gözünde.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ],
+      "konusan": "ihtiyar_yolcu"
+    },
+    "liman_varis": {
+      "baslik": "Urla Limanı",
+      "konusan": "liman_reisi",
+      "metin": "Nehir burada denize kavuşuyor. Rıhtımın ucunda üç direkli koca bir gemi yatıyor, halatları gıcırdıyor; martılar çığlık çığlığa. Kalın kollu bir gemici reisi önüne dikildi: \"Urla'ya yürüyerek gelen az olur. Gel bakalım, bir düello! Sen kazanırsan geminin çanını sen çalarsın.\"",
+      "secenekler": [
+        {
+          "id": "duello",
+          "etiket": "Reis'in meydan okumasını kabul et",
+          "metin": "Reis kollarını sıvadı; gemiciler halka oldu, biri bahis tutmaya başladı.",
+          "etkiler": [],
+          "soz": true,
+          "duello": {
+            "rakip": "Reis Hızır",
+            "guc": 6,
+            "kazan": {
+              "metin": "Reis yere oturdu, sonra kahkahayla kalktı: \"Çal bakalım!\" Geminin çanı senin için çaldı.",
+              "etkiler": [
+                {
+                  "kaynak": "İtibar",
+                  "delta": 2
+                },
+                {
+                  "kaynak": "Güç",
+                  "delta": 1
+                }
+              ],
+              "iz": "Urla Limanında Çanı Çaldın",
+              "bayrak": "liman_duello"
+            },
+            "kaybet": {
+              "metin": "Reis seni nazikçe kumun üstüne bıraktı: \"Bir dahakine.\" Gemiciler omzuna vurdu; ama bohçandan bir şey denize yuvarlanmıştı.",
+              "etkiler": [
+                {
+                  "kaynak": "Eşya",
+                  "delta": -1
+                }
+              ]
+            },
+            "berabere": {
+              "metin": "Reis elini uzattı: \"Denizde bile böyle denk dalga az görülür.\"",
+              "etkiler": [
+                {
+                  "kaynak": "İtibar",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "gemi",
+          "etiket": "Büyük gemiye çık",
+          "metin": "İskele tahtası ayaklarının altında esnedi; güverte güneşte sıcacıktı.",
+          "etkiler": [],
+          "sonraki": "liman_gemi"
+        },
+        {
+          "id": "sapka",
+          "etiket": "Rıhtımdaki şapkacı tezgâhına uğra",
+          "metin": "Rüzgârda sallanan kasketler, lacivert ceketler, kabuktan broşlar.",
+          "etkiler": [],
+          "sonraki": "liman_sapkaci"
+        },
+        {
+          "id": "hatira",
+          "etiket": "Yol arkadaşına bir hatıra bırak",
+          "metin": "Yol arkadaşına döndün.",
+          "etkiler": [],
+          "kosul": {
+            "cift": true
+          },
+          "sonraki": "hatira_liman_varis"
+        },
+        {
+          "id": "devam",
+          "etiket": "Yola devam et",
+          "metin": "Burası seni bekler. Geldiğin yoldan dönebilirsin.",
+          "etkiler": [],
+          "son": "devam"
+        }
+      ]
+    },
+    "liman_sapkaci": {
+      "baslik": "Şapkacı Tezgâhı",
+      "konusan": "sapkaci",
+      "metin": "\"Denizden gelen her şeyi satarım, denize gidecek her şeyi de. Para istemem; yolundan bir hikâye anlat, gerisi benden.\"",
+      "secenekler": [
+        {
+          "id": "kasket",
+          "etiket": "Denizci kasketini dene",
+          "metin": "Kasket başına tam oturdu. Kadın aynayı tuttu: \"Şimdi gemiler seni kaptan sanır.\"",
+          "etkiler": [],
+          "gorunum": {
+            "baslik": "kasket"
+          },
+          "gorunumAd": "Denizci Kasketi",
+          "sonraki": "liman_varis"
+        },
+        {
+          "id": "ceket",
+          "etiket": "Lacivert gemici ceketini dene",
+          "metin": "Ceketin kolları biraz uzundu; kadın iki iğneyle düzeltti.",
+          "etkiler": [],
+          "gorunum": {
+            "kiyafet": "ceket",
+            "renk": "#3d7cc8"
+          },
+          "gorunumAd": "Lacivert Gemici Ceketi",
+          "sonraki": "liman_varis"
+        },
+        {
+          "id": "bros",
+          "etiket": "Deniz kabuğundan broşu tak",
+          "metin": "Broş güneşte sedef gibi parladı.",
+          "etkiler": [],
+          "gorunum": {
+            "aksesuar": "bros"
+          },
+          "gorunumAd": "Deniz Kabuğu Broş",
+          "sonraki": "liman_varis"
+        },
+        {
+          "id": "bak",
+          "etiket": "Yalnızca bakıp teşekkür et",
+          "metin": "Kadın gülümsedi: \"Bakmak da bedava.\"",
+          "etkiler": [],
+          "sonraki": "liman_varis"
+        }
+      ]
+    },
+    "liman_tekrar": {
+      "baslik": "Urla Limanı",
+      "konusan": "liman_reisi",
+      "tekrar": "her_zaman",
+      "metin": "Reis Hızır seni görünce elini salladı: \"Yine mi sen! Deniz hâlâ burada, Mavi Martı da.\"",
+      "secenekler": [
+        {
+          "id": "gemi",
+          "etiket": "Gemiye çık",
+          "metin": "Kaptan seni tanıdı.",
+          "etkiler": [],
+          "sonraki": "liman_gemi"
+        },
+        {
+          "id": "sapka",
+          "etiket": "Şapkacı tezgâhına uğra",
+          "metin": "Tezgâh yerindeydi.",
+          "etkiler": [],
+          "sonraki": "liman_sapkaci"
+        },
+        {
+          "id": "devam",
+          "etiket": "Yola devam et",
+          "metin": "Burası seni bekler. Geldiğin yoldan dönebilirsin.",
+          "etkiler": [],
+          "son": "devam"
+        }
+      ]
+    },
+    "yayla_varis": {
+      "baslik": "Çepni Tepesi",
+      "konusan": "gazi",
+      "metin": "Tepenin başında, rüzgârın dövdüğü taş bir kulübe. Kapıda, yakasında eski bir madalya, bastonuna dayanmış ak bıyıklı bir ihtiyar: \"Uy uşağum, bu tepeye kimse gelmez ha! Ben Temel Gazi. Harpte otuz yıl geçirdum, şimdi da bu tepede kurtlarla konuşuyrum. Gel, otur daa!\"",
+      "secenekler": [
+        {
+          "id": "yardim",
+          "etiket": "\"Bir ihtiyacın var mı Temel Dayı?\"",
+          "soz": true,
+          "kosul": {
+            "bayrakYok": "gazi_tamam",
+            "gorevYok": true
+          },
+          "metin": "\"Ha bu soru adamın gönlünü açar! Erzağum bitti uşağum. Mibo'ya inecek dizum kalmadi. Çarşıdaki erzakçıya git, 'Temel Gazi'nin hesabı' de, o bilur. Getirirsen sana bir şey vereceğum, hayatum boyu yanumda taşıdığum.\"",
+          "etkiler": [],
+          "gorev": {
+            "id": "gazi_erzak",
+            "islem": "baslat"
+          }
+        },
+        {
+          "id": "mesgul",
+          "etiket": "\"Elimdeki işi bitirip döneceğim Dayı.\"",
+          "soz": true,
+          "kosul": {
+            "bayrakYok": "gazi_tamam",
+            "gorevVar": true
+          },
+          "metin": "\"Tamam uşağum, acele yok. Tepe kaçmaz, ben da kaçmam. Hah!\"",
+          "etkiler": []
+        },
+        {
+          "id": "hikaye",
+          "etiket": "Harp hikâyesini dinle",
+          "metin": "\"Bir gece karda, düşmanın siperine o kadar yakındık ki onların türkülerini duyduk uşağum. Aynı türküyü söylüyordık! O gece kimse ateş etmedi. Sabah oldu, harp yine başladi. Ama o gece... o gece kardeştuk.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            },
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "iz": "Temel Gazi'nin Kar Gecesi Hikâyesi",
+          "devam": true
+        },
+        {
+          "id": "hatira",
+          "etiket": "Yol arkadaşına bir hatıra bırak",
+          "metin": "Yol arkadaşına döndün.",
+          "etkiler": [],
+          "kosul": {
+            "cift": true
+          },
+          "sonraki": "hatira_yayla_varis"
+        },
+        {
+          "id": "devam",
+          "etiket": "Yola devam et",
+          "metin": "Burası seni bekler. Geldiğin yoldan dönebilirsin.",
+          "etkiler": [],
+          "son": "devam"
+        }
+      ]
+    },
+    "yayla_ates": {
+      "baslik": "Çoban Ateşi",
+      "konusan": "yayla_cobani",
+      "metin": "Çoban Dursun közde patates çeviriyor. \"Yaylada insan kendini duyar. Aşağıda herkes bağırır, kimse duymaz.\" Bir kuzu gelip dizine kıvrıldı.",
+      "secenekler": [
+        {
+          "id": "kuzu",
+          "etiket": "Kuzuyu sev",
+          "metin": "Kuzu gözlerini kapadı. Rüzgâr bile yavaşladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "islem": "enerji",
+              "delta": 1
+            }
+          ],
+          "sonraki": "yayla_varis"
+        },
+        {
+          "id": "hikaye",
+          "etiket": "Çobanın hikâyesini dinle",
+          "metin": "Bir kurt yavrusunu büyütüp dağa salışını anlattı. \"Her yaz bir kez gelir, uzaktan bakar.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "iz": "Yayla Ateşinde Bir Gece",
+          "sonraki": "yayla_varis"
+        }
+      ]
+    },
+    "yayla_tekrar": {
+      "baslik": "Çepni Tepesi",
+      "konusan": "gazi",
+      "tekrar": "her_zaman",
+      "metin": "\"Uy, gene geldun! Otur hele, çay demledum.\"",
+      "secenekler": [
+        {
+          "id": "yardim",
+          "etiket": "\"Erzağın için Mibo'ya ineyim mi Dayı?\"",
+          "soz": true,
+          "kosul": {
+            "bayrakYok": "gazi_tamam",
+            "gorevYok": true
+          },
+          "metin": "\"Ha şöyle! Çarşıdaki erzakçıya 'Temel Gazi'nin hesabı' de.\"",
+          "etkiler": [],
+          "gorev": {
+            "id": "gazi_erzak",
+            "islem": "baslat"
+          }
+        },
+        {
+          "id": "cay",
+          "etiket": "Çayını iç",
+          "metin": "Çay öyle demliydi ki kaşık dik dururdu. İçin ısındı.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 2
+            }
+          ],
+          "devam": true,
+          "tekSefer": true
+        },
+        {
+          "id": "devam",
+          "etiket": "Yola devam et",
+          "metin": "Burası seni bekler. Geldiğin yoldan dönebilirsin.",
+          "etkiler": [],
+          "son": "devam"
+        }
+      ]
+    },
+    "kaynak_varis": {
+      "baslik": "Ahlatçık",
+      "konusan": "mirasci_kardes",
+      "metin": "Kar her şeyin üstünde: damlarda, çitlerde, köy meydanındaki kardan adamın şapkasında. Meydanın ortasında iki kardeş bağrışıyor; aralarında çatısı çökmüş, kapısı menteşesinden düşmüş bir ev. \"Babam bu evi bana bıraktı!\" \"Hayır, bana!\" Köylüler pencerelerden izliyor. Yaşlı kardeş sana döndü: \"Yolcu! Sen yabancısın, sen karar ver!\"",
+      "secenekler": [
+        {
+          "id": "bol",
+          "etiket": "Evi ölçüp ikiye böl (Bilgi)",
+          "metin": "Adımlayarak ölçtün; kapı bir yana, baca öbür yana düştü. İkisi de yarı memnun, yarı küskün; demek ki adil.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "devam": true,
+          "bayrak": "miras_bitti",
+          "kosul": {
+            "bayrakYok": "miras_bitti"
+          }
+        },
+        {
+          "id": "birlikte",
+          "etiket": "\"Babanız bu evi ikinize birden bırakmış: birlikte onarın.\"",
+          "soz": true,
+          "metin": "Kardeşler sustu. Küçüğü çöken çatıya baktı: \"Tek başıma onaramam zaten.\" Büyüğü kürek getirdi; karı birlikte küremeye başladılar. Köylüler pencerelerden alkışladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 2
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ],
+          "iz": "Ahlatçık'ta İki Kardeşi Barıştırdın",
+          "devam": true,
+          "bayrak": "miras_bitti",
+          "kosul": {
+            "bayrakYok": "miras_bitti"
+          }
+        },
+        {
+          "id": "satin",
+          "etiket": "Evi sen almayı teklif et (1 eşya)",
+          "bedel": [
+            {
+              "kaynak": "Eşya",
+              "delta": -1
+            }
+          ],
+          "metin": "İkisi birden \"Satılık değil!\" diye bağırdı; sonra birbirlerine bakıp güldüler. Kavga bitti, eşyanı da geri vermediler.",
+          "etkiler": [
+            {
+              "kaynak": "Eşya",
+              "delta": -1
+            },
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            },
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "devam": true,
+          "bayrak": "miras_bitti",
+          "kosul": {
+            "bayrakYok": "miras_bitti"
+          }
+        },
+        {
+          "id": "kardan",
+          "etiket": "Kardan adama kendi atkını sar",
+          "metin": "Kardan adam artık biraz sana benziyordu. Kavga eden kardeşler bile bir an durup baktı.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "devam": true
+        },
+        {
+          "id": "hatira",
+          "etiket": "Yol arkadaşına bir hatıra bırak",
+          "metin": "Yol arkadaşına döndün.",
+          "etkiler": [],
+          "kosul": {
+            "cift": true
+          },
+          "sonraki": "hatira_kaynak_varis"
+        },
+        {
+          "id": "devam",
+          "etiket": "Yola devam et",
+          "metin": "Burası seni bekler. Geldiğin yoldan dönebilirsin.",
+          "etkiler": [],
+          "son": "devam"
+        }
+      ]
+    },
+    "kaynak_tekrar": {
+      "baslik": "Ahlatçık",
+      "konusan": "mirasci_kardes",
+      "tekrar": "her_zaman",
+      "metin": "Kar yağmaya devam ediyor. Meydandaki ev ya onarılıyor ya da hâlâ kavga ediliyor; bu köyde ikisi de olağan.",
+      "secenekler": [
+        {
+          "id": "isin",
+          "etiket": "Bir sobanın başında ısın",
+          "metin": "Biri kapısını açıp seni içeri aldı. Soba gürüldüyordu.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 2
+            }
+          ],
+          "devam": true,
+          "tekSefer": true
+        },
+        {
+          "id": "devam",
+          "etiket": "Yola devam et",
+          "metin": "Burası seni bekler. Geldiğin yoldan dönebilirsin.",
+          "etkiler": [],
+          "son": "devam"
+        }
+      ]
+    },
+    "zirve_varis": {
+      "baslik": "Gözetleme Kulesi",
+      "konusan": "yabanci_cilgin",
+      "metin": "Dağın en tepesinde, rüzgârın hiç durmadığı bir düzlükte taş sütunlardan bir halka: gökyüzünü ve fırtınaları dinlemek için kurulmuş, çoktan terk edilmiş bir gözlemevi. Sütunların arasında yıpranmış rüzgâr bayrakları, ortada pirinç halkalı eski bir gök küresi; rüzgâr deliklerden geçerken tapınak kendi kendine şarkı söylüyor. Halkanın ortasında kar gözlüklü, kırmızı atkılı bir yabancı kollarını açmış dönüyor; köylüler ona Yabancı Çılgın diyor. \"Hey! En yüksek sütunun tepesine ilk kim dokunacak? Yarış!\" Batıdan kara bir bulut geliyor; fırtına yakında.",
+      "secenekler": [
+        {
+          "id": "duello",
+          "etiket": "Yarışı kabul et",
+          "metin": "Yabancı Çılgın bir çığlık attı; ikiniz aynı anda sütuna atıldınız.",
+          "etkiler": [],
+          "soz": true,
+          "duello": {
+            "rakip": "Yabancı Çılgın",
+            "guc": 5,
+            "kazan": {
+              "metin": "Sütunun tepesine senin elin değdi! Yabancı Çılgın sırtüstü kara uzandı, kahkahalarla bir şeyler söyledi; tek anladığın sözcük \"Budala!\" oldu. İltifat sandın.",
+              "etkiler": [
+                {
+                  "kaynak": "Güç",
+                  "delta": 1
+                },
+                {
+                  "kaynak": "İtibar",
+                  "delta": 1
+                }
+              ],
+              "iz": "Gözetleme Kulesinde Yabancı Çılgın'ı Geçtin",
+              "bayrak": "zirve_yaris"
+            },
+            "kaybet": {
+              "metin": "Yabancı Çılgın sütuna bir nefes önce dokundu, tepesinde dans etti. Yere düşen bir şeyini karın içinde bulamadın.",
+              "etkiler": [
+                {
+                  "kaynak": "İtibar",
+                  "delta": -1
+                }
+              ]
+            },
+            "berabere": {
+              "metin": "İkiniz birden dokundunuz. Yabancı Çılgın sana sarıldı, ağladı, güldü; dilini bilmesen de anladın.",
+              "etkiler": [
+                {
+                  "kaynak": "Alageyik",
+                  "delta": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "kamp",
+          "etiket": "Sütunların arasında fırtınadan önce kamp kur",
+          "metin": "Rüzgâr kesen yarım bir duvarın dibine bohçanı yastık yaptın. Fırtına sütunları çaldı, sen uyudun.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 2
+            },
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "devam": true
+        },
+        {
+          "id": "firtina",
+          "etiket": "Gök küresinin başında fırtınayı dinle (İrade 6)",
+          "metin": "Rüzgâr seni itti, kar yüzünü kesti; ama küreyi bırakmadın. Fırtına sütunların arasında bir org gibi çaldı, sonra bulutlar ayağının altında yarıldı: bütün yollar göründü.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            },
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            },
+            {
+              "islem": "bolge_goster",
+              "adet": 2
+            }
+          ],
+          "iz": "Fırtınayı Gözetleme Kulesinden Dinledin",
+          "devam": true,
+          "sinav": {
+            "kaynak": "İrade",
+            "esik": 6,
+            "basarisiz": {
+              "metin": "Rüzgâr seni küreden kopardı; bir sütunun dibinde titreyerek bekledin.",
+              "etkiler": [
+                {
+                  "islem": "enerji",
+                  "delta": -2
+                },
+                {
+                  "islem": "manevi_yuk",
+                  "etiket": "Korku"
+                }
+              ],
+              "iz": null,
+              "devam": true
+            }
+          }
+        },
+        {
+          "id": "kure",
+          "etiket": "Gök küresinin halkalarını çevir",
+          "metin": "Paslı halkalar gıcırdayarak döndü; yıldızların adları kazınmış, çoğu silinmiş. Biri hâlâ okunuyor: senin doğduğun mevsimin yıldızı.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "devam": true,
+          "tekSefer": true
+        },
+        {
+          "id": "hatira",
+          "etiket": "Yol arkadaşına bir hatıra bırak",
+          "metin": "Yol arkadaşına döndün.",
+          "etkiler": [],
+          "kosul": {
+            "cift": true
+          },
+          "sonraki": "hatira_zirve_varis"
+        },
+        {
+          "id": "devam",
+          "etiket": "Yola devam et",
+          "metin": "Burası seni bekler. Geldiğin yoldan dönebilirsin.",
+          "etkiler": [],
+          "son": "devam"
+        }
+      ]
+    },
+    "zirve_tekrar": {
+      "baslik": "Gözetleme Kulesi",
+      "tekrar": "her_zaman",
+      "metin": "Sütunların arasında yalnız rüzgâr ve kendi nefesin. Bir sütuna bağlı kırmızı atkı: Yabancı Çılgın'ın unuttuğu.",
+      "secenekler": [
+        {
+          "id": "devam",
+          "etiket": "Yola devam et",
+          "metin": "Burası seni bekler. Geldiğin yoldan dönebilirsin.",
+          "etkiler": [],
+          "son": "devam"
+        }
+      ]
+    },
+    "ev_donus": {
+      "baslik": "Budala'nın Evi",
+      "tekrar": "her_zaman",
+      "kosul": {
+        "bayrak": "eve_donuyor"
+      },
+      "metin": "Kırmızı çatı aynı yerde, kuyunun ipi aynı yerde. Kapının önünde durup derin bir nefes çektin; yol hâlâ ayaklarında uğulduyor.",
+      "secenekler": [
+        {
+          "id": "bitir",
+          "etiket": "Kapıyı aç, içeri gir",
+          "metin": "Kapıyı açtın. İçerisi hiç değişmemişti; değişen sendin. Bohçanı köşeye bıraktın.",
+          "etkiler": [],
+          "son": "bitir"
+        }
+      ]
+    },
+    "hatira_liman_varis": {
+      "baslik": "Hatıra",
+      "metin": "Yol arkadaşın yanına geldi. Bu yolun bir parçası ikinizde de kalsın diye birbirinize bir şey bırakmak istediniz.",
+      "secenekler": [
+        {
+          "id": "tas",
+          "etiket": "Yolda topladığın taşlardan en güzelini ver",
+          "metin": "Taş avucunda ısındı. \"Bunu her gördüğümde bu yolu hatırlayacağım.\"",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Birbirinize Yol Taşı Bıraktınız",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "liman_varis"
+        },
+        {
+          "id": "cicek",
+          "etiket": "Defterinin arasına kurutulmuş bir çiçek koy",
+          "metin": "Çiçek sayfaların arasında yolun bütün renklerini sakladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Defterde Kurutulmuş Bir Çiçek",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "liman_varis"
+        },
+        {
+          "id": "turku",
+          "etiket": "Yol boyu söylediğiniz türküyü bir kâğıda yaz",
+          "metin": "İkiniz de sözleri yanlış hatırladınız; o yüzden en güzeli bu oldu.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Yolun Türküsü",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "liman_varis"
+        }
+      ]
+    },
+    "hatira_yayla_varis": {
+      "baslik": "Hatıra",
+      "metin": "Yol arkadaşın yanına geldi. Bu yolun bir parçası ikinizde de kalsın diye birbirinize bir şey bırakmak istediniz.",
+      "secenekler": [
+        {
+          "id": "tas",
+          "etiket": "Yolda topladığın taşlardan en güzelini ver",
+          "metin": "Taş avucunda ısındı. \"Bunu her gördüğümde bu yolu hatırlayacağım.\"",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Birbirinize Yol Taşı Bıraktınız",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "yayla_varis"
+        },
+        {
+          "id": "cicek",
+          "etiket": "Defterinin arasına kurutulmuş bir çiçek koy",
+          "metin": "Çiçek sayfaların arasında yolun bütün renklerini sakladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Defterde Kurutulmuş Bir Çiçek",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "yayla_varis"
+        },
+        {
+          "id": "turku",
+          "etiket": "Yol boyu söylediğiniz türküyü bir kâğıda yaz",
+          "metin": "İkiniz de sözleri yanlış hatırladınız; o yüzden en güzeli bu oldu.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Yolun Türküsü",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "yayla_varis"
+        }
+      ]
+    },
+    "hatira_kaynak_varis": {
+      "baslik": "Hatıra",
+      "metin": "Yol arkadaşın yanına geldi. Bu yolun bir parçası ikinizde de kalsın diye birbirinize bir şey bırakmak istediniz.",
+      "secenekler": [
+        {
+          "id": "tas",
+          "etiket": "Yolda topladığın taşlardan en güzelini ver",
+          "metin": "Taş avucunda ısındı. \"Bunu her gördüğümde bu yolu hatırlayacağım.\"",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Birbirinize Yol Taşı Bıraktınız",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "kaynak_varis"
+        },
+        {
+          "id": "cicek",
+          "etiket": "Defterinin arasına kurutulmuş bir çiçek koy",
+          "metin": "Çiçek sayfaların arasında yolun bütün renklerini sakladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Defterde Kurutulmuş Bir Çiçek",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "kaynak_varis"
+        },
+        {
+          "id": "turku",
+          "etiket": "Yol boyu söylediğiniz türküyü bir kâğıda yaz",
+          "metin": "İkiniz de sözleri yanlış hatırladınız; o yüzden en güzeli bu oldu.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Yolun Türküsü",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "kaynak_varis"
+        }
+      ]
+    },
+    "hatira_zirve_varis": {
+      "baslik": "Hatıra",
+      "metin": "Yol arkadaşın yanına geldi. Bu yolun bir parçası ikinizde de kalsın diye birbirinize bir şey bırakmak istediniz.",
+      "secenekler": [
+        {
+          "id": "tas",
+          "etiket": "Yolda topladığın taşlardan en güzelini ver",
+          "metin": "Taş avucunda ısındı. \"Bunu her gördüğümde bu yolu hatırlayacağım.\"",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Birbirinize Yol Taşı Bıraktınız",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "zirve_varis"
+        },
+        {
+          "id": "cicek",
+          "etiket": "Defterinin arasına kurutulmuş bir çiçek koy",
+          "metin": "Çiçek sayfaların arasında yolun bütün renklerini sakladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Defterde Kurutulmuş Bir Çiçek",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "zirve_varis"
+        },
+        {
+          "id": "turku",
+          "etiket": "Yol boyu söylediğiniz türküyü bir kâğıda yaz",
+          "metin": "İkiniz de sözleri yanlış hatırladınız; o yüzden en güzeli bu oldu.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "iz": "Yolun Türküsü",
+          "izOrtak": true,
+          "soz": true,
+          "sonraki": "zirve_varis"
+        }
+      ]
+    },
+    "liman_gemi": {
+      "baslik": "Gemi: Mavi Martı",
+      "konusan": "kaptan",
+      "metin": "Kaptan pipo içerek dümenin başında duruyor: \"Mavi Martı'ya hoş geldin. Yarın şafakta uzak limanlara açılıyoruz. Gelemezsin belki, ama bir süre bizden ol.\"",
+      "secenekler": [
+        {
+          "id": "dumen",
+          "etiket": "Dümeni tut",
+          "metin": "Dümen ellerinin arasında canlı gibi titredi. Kaptan güldü: \"Rüzgârı dinle, dümen kendiliğinden döner.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "iz": "Urla'da Bir Geminin Dümenini Tuttun",
+          "sonraki": "liman_varis"
+        },
+        {
+          "id": "direk",
+          "etiket": "Direğe tırman, ufka bak",
+          "metin": "Gözcü sepetinden bütün kıyı göründü: ırmağın ağzı, Şile, uzakta yolların ince çizgileri.",
+          "etkiler": [
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            },
+            {
+              "islem": "bolge_goster",
+              "adet": 2
+            }
+          ],
+          "sonraki": "liman_varis"
+        },
+        {
+          "id": "sarki",
+          "etiket": "Gemicilerin şarkısına katıl",
+          "metin": "Halat çekerken söylenen şarkının sözlerini bilmiyordun; nakaratta herkes kadar bağırdın.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "sonraki": "liman_varis"
+        }
+      ]
+    },
+    "gazi_mibo": {
+      "baslik": "Mibo Çarşısı",
+      "konusan": "erzakci",
+      "metin": "Erzakçı tezgâhın arkasından başını kaldırdı: \"Temel Gazi mi? O adamın hesabı açık, hem de ömür boyu. Babamı harpte sırtında taşımış. Al şunu: un, peynir, kuru et, bir de en sevdiği çaydan.\"",
+      "secenekler": [
+        {
+          "id": "al",
+          "etiket": "Erzak torbasını sırtla",
+          "metin": "Torba ağırdı ama içi sıcaktı sanki. Erzakçı arkandan seslendi: \"Selamımı söyle, 'Hasan'ın oğlu' de, bilir!\"",
+          "etkiler": [
+            {
+              "islem": "esya_ekle",
+              "id": "gazi_erzagi"
+            }
+          ],
+          "gorev": {
+            "id": "gazi_erzak",
+            "islem": "ilerle"
+          }
+        }
+      ]
+    },
+    "gazi_teslim": {
+      "baslik": "Çepni Tepesi",
+      "konusan": "gazi",
+      "metin": "Temel Gazi torbayı görünce bastonunu bıraktı: \"Uy uşağum! Getirdun mi? Hasan'ın oğlu mu verdi? Ha bu adam babasına çekmiş!\"",
+      "secenekler": [
+        {
+          "id": "ver",
+          "etiket": "Erzağı Temel Dayı'ya ver",
+          "kosul": {
+            "esya": "gazi_erzagi"
+          },
+          "metin": "Gazi kulübeye girdi, duvardan eski bir tüfek indirip tozunu üfledi: \"Bunu harpten beri taşıyrum. Bir daha kimseye doğrultmadum, ama gösterdiğum her haydut kaçti. Al uşağum. Yollarda çete çıkarsa bunu görsünler, yeter. Ateş etme ha!\"",
+          "etkiler": [
+            {
+              "islem": "esya_sil",
+              "id": "gazi_erzagi"
+            },
+            {
+              "islem": "esya_ekle",
+              "id": "tufek"
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 2
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "gorev": {
+            "id": "gazi_erzak",
+            "islem": "bitir"
+          },
+          "bayrak": "gazi_tamam",
+          "iz": "Temel Gazi'nin Tüfeğini Aldın",
+          "tutum": {
+            "karakter": "gazi",
+            "durum": "dost",
+            "guven": 3
+          }
+        }
+      ]
+    },
+    "tufek_korku": {
+      "baslik": "Yol Kesenler",
+      "metin": "Çalıların arasından üç adam fırladı, yolu kesecekti ki omzundaki tüfeği gördüler. Biri öbürünün koluna dokundu; üçü birden geldikleri yere geri çekildi.",
+      "secenekler": [
+        {
+          "id": "gec",
+          "etiket": "Tüfeği omzunda düzelt, yoluna devam et",
+          "metin": "Arkandan biri fısıldadı: \"Temel Gazi'nin tüfeği bu...\"",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    "tuana_tanisma": {
+      "baslik": "Kuyubaşı",
+      "konusan": "tuana",
+      "metin": "Kuyunun bileziğine oturmuş bir kız, elindeki buruşuk kâğıda bakıp duruyor; kâğıdı bir sağa çeviriyor, bir sola. \"Affedersin... Şile'ye nasıl gidilir biliyor musun? En yakın arkadaşımın yanına gidecektim ama bu şehrin sokakları birbirine benziyor. Üç kere aynı kuyuya geldim!\"",
+      "secenekler": [
+        {
+          "id": "goturur",
+          "etiket": "\"Gel, seni Şile'ye ben götüreyim.\"",
+          "soz": true,
+          "kosul": {
+            "gorevYok": true
+          },
+          "metin": "Kız kâğıdını katlayıp cebine koydu, ayağa fırladı: \"Ben Tuana! Arkadaşım Şile'de veteriner, hayvanlarla konuşuyor gibi bir şey. Ona sürpriz yapacağım!\"",
+          "etkiler": [],
+          "gorev": {
+            "id": "tuana_yol",
+            "islem": "baslat"
+          },
+          "tutum": {
+            "karakter": "tuana",
+            "durum": "dost",
+            "guven": 1
+          }
+        },
+        {
+          "id": "tarif",
+          "etiket": "Yolu tarif et",
+          "soz": true,
+          "metin": "Tuana dikkatle dinledi, başını salladı, sonra yanlış yöne yürüdü. Arkasından bakakaldın.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "mesgul",
+          "etiket": "\"Şu an başka bir işim var, kusura bakma.\"",
+          "soz": true,
+          "kosul": {
+            "gorevVar": true
+          },
+          "metin": "Tuana omuz silkti: \"Ben de kuyunun yanında beklerim. Kuyu kaçmaz.\"",
+          "etkiler": []
+        }
+      ]
+    },
+    "tuana_sohbet_1": {
+      "baslik": "Tuana",
+      "konusan": "tuana",
+      "tekrar": "her_zaman",
+      "metin": "Tuana yol boyunca hiç susmuyor: \"Miray'la çocukken aynı sırada otururduk. O kuşlara isim koyardı, ben de kuşların isimlerini unuturdum. Şimdi düşünüyorum da, belki kuşlar da beni unutmuştur.\"",
+      "secenekler": [
+        {
+          "id": "gul",
+          "etiket": "\"Kuşlar seni unutmaz.\"",
+          "metin": "Tuana güldü; tam o sırada bir serçe omzuna kondu, sonra hemen kaçtı. \"Gördün mü? Unutmamış!\"",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "sor",
+          "etiket": "\"Miray nasıl biri?\"",
+          "metin": "\"Sabırlı. Ben hiç değilim. O yüzden iyi arkadaşız herhalde.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ]
+    },
+    "tuana_sohbet_2": {
+      "baslik": "Tuana",
+      "konusan": "tuana",
+      "tekrar": "her_zaman",
+      "metin": "\"Bir şey itiraf edeyim mi? Haritayı ben çizdim. Şile'yi Mibo'nun güneyine koymuşum.\" Kâğıdı gösterdi: gerçekten de.",
+      "secenekler": [
+        {
+          "id": "duzelt",
+          "etiket": "Haritasını düzelt",
+          "metin": "Kalemle Şile'yi kuzeye taşıdın. Tuana kâğıdı göğsüne bastırdı: \"Bunu saklayacağım.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        },
+        {
+          "id": "birak",
+          "etiket": "\"Böyle daha güzel olmuş.\"",
+          "metin": "Tuana bir an düşündü: \"Haklısın. Yanlış haritalar daha çok macera getiriyor.\"",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ],
+          "soz": true
+        }
+      ]
+    },
+    "tuana_miray": {
+      "baslik": "Şile",
+      "konusan": "vet_miray",
+      "metin": "Şile'nin girişinde, kucağında sargılı bir martıyla Miray belirdi. Tuana'yı görünce martıyı az kalsın düşürüyordu: \"Tuana?! Sen... nasıl buldun burayı?\" Tuana sana döndü: \"O buldu, ben sadece kaybolmayı başardım!\" İki arkadaş birbirine sarıldı; martı aralarında sıkıştı, itiraz etti.",
+      "secenekler": [
+        {
+          "id": "veda",
+          "etiket": "Gülümse, onları yalnız bırak",
+          "metin": "Miray seni durdurdu: \"Bir dakika! Tuana'yı getirdiğin için...\" Cebinden küçük bir paket çıkardı: yol için kurutulmuş şifalı otlar. Tuana arkandan bağırdı: \"Bir daha kaybolursam seni çağıracağım!\"",
+          "etkiler": [
+            {
+              "islem": "esya_ekle",
+              "id": "sifali_ot"
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            },
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "gorev": {
+            "id": "tuana_yol",
+            "islem": "bitir"
+          },
+          "bayrak": "tuana_tamam",
+          "iz": "Tuana'yı Şile'de Miray'a Kavuşturdun",
+          "tutum": {
+            "karakter": "tuana",
+            "durum": "dost",
+            "guven": 2
+          }
+        }
+      ]
     }
   },
   "karsilasmalar": [
+    {
+      "id": "sile_barinak",
+      "yer": "LLL20",
+      "kosul": {
+        "bayrak": "sile_tamam",
+        "bayrakHicbiri": [
+          "evcil_kopek",
+          "evcil_kedi",
+          "evcil_tavsan"
+        ]
+      },
+      "olasilik": 0.6
+    },
     {
       "id": "rifat_tanisma",
       "yer": "RRS20",
@@ -8106,10 +12360,47 @@
         "bayrak": "galeri_dostu"
       },
       "olasilik": 0.4
+    },
+    {
+      "id": "yigit_tanisma",
+      "yer": "RRSS12",
+      "kosul": {
+        "bayrakYok": "yigit_tamam"
+      },
+      "olasilik": 1
+    },
+    {
+      "id": "demirci_dayi",
+      "yer": "R10",
+      "olasilik": 1
+    },
+    {
+      "id": "fener_bekcisi",
+      "yer": "L10",
+      "olasilik": 1
+    },
+    {
+      "id": "cinar_zindan",
+      "yer": "S10",
+      "olasilik": 1
+    },
+    {
+      "id": "tuana_tanisma",
+      "yer": "LSK8",
+      "kosul": {
+        "bayrakYok": "tuana_tamam"
+      },
+      "olasilik": 1
     }
   ],
   "tekrarGiris": {
-    "LLK12": "kale_tekrar"
+    "LLK12": "kale_tekrar",
+    "RRSD12": "garnizon",
+    "SSSL25#": "bozkurt",
+    "LLLL25#": "liman_tekrar",
+    "RRSS25#": "yayla_tekrar",
+    "RRRL25#": "kaynak_tekrar",
+    "RRRR25#": "zirve_tekrar"
   },
   "kart_secenekleri": [
     {
@@ -8370,6 +12661,396 @@
         "hatir_nevzat"
       ],
       "olasilikAyari": "city.innerEventChance"
+    },
+    "D": {
+      "havuz": [
+        "yol_D",
+        "ova_ressam",
+        "ova_ari"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "L": {
+      "havuz": [
+        "yol_L",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "S": {
+      "havuz": [
+        "yol_S",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "R": {
+      "havuz": [
+        "yol_R",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LL": {
+      "havuz": [
+        "yol_LL",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LS": {
+      "havuz": [
+        "yol_LS",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SS": {
+      "havuz": [
+        "yol_SS",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SR": {
+      "havuz": [
+        "yol_SR",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RS": {
+      "havuz": [
+        "yol_RS",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RR": {
+      "havuz": [
+        "yol_RR",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LLL": {
+      "havuz": [
+        "yol_LLL",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LLS": {
+      "havuz": [
+        "yol_LLS",
+        "sokak_calgi_2",
+        "sokak_ihtiyar"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SSS": {
+      "havuz": [
+        "yol_SSS",
+        "sokak_calgi_2",
+        "sokak_ihtiyar"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SRS": {
+      "havuz": [
+        "yol_SRS",
+        "sokak_calgi_2",
+        "sokak_ihtiyar"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SRR": {
+      "havuz": [
+        "yol_SRR",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RRL": {
+      "havuz": [
+        "yol_RRL",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RRS": {
+      "havuz": [
+        "yol_RRS",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LLLL": {
+      "havuz": [
+        "yol_LLLL",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LLLS": {
+      "havuz": [
+        "yol_LLLS",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SSSS": {
+      "havuz": [
+        "yol_SSSS",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SSSL": {
+      "havuz": [
+        "yol_SSSL",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SRRS": {
+      "havuz": [
+        "yol_SRRS",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RRSS": {
+      "havuz": [
+        "yol_RRSS",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RRRL": {
+      "havuz": [
+        "yol_RRRL",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RRRR": {
+      "havuz": [
+        "yol_RRRR",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RSD": {
+      "havuz": [
+        "yol_RSD",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RRR": {
+      "havuz": [
+        "yol_RRR",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RRSD": {
+      "havuz": [
+        "yol_RRSD",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LLK": {
+      "havuz": [
+        "yol_LLK",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LLKS": {
+      "havuz": [
+        "yol_LLKS",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SL": {
+      "havuz": [
+        "yol_SL",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SLL": {
+      "havuz": [
+        "yol_SLL",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SSR": {
+      "havuz": [
+        "yol_SSR",
+        "sokak_calgi_2",
+        "sokak_ihtiyar"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RRSR": {
+      "havuz": [
+        "yol_RRSR",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "RRSY": {
+      "havuz": [
+        "yol_RRSY",
+        "dag_keci",
+        "dag_kartal"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LSK": {
+      "havuz": [
+        "yol_LSK",
+        "sokak_calgi_2",
+        "sokak_ihtiyar"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LLKH": {
+      "havuz": [
+        "yol_LLKH",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LSKO": {
+      "havuz": [
+        "yol_LSKO",
+        "sokak_calgi_2",
+        "sokak_ihtiyar"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "LLSF": {
+      "havuz": [
+        "yol_LLSF",
+        "sokak_calgi_2",
+        "sokak_ihtiyar"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
     }
   },
   "yolcular": [
@@ -8745,6 +13426,89 @@
           "ipucu": "Rıfat Bey'i Köprübaşı Köyü'ndeki ailesine götür."
         }
       ]
+    },
+    "yigit_kanyon": {
+      "ad": "Yiğit'in Kanyonu",
+      "tur": "refakat",
+      "refakatci": "yigit",
+      "sohbetler": [
+        "yigit_sohbet_1",
+        "yigit_sohbet_2"
+      ],
+      "adimlar": [
+        {
+          "hedef": {
+            "yer": "RRSD12"
+          },
+          "etkilesim": "yigit_gecit",
+          "ipucu": "Yiğit'le Yüksek Geçit'e çık; kalenin önünden geçmeniz gerekecek."
+        },
+        {
+          "hedef": {
+            "yer": "RRR12"
+          },
+          "etkilesim": "yigit_asit",
+          "ipucu": "Aşıt Köyü'ne in; Yiğit'in halasının evi orada."
+        }
+      ]
+    },
+    "bozkurt_asker": {
+      "ad": "Bozkurt'un Zindanı",
+      "tur": "refakat",
+      "refakatci": "asker",
+      "sohbetler": [
+        "kazim_sohbet_1",
+        "kazim_sohbet_2"
+      ],
+      "adimlar": [
+        {
+          "hedef": {
+            "yer": "RRSD12"
+          },
+          "etkilesim": "kazim_teslim",
+          "ipucu": "Er Kâzım'ı Yüksek Geçit garnizonuna götür."
+        }
+      ]
+    },
+    "gazi_erzak": {
+      "ad": "Temel Gazi'nin Erzağı",
+      "tur": "gorev",
+      "refakatci": null,
+      "sohbetler": [],
+      "adimlar": [
+        {
+          "hedef": {
+            "sehir": "Mibo"
+          },
+          "etkilesim": "gazi_mibo",
+          "ipucu": "Mibo'ya in, erzakçıya 'Temel Gazi'nin hesabı' de."
+        },
+        {
+          "hedef": {
+            "yer": "RRSS25#"
+          },
+          "etkilesim": "gazi_teslim",
+          "ipucu": "Erzağı Çepni Tepesi'ne, Temel Gazi'ye götür."
+        }
+      ]
+    },
+    "tuana_yol": {
+      "ad": "Tuana'nın Yolu",
+      "tur": "refakat",
+      "refakatci": "tuana",
+      "sohbetler": [
+        "tuana_sohbet_1",
+        "tuana_sohbet_2"
+      ],
+      "adimlar": [
+        {
+          "hedef": {
+            "yer": "LLL20"
+          },
+          "etkilesim": "tuana_miray",
+          "ipucu": "Tuana'yı Şile'ye, arkadaşı Miray'a götür."
+        }
+      ]
     }
   },
   "dilekler": [
@@ -8797,12 +13561,12 @@
     {
       "id": "borcsuz_zirve",
       "ad": "Temiz Eller",
-      "aciklama": "Zirve'ye kimseye borçlanmadan, kimseden çalmadan çıkmak istiyorsun.",
+      "aciklama": "Gözetleme Kulesi'ne kimseye borçlanmadan, kimseden çalmadan çıkmak istiyorsun.",
       "kosullar": [
         {
           "tur": "varis",
           "yer": "RRRR25#",
-          "metin": "Zirve'ye var"
+          "metin": "Gözetleme Kulesi'ne var"
         },
         {
           "tur": "yuk_yok",
@@ -8865,13 +13629,13 @@
     },
     {
       "id": "bilge_gol",
-      "ad": "Göldeki Bilge",
-      "aciklama": "Gizli Göl'e, yolda öğrendiklerinle varmak istiyorsun.",
+      "ad": "Tepedeki Bilge",
+      "aciklama": "Çepni Tepesi'ne, yolda öğrendiklerinle varmak istiyorsun.",
       "kosullar": [
         {
           "tur": "varis",
-          "yer": "SSSL25#",
-          "metin": "Gizli Göl'e var"
+          "yer": "RRSS25#",
+          "metin": "Çepni Tepesi'ne var"
         },
         {
           "tur": "kaynak",
@@ -8884,12 +13648,13 @@
   ],
   "sonlar": {
     "varis": {
-      "LLLL25#": "{ad} nehrin denize kavuştuğu yerde, Liman'da durdu. Gemilerin direkleri bir orman gibi sallanıyordu; yol burada suya dönüşüyordu.",
-      "SSSL25#": "{ad} ormanın derinindeki Gizli Göl'e vardı. Su öyle durgundu ki gökyüzü iki tane sanılırdı.",
-      "RRSS25#": "{ad} Yüksek Yayla'nın rüzgârına çıktı. Çobanlar ateş başında yer açtı; aşağıda bütün yollar bir ip gibi görünüyordu.",
-      "RRRL25#": "{ad} dağın içinden doğan Kaynak'a vardı. Avuçlarına aldığı su, yolun bütün tozunu yıkadı.",
-      "RRRR25#": "{ad} Zirve'ye çıktı. Yukarıda ne kasaba vardı ne köy; yalnız rüzgâr ve kendi nefesi.",
-      "genel": "{ad} yolun sonuna, {yer}'e vardı."
+      "LLLL25#": "{ad} nehrin denize kavuştuğu yerde, Urla Limanı'nda durdu. Mavi Martı'nın direkleri bir orman gibi sallanıyordu; yol burada suya dönüşüyordu.",
+      "RRSS25#": "{ad} Çepni Tepesi'nin rüzgârına çıktı. Temel Gazi çayını demledi; aşağıda bütün yollar bir ip gibi görünüyordu.",
+      "RRRL25#": "{ad} karın hiç kalkmadığı Ahlatçık'a vardı. Kardan adam ona selam veriyor gibiydi; bacalardan tüten duman göğe karışıyordu.",
+      "RRRR25#": "{ad} Gözetleme Kulesi'ne çıktı. Terk edilmiş taş sütunların arasında rüzgâr hâlâ eski bir şarkı söylüyordu; gökyüzü hiç bu kadar yakın olmamıştı.",
+      "genel": "{ad} yolun sonuna, {yer}'e vardı.",
+      "START": "{ad} uzun yolun sonunda Budala'nın köyüne, kırmızı çatılı evine döndü. Kuyunun ipi aynı yerdeydi; değişen kendisiydi.",
+      "donus": "{ad} yolun ucunu gördü: {yer}. Sonra dönüp evinin yolunu tuttu. Kırmızı çatının altında yolun bütün seslerini bir bir anlattı; kimse inanmadı, ama herkes dinledi."
     },
     "yonelim": {
       "Alageyik_yuksek": "Yolda o kadar çok kişiye el uzattı ki adımları hafiflemişti. Arkasında açık kapılar, sofralar, dualar bıraktı.",
@@ -8953,7 +13718,8 @@
       "muhur": "Mühürlü",
       "dostlu": "Dostu Çok",
       "gorevli": "Sözünün Eri",
-      "mafya": "Kara Çarşı'nın"
+      "mafya": "Kara Çarşı'nın",
+      "donen": "Dönen"
     }
   },
   "basarimlar": [
@@ -9205,6 +13971,108 @@
         {
           "tur": "bayrak",
           "ad": "rifat_kavustu"
+        }
+      ]
+    },
+    {
+      "id": "kanyon",
+      "ad": "Kanyonun Kartalı",
+      "aciklama": "Yiğit'le kanyonu gezip Aşıt'a in.",
+      "kosullar": [
+        {
+          "tur": "bayrak",
+          "ad": "yigit_tamam"
+        }
+      ]
+    },
+    {
+      "id": "bozkurt",
+      "ad": "Bozkurt'un Zindanı",
+      "aciklama": "Er Kâzım'ı kurtarıp garnizona götür.",
+      "kosullar": [
+        {
+          "tur": "bayrak",
+          "ad": "bozkurt_tamam"
+        }
+      ]
+    },
+    {
+      "id": "demirci",
+      "ad": "Demirden Ders",
+      "aciklama": "Dağ Kapısı'nın ihtiyar demircisini sonuna kadar dinle.",
+      "kosullar": [
+        {
+          "tur": "bayrak",
+          "ad": "demirci_dayi_tamam"
+        }
+      ]
+    },
+    {
+      "id": "fener",
+      "ad": "Fener Bekçisi",
+      "aciklama": "Balıkçı İskelesi'nin kandilini yakmaya yardım et.",
+      "kosullar": [
+        {
+          "tur": "bayrak",
+          "ad": "fener_yandi"
+        }
+      ]
+    },
+    {
+      "id": "donen",
+      "ad": "Dönen Yolcu",
+      "aciklama": "Yolculuğu eve yürüyerek ya da bir bitiş noktasından dönerek evinde bitir.",
+      "kosullar": [
+        {
+          "tur": "bayrak",
+          "ad": "eve_girdi"
+        }
+      ]
+    },
+    {
+      "id": "duellocu",
+      "ad": "Bileği Bükülmez",
+      "aciklama": "Urla Limanında Reis Hızır'ı ya da Gözetleme Kulesinde Yabancı Çılgın'ı düelloda yen.",
+      "kosullar": [
+        {
+          "tur": "bayrak_biri",
+          "adlar": [
+            "liman_duello",
+            "zirve_yaris"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gazi",
+      "ad": "Gazinin Emaneti",
+      "aciklama": "Temel Gazi'ye erzak götürüp tüfeğini al.",
+      "kosullar": [
+        {
+          "tur": "bayrak",
+          "ad": "gazi_tamam"
+        }
+      ]
+    },
+    {
+      "id": "tuana",
+      "ad": "Kaybolmayı Başaran",
+      "aciklama": "Tuana'yı Şile'de Miray'a kavuştur.",
+      "kosullar": [
+        {
+          "tur": "bayrak",
+          "ad": "tuana_tamam"
+        }
+      ]
+    },
+    {
+      "id": "miras",
+      "ad": "Karda Barış",
+      "aciklama": "Ahlatçık'taki miras kavgasını çöz.",
+      "kosullar": [
+        {
+          "tur": "bayrak",
+          "ad": "miras_bitti"
         }
       ]
     },

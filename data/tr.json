@@ -72,7 +72,37 @@
     "secim_eksik": "Her yolcu için Kız ya da Erkek seç.",
     "gorunum_yakinda": "Kıyafet, saç ve süsler: yakında",
     "yuva_dolu": "En fazla 5 kayıtlı oyun olabilir. Kayıtlı Oyunlar'dan birini silip tekrar dene.",
-    "yolcu_sayisi": "{n} yolcu"
+    "yolcu_sayisi": "{n} yolcu",
+    "gorunum": {
+      "sac": "Saç",
+      "sacRenk": "Saç rengi",
+      "baslik": "Başlık",
+      "kiyafet": "Kıyafet",
+      "renk": "Renk",
+      "aksesuar": "Aksesuar",
+      "secenek": {
+        "kisa": "Kısa",
+        "uzun": "Uzun",
+        "kivircik": "Kıvırcık",
+        "toplu": "Topuz",
+        "kazinmis": "Kazınmış",
+        "yok": "Yok",
+        "tac": "Taç",
+        "kovboy": "Kovboy",
+        "kasket": "Kasket",
+        "kapusonlu": "Kapüşon",
+        "bere": "Bere",
+        "ceket": "Ceket",
+        "pelerin": "Pelerin",
+        "mont": "Mont",
+        "gomlek": "Gömlek",
+        "elbise": "Elbise",
+        "canta": "Çanta",
+        "atki": "Atkı",
+        "kemer": "Kemer",
+        "bros": "Broş"
+      }
+    }
   },
   "oyun": {
     "sira": "Sıra: {ad}",
@@ -110,7 +140,8 @@
     "menu_hayir": "Hayır, oyuna dön (Esc)",
     "tur_onde": "Tur {tur} · Önden giden: {ad}",
     "esya_bonus": "(eşya +{n})",
-    "hiz_bonus": "(Hız +{n})"
+    "hiz_bonus": "(Hız +{n})",
+    "menu_dugme": "Araçlar"
   },
   "kayit": {
     "baslik": "Kayıtlı Oyunlar",
@@ -196,7 +227,8 @@
       "sonraki_kopru_limit_yok": "Sonraki köprüde yük sınırı yok"
     },
     "kilit_sart_esya": "{kaynak} en az {gerekli} olmalı (eşyalarınla {mevcut})",
-    "yonelim_secenek": "{yon} yolu: barın bu tarafta olduğu için açıldı"
+    "yonelim_secenek": "{yon} yolu: barın bu tarafta olduğu için açıldı",
+    "iptal_tufek": "Çete omzundaki tüfeği görünce geri çekildi: Gazinin Tüfeği bu kartı etkisiz bıraktı."
   },
   "harita": {
     "genel_bakis": "Genel bakış (M)",
@@ -263,7 +295,8 @@
     "geri_don_aciklama": "Zar atmadan önce yönünü çevir: bu tur geldiğin yöne yürürsün.",
     "geri_dondu": "Yönünü çevirdin.",
     "sehir_ici": "şehrin içi: kalabalık, −1 hareket, olaylar",
-    "sehir_ici_etiket": "Mibo: iç sokaklarda hareket zarı −{n} (şehirden çıkana kadar)"
+    "sehir_ici_etiket": "Mibo: iç sokaklarda hareket zarı −{n} (şehirden çıkana kadar)",
+    "kilit_garnizon": "Garnizon: geçmek için Geçit Belgesi ya da Kasaba Mührü gerekir"
   },
   "bohca": {
     "baslik": "Bohça",
@@ -375,7 +408,8 @@
       "kullanildi": "Bu uğrayıştaki alışverişini yaptın.",
       "kart_acik": "Önce kartı kapat.",
       "yok": "Burada tüccar yok."
-    }
+    },
+    "at_var": "Zaten bir atın var; yeni at alamazsın."
   },
   "takas": {
     "baslik": "Yol arkadaşına takas teklifi",
@@ -560,7 +594,7 @@
     "LLLL": "Liman Yolu",
     "LLLS": "Tuna Vadisi",
     "SSSS": "Çanlıkule Yolu",
-    "SSSL": "Gizli Göl Patikası",
+    "SSSL": "Bozkurt Patikası",
     "SRRS": "Hancı Yolu",
     "RRSS": "Yayla Sırtı",
     "RRRL": "Pınar Yolu",
@@ -609,7 +643,8 @@
     "konus_devam": "Konuşmaya devam (Enter)",
     "sinav": "Sürtüşme: {kaynak} {esik} gerekir (sende {mevcut})",
     "sinav_kazandin": "Sürtüşmeyi kazandın ({kaynak} {mevcut}/{esik})",
-    "sinav_kaybettin": "Sürtüşmeyi kaybettin ({kaynak} {mevcut}/{esik})"
+    "sinav_kaybettin": "Sürtüşmeyi kaybettin ({kaynak} {mevcut}/{esik})",
+    "gorunum": "Yeni görünüm: {ad}"
   },
   "son": {
     "baslik": "{yer}: yolun sonuna vardın",
@@ -742,5 +777,76 @@
     "donuyorsun": "Koltuğuna dönüyorsun: eski bağlantın kopmuş sayılınca (en çok 15 sn) yolculuk açılır.",
     "baglaniyor": "Odaya bağlanılıyor…",
     "baglanamadi": "Çevrimiçi sunucuya bağlanılamadı. İnternet bağlantını kontrol et."
+  },
+  "ses": {
+    "baslik": "Ses",
+    "dugme": "Ses",
+    "hepsi": "Ses",
+    "muzik": "Yolculuk Radyosu",
+    "muzik_not": "Arka plan müziği.",
+    "doga": "Doğa Sesleri",
+    "doga_not": "Bulunduğun yere göre: orman esintisi, kuşlar, nehir, deniz, dağ rüzgârı, köy ve şehir uğultusu.",
+    "efekt": "Oyun Efektleri",
+    "efekt_not": "Zar, adım (zemine göre), kart, konuşma, görev ve başarım sesleri.",
+    "radyo": "Oyun Radyosu",
+    "kanal": {
+      "orman": "Orman Yolu",
+      "han": "Eski Han",
+      "sessiz": "Sessizlik",
+      "oto": "Yola Göre (oyun)",
+      "nehir": "Dere Kenarı",
+      "yayla": "Yayla Havası"
+    },
+    "uretilen_not": "Parçalar assets/ses/ klasöründen çalar (data/sesler.json). Oyunun müzikleri oyunun içinde üretilir. Telefonda ses ilk dokunuştan sonra başlar."
+  },
+  "etki": {
+    "baslik": "Etkiler",
+    "hiz": "Hız +{n} hareket (kalıcı)",
+    "at_hiz": "Isabel Atı: +{n} hareket",
+    "at_alaca": "Alaca Atı: bohça +3",
+    "at_ahalTeke": "Ahal Teke: dağ ve köprü yükü serbest",
+    "isik": "Işık: +{n} kutu ileriyi görürsün",
+    "fener": "El Feneri: yolun sonuna kadar görürsün",
+    "yorgun": "Yorgunsun: hareket −1",
+    "lanet": "Yol Haydudu laneti: hareket −1",
+    "ceza": "Sonraki zar −{n}",
+    "guc_esya": "Silah/Bıçak: Güç şartlarında +{n}",
+    "irade_esya": "Fener: İrade şartlarında +{n}",
+    "degnek": "Değnek: zar 1-2 gelirse +1 kutu",
+    "carik": "Çarık: hareket cezası −1",
+    "halat": "Halat: dağ yükü +{n}",
+    "kaval": "Kaval: köyde kasabada +1 İtibar",
+    "nesne": "Esrarengiz Nesne: dinlenince +1 Bilgi",
+    "tufek": "Gazinin Tüfeği: çeteler yolunu kesmez"
+  },
+  "duello": {
+    "skor": "{rakip} ile düello — {el}/{eller}. el · sen {biz} – {onlar} {rakip}",
+    "kural": "Üç el. Saldır, Bekle'yi; Bekle, Savuş'u; Savuş, Saldır'ı yener (+2). Üstüne zar ve Güç'ün üçte biri eklenir; Kurt yoluysan saldırıda, Alageyik yoluysan savuşta +1."
+  },
+  "esya": {
+    "nesne_bilgi": "{ad} dinlenirken Esrarengiz Nesne'ye baktı: +{n} Bilgi"
+  },
+  "bitis": {
+    "dugme": "Yolculuğu Bitir",
+    "eve_gidiyor": "Eve dönüyorsun…",
+    "ipucu": "Tur sonunda (kartlar ve konuşmalar kapanınca) bitirilebilir",
+    "baslik": "Yolculuğu Bitir",
+    "metin": "Yolculuk istediğin an biter. {yer} senin son durağın olabilir ya da evine yürüyüp kırmızı çatının altında bitirebilirsin.",
+    "burada": "Burada bitir ({yer})",
+    "eve": "Eve yürü, evde bitir",
+    "vazgec": "Vazgeç",
+    "eve_toast": "Eve dönüyorsun: Tarla Patikası artık geri yürünebilir. Evine varınca yolculuk biter."
+  },
+  "radyo": {
+    "baslik": "Oyun Radyosu",
+    "onceki": "Önceki parça",
+    "sonraki": "Sonraki parça",
+    "cal": "Çal",
+    "durdur": "Durdur",
+    "karisik": "Karışık çal",
+    "liste": "Parça listesi",
+    "parcalar": "Parçalar",
+    "uretilen": "Oyunun müzikleri",
+    "kucult": "Küçült"
   }
 }

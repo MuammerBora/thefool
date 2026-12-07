@@ -13,7 +13,8 @@
    "sistem.manevi_yuk.turler ve sistem.defter.standart_izler senkronize edildi"
   ],
   "eklenenler": [
-   "Şans destesine 5 kart eklendi: 8.17 Eski Yol Taşı, 8.18 Çeşme Başında Mola, 8.19 Ağaç Kovuğundaki Saklı Şey, 8.20 Rüzgâr Yön Değiştirdi, 8.21 Uzaktan Gelen Çan Sesi (15 -> 20 kart, 60 sonuç; easter egg ayrı)"
+   "Şans destesine 5 kart eklendi: 8.17 Eski Yol Taşı, 8.18 Çeşme Başında Mola, 8.19 Ağaç Kovuğundaki Saklı Şey, 8.20 Rüzgâr Yön Değiştirdi, 8.21 Uzaktan Gelen Çan Sesi (15 -> 20 kart, 60 sonuç; easter egg ayrı)",
+   "FAZ 11.5: zar destelerine 30 kart (1.13-5.18, yarısı bölge etiketli: orman, nehir, dag, koy, sehir, kanyon, deniz); 8.16 Uçurtma Kovalayan Çocuklar (eski etkisiz kartın yerine)"
   ],
   "varyant_kurali": {
    "secim": "Kart çekilirken seçilir, oyuncuya gizli kalır, kayda yazılır",
@@ -2220,6 +2221,889 @@
        ]
       }
      }
+    },
+    {
+     "id": "1.13",
+     "baslik": "Sahildeki Gemi Kaçağı",
+     "varyantlar": [
+      "Gerçek Kaçak",
+      "Kılık Değiştirmiş Tüccar",
+      "Korsan Gözcüsü"
+     ],
+     "bolge": "deniz",
+     "metin_turu": "diyalog",
+     "metin": "Islak, titreyen bir adam kayaların arkasından çıktı: 'Gemiden atladım. Beni görmedin, değil mi?'",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Onu sakla",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Gerçek Kaçak",
+         "metin": "Sabaha kadar sakladın; şafakta elini sıkıp gitti.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kılık Değiştirmiş Tüccar",
+         "metin": "Minnettar tüccar kuşağından bir şey çıkardı.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Korsan Gözcüsü",
+         "metin": "Gece bohçandan bir şey alıp kayboldu; ama gemicilerin işaretlerini öğrendin.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Liman muhafızına haber ver",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Gerçek Kaçak",
+         "metin": "Muhafız seni övdü; adamın gözleri aklından çıkmadı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kılık Değiştirmiş Tüccar",
+         "metin": "Muhafız güldü: aranan biri değilmiş. Boşuna yordun herkesi.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Korsan Gözcüsü",
+         "metin": "Korsan gözcüsü yakalandı; liman sana minnettar.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Kendi derdini kendi çözsün",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Gerçek Kaçak",
+         "metin": "Arkana bakmadan yürüdün.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kılık Değiştirmiş Tüccar",
+         "metin": "İçinden bir ses doğru yaptığını söyledi.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Korsan Gözcüsü",
+         "metin": "Adam arkandan tehdit savurdu; dik durdun.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "1.14",
+     "baslik": "Odun Kesen Dul",
+     "varyantlar": [
+      "Güçlü Kadın",
+      "Yaslı Kadın",
+      "Ormanın Bekçisi"
+     ],
+     "bolge": "orman",
+     "metin_turu": "diyalog",
+     "metin": "'Kocam bu ormanda kayboldu. Ben her gün ondan biraz daha fazla odun keserim; belki sesimi duyar.'",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Odunlarını taşı",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Güçlü Kadın",
+         "metin": "Sırtın sızladı ama yük bitti.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          },
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yaslı Kadın",
+         "metin": "Kadın ağlayarak teşekkür etti.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ormanın Bekçisi",
+         "metin": "Sana ormanın gizli patikalarını gösterdi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "islem": "bolge_goster",
+           "adet": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Kocasını sor",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Güçlü Kadın",
+         "metin": "Avcıymış; ormanı herkesten iyi bilirmiş. Bildiklerini anlattı.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yaslı Kadın",
+         "metin": "Anlatırken ağladı; sen sadece dinledin.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ormanın Bekçisi",
+         "metin": "\"Kaybolmadı, orman onu aldı. Ben de ormanı koruyorum.\" Sırlarını paylaştı.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Selam verip geç",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Güçlü Kadın",
+         "metin": "Baltanın sesi arkandan uzun süre geldi.",
+         "etkiler": [
+          {
+           "islem": "etki_yok"
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yaslı Kadın",
+         "metin": "Neden durmadığını sonra çok düşündün.",
+         "etkiler": [
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ormanın Bekçisi",
+         "metin": "Ormanın gözleri seni izledi.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "1.15",
+     "baslik": "Düğüne Geç Kalan",
+     "varyantlar": [
+      "Neşeli Düğün",
+      "Yanlış Düğün",
+      "Bereketli Sofra"
+     ],
+     "bolge": "koy",
+     "metin_turu": "diyalog",
+     "metin": "'Düğüne geç kaldım! Gel sen de; bir kişi fazla olsun, kimse saymaz.'",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Düğüne katıl",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Neşeli Düğün",
+         "metin": "Halaya durdun; yolu unuttun, iyi ki unuttun.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yanlış Düğün",
+         "metin": "Kimse ne seni ne onu tanıdı; başka köyün düğünüymüş!",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Bereketli Sofra",
+         "metin": "Sofradan bohçana bir şeyler de konuldu.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Gelin ile damada hediye gönder",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Neşeli Düğün",
+         "metin": "Hediyeni herkes konuştu.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 2
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yanlış Düğün",
+         "metin": "Gelin hediyeni yastığının altına koydu.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Bereketli Sofra",
+         "metin": "Sofranın başına davet edildin.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Yoluna devam et",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Neşeli Düğün",
+         "metin": "Davul sesi tepeye kadar seni uğurladı.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yanlış Düğün",
+         "metin": "Kalabalığı sevmezsin zaten.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Bereketli Sofra",
+         "metin": "Yolda bir tabak baklava bıraktılar önüne.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "1.16",
+     "baslik": "Ayakkabı Tamircisi",
+     "varyantlar": [
+      "Usta Kunduracı",
+      "Geveze Kunduracı",
+      "Hilekâr Kunduracı"
+     ],
+     "bolge": "hepsi",
+     "metin_turu": "diyalog",
+     "metin": "'Ayakkabın ağlıyor yolcu. Bir yamarsam iki gün daha yürür.'",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Yamat",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Usta Kunduracı",
+         "metin": "Ayakların bulut gibi hafif.",
+         "etkiler": [
+          {
+           "islem": "hareket_zari_bonus",
+           "tur": 1,
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Geveze Kunduracı",
+         "metin": "Yamarken bütün köyün dedikodusunu anlattı.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Hilekâr Kunduracı",
+         "metin": "Yamayı kötü yaptı, karşılığını fazla aldı.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Kendin yamamayı öğren",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Usta Kunduracı",
+         "metin": "İğneyi nasıl tutacağını gösterdi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Geveze Kunduracı",
+         "metin": "Üç kez parmağına batırdın, dördüncüde oldu.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Hilekâr Kunduracı",
+         "metin": "Ona bakarak hilesini çözdün.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "\"Ayakkabı ağlamaz usta\"",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Usta Kunduracı",
+         "metin": "Usta güldü: \"Ağlamaz ama gıcırdar.\"",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Geveze Kunduracı",
+         "metin": "Tartıştınız; yine de gülüşerek ayrıldınız.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Hilekâr Kunduracı",
+         "metin": "Ustanın yüzü düştü; tuzağına düşmedin.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "1.17",
+     "baslik": "Yolda Uyuyan Sarhoş",
+     "varyantlar": [
+      "Zararsız Ayyaş",
+      "Kaçak Bekçi",
+      "Kılık Değiştirmiş Bilge"
+     ],
+     "bolge": "hepsi",
+     "metin_turu": "diyalog",
+     "metin": "'Hık... Ben uyumuyorum... Yolu dinliyorum. Yol çok şey anlatır.'",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Kenara çek, üstünü ört",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Zararsız Ayyaş",
+         "metin": "Horlamaya devam etti; gülümsüyordu.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kaçak Bekçi",
+         "metin": "Uyanınca utandı; nöbetini savsaklamış bir bekçiymiş. Sana minnettar.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kılık Değiştirmiş Bilge",
+         "metin": "Gözlerini açtı; ayık bir sesle bir öğüt verdi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Ceplerini yokla",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Zararsız Ayyaş",
+         "metin": "Bir şey buldun; içinde bir şey sızladı.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Suçluluk"
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kaçak Bekçi",
+         "metin": "Bekçi uyandı, bileğini yakaladı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kılık Değiştirmiş Bilge",
+         "metin": "Ceplerinde yalnızca bir not vardı: \"Bakan utanır.\"",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Yanında biraz otur, dinle",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Zararsız Ayyaş",
+         "metin": "Yolun sesinde bir şey var gerçekten.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kaçak Bekçi",
+         "metin": "Uykusunda garnizonun sırlarını sayıkladı.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kılık Değiştirmiş Bilge",
+         "metin": "Ağır ağır anlattı; her cümlesi bir yol gibiydi.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "1.18",
+     "baslik": "Kızgın Değirmenci",
+     "varyantlar": [
+      "Haklı Değirmenci",
+      "Kavgacı Değirmenci",
+      "Kurnaz Değirmenci"
+     ],
+     "bolge": "nehir",
+     "metin_turu": "diyalog",
+     "metin": "'Biri yukarıda suyu kesmiş! Değirmen durdu, köy ekmeksiz kalacak!'",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Yukarı çık, kim kesmiş bak",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Haklı Değirmenci",
+         "metin": "Bir kütük suyu tıkamış; kaldırdın, çark döndü.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kavgacı Değirmenci",
+         "metin": "Yukarıdaki değirmenciyle yumruk yumruğa geldiniz.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kurnaz Değirmenci",
+         "metin": "Su başka değirmene satılmış; hileyi çözdün.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "İki tarafı barıştırmayı teklif et",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Haklı Değirmenci",
+         "metin": "Suyu günlere böldünüz; iki değirmen de döndü.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kavgacı Değirmenci",
+         "metin": "Kavga büyüdü; araya girdiğine pişman oldun.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kurnaz Değirmenci",
+         "metin": "Kurnaz değirmenci anlaşmayı kendi lehine çevirdi ama kavga bitti.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Bu benim kavgam değil",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Haklı Değirmenci",
+         "metin": "Değirmencinin sesi derenin sesine karıştı.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kavgacı Değirmenci",
+         "metin": "Omuz silktin.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kurnaz Değirmenci",
+         "metin": "Değirmenci arkandan söylendi.",
+         "etkiler": [
+          {
+           "islem": "etki_yok"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
     }
    ],
    "kader_zari": 1
@@ -4023,6 +4907,863 @@
        ]
       }
      ]
+    },
+    {
+     "id": "2.13",
+     "baslik": "Kıyıya Vuran Sandık",
+     "varyantlar": [
+      "Tüccar Sandığı",
+      "Islak Mektuplar",
+      "Boş ve Ağır"
+     ],
+     "bolge": "deniz",
+     "metin_turu": "anlatim",
+     "metin": "Dalgalar kumsala çivileri paslanmış küçük bir sandık bırakmış.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Kapağı kır",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Tüccar Sandığı",
+         "metin": "İçinde kuru kalmış mallar vardı.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Islak Mektuplar",
+         "metin": "Islak mektuplardan uzak limanların haberlerini okudun.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Boş ve Ağır",
+         "metin": "Boştu ama taşırken kolların güçlendi.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Sahibini ara",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Tüccar Sandığı",
+         "metin": "Liman sahibini buldu; adın dilden dile dolaştı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Islak Mektuplar",
+         "metin": "Mektupların sahibi gözyaşlarıyla sarıldı.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Boş ve Ağır",
+         "metin": "Sahibi çıkmadı ama denizciler seni sevdi.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Sandığı denize geri bırak",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Tüccar Sandığı",
+         "metin": "Deniz verdiğini geri aldı; sen de içini rahatlattın.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Islak Mektuplar",
+         "metin": "Dalgalar sandığı nazikçe aldı.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Boş ve Ağır",
+         "metin": "Sandık battı; bir şey öğrendiğini hissettin.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "2.14",
+     "baslik": "Yabani Bal",
+     "varyantlar": [
+      "Bol Bal",
+      "Kızgın Arılar",
+      "Ayının Payı"
+     ],
+     "bolge": "orman",
+     "metin_turu": "anlatim",
+     "metin": "Yaşlı bir meşenin kovuğundan altın renginde bal damlıyor; arılar uykulu.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Elini uzat",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Bol Bal",
+         "metin": "Bir petek aldın, arılar uyanmadı.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kızgın Arılar",
+         "metin": "Arılar uyandı; yüzün şişti ama yılmadın.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ayının Payı",
+         "metin": "Ayı gelmeden bir petek kaptın.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Dumanla arıları uyut",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Bol Bal",
+         "metin": "Duman işe yaradı; petek temiz geldi.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kızgın Arılar",
+         "metin": "Arılar dumana kızdı; yine de bir şey öğrendin.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ayının Payı",
+         "metin": "Duman ayıyı da uzaklaştırdı.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Ayıya bırak",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Bol Bal",
+         "metin": "Ormanın tatlısı ormanda kalsın.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kızgın Arılar",
+         "metin": "Arılar seni uğurladı.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ayının Payı",
+         "metin": "Biraz ötede ayıyı gördün; teşekkür eder gibi bakıyordu.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 2
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "2.15",
+     "baslik": "Kepenk İndirimi",
+     "varyantlar": [
+      "Gerçek İndirim",
+      "Kusurlu Mal",
+      "İtiş Kakış"
+     ],
+     "bolge": "sehir",
+     "metin_turu": "anlatim",
+     "metin": "Mibo çarşısında esnaf kepenk kapatırken kalan malı yarı fiyatına veriyor.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Kalabalığa dal",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Gerçek İndirim",
+         "metin": "Kucak dolusu iyi mal kaptın.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kusurlu Mal",
+         "metin": "Aldığın şeyin bir yanı kırıktı.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "İtiş Kakış",
+         "metin": "Dirsekler, ayaklar... ama bir şey kaptın.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Esnafla pazarlık et",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Gerçek İndirim",
+         "metin": "Esnaf pazarlığını beğendi.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kusurlu Mal",
+         "metin": "Kusuru gösterdin, esnaf hediye etti.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "İtiş Kakış",
+         "metin": "Kalabalıkta pazarlık zor; ama esnaf seni hatırladı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Kepenkleri indirmeye yardım et",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Gerçek İndirim",
+         "metin": "Bütün çarşı seni konuştu.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kusurlu Mal",
+         "metin": "Esnaf bir avuç şey tutuşturdu.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "İtiş Kakış",
+         "metin": "Kalabalığı dağıttın, düzen geri geldi.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "2.16",
+     "baslik": "Sahipsiz Eyer",
+     "varyantlar": [
+      "Soylu Eyer",
+      "Eski Eyer",
+      "Tuzak"
+     ],
+     "bolge": "hepsi",
+     "metin_turu": "anlatim",
+     "metin": "Yol kenarında işlemeli bir eyer duruyor; at yok, sahibi yok.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Eyeri al",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Soylu Eyer",
+         "metin": "Gümüş işlemeler satılır, saklanır.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Eski Eyer",
+         "metin": "Eski ama sağlam.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Tuzak",
+         "metin": "Sahibi çalıların arkasından çıktı: \"Hırsız!\"",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "İşlemeleri incele",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Soylu Eyer",
+         "metin": "Bir soylu ailenin arması; hikâyesini biliyorsun artık.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Eski Eyer",
+         "metin": "İşlemeler bir harita gibi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "islem": "bolge_goster",
+           "adet": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Tuzak",
+         "metin": "Tuzağı sezdin; eyerin altındaki ipi gördün.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Yerinde bırak",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Soylu Eyer",
+         "metin": "Bir gün sahibi bulur.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Eski Eyer",
+         "metin": "Atını kaybetmiş biri için dua ettin.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Tuzak",
+         "metin": "Tuzaktan uzak durdun.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "2.17",
+     "baslik": "Hasat Şenliği",
+     "varyantlar": [
+      "Güreş Günü",
+      "Bilmece Günü",
+      "Koşu Günü"
+     ],
+     "bolge": "koy",
+     "metin_turu": "anlatim",
+     "metin": "Köy meydanında hasat şenliği var; yarışlarda ödül olarak bir sepet dağıtılıyor.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Güç yarışına gir",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Güreş Günü",
+         "metin": "Köyün pehlivanını yendin!",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Bilmece Günü",
+         "metin": "Bugün güreş yokmuş; seyirci oldun.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Koşu Günü",
+         "metin": "Koşuda ikinci geldin.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          },
+          {
+           "islem": "hareket_zari_bonus",
+           "tur": 1,
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Bilmecelere katıl",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Güreş Günü",
+         "metin": "Bir bilmeceyi bildin.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Bilmece Günü",
+         "metin": "Bütün bilmeceleri bildin; ödül senin!",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Koşu Günü",
+         "metin": "Bilmece sorulmadı ama yaşlılar sana birkaç tane sordu.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Sofraya otur",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Güreş Günü",
+         "metin": "Sepetin yarısı senin oldu.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Bilmece Günü",
+         "metin": "Doydun, güldün.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Koşu Günü",
+         "metin": "Köylüler bohçana ekmek koydu.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "2.18",
+     "baslik": "Kartal Yuvasının Altında",
+     "varyantlar": [
+      "Altın Toka",
+      "Cam Kırığı",
+      "Eski Pusula"
+     ],
+     "bolge": "kanyon",
+     "metin_turu": "anlatim",
+     "metin": "Kanyonun duvarında, kartal yuvasının altında bir şey güneşte parlıyor.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Tırman",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Altın Toka",
+         "metin": "Tırnaklarını kayaya geçirdin; altın bir toka!",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 2
+          },
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Cam Kırığı",
+         "metin": "Bir cam kırığı için onca tırmanış; ama korkunu yendin.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Eski Pusula",
+         "metin": "Eski bir pusula; ibresi hâlâ titriyor.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Taşla düşür",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Altın Toka",
+         "metin": "Toka aşağı düştü.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Cam Kırığı",
+         "metin": "Cam kırıldı, ışık söndü.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Eski Pusula",
+         "metin": "Pusula yere çarptı ama çalışıyor.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Kartalın malına dokunma",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Altın Toka",
+         "metin": "Kartal yuvasından seni izledi.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Cam Kırığı",
+         "metin": "Kanyon sana saygıyla baktı.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Eski Pusula",
+         "metin": "Bırakmak da bir yön bulmaktır.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
     }
    ],
    "kader_zari": 2
@@ -5792,6 +7533,890 @@
        ]
       }
      ]
+    },
+    {
+     "id": "3.13",
+     "baslik": "Gelgit",
+     "varyantlar": [
+      "Hafif Gelgit",
+      "Fırtına Dalgası",
+      "Kaygan Kayalar"
+     ],
+     "bolge": "deniz",
+     "metin_turu": "anlatim",
+     "metin": "Sahil yolunu deniz bastı; dalgalar yolun yarısını yuttu.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Sudan yürü",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Hafif Gelgit",
+         "metin": "Bohçan ıslandı, bir şey bozuldu.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Fırtına Dalgası",
+         "metin": "Dalga seni devirdi.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kaygan Kayalar",
+         "metin": "Kaydın, dizin kanadı.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Suyun çekilmesini bekle",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Hafif Gelgit",
+         "metin": "Bir süre bekledin.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Fırtına Dalgası",
+         "metin": "Deniz inat etti.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -2
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kaygan Kayalar",
+         "metin": "Beklerken gelgiti öğrendin.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Kayalıklardan dolaş",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Hafif Gelgit",
+         "metin": "Yorucu ve korkutucu.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Fırtına Dalgası",
+         "metin": "Kaya ellerini kesti ama geçtin.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kaygan Kayalar",
+         "metin": "Kaydın, bir şey düşürdün.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "3.14",
+     "baslik": "Döndüren Orman",
+     "varyantlar": [
+      "Sis",
+      "Yanıltan Patika",
+      "Mantar Çemberi"
+     ],
+     "bolge": "orman",
+     "metin_turu": "anlatim",
+     "metin": "Ağaçlar birbirine benziyor; az önce geçtiğin kayaya yine geldin.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Yosunun yönüne güven",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Sis",
+         "metin": "Kuzeyi buldun ama vakit geçti.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yanıltan Patika",
+         "metin": "Yosun her yanda; daha da kayboldun.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Mantar Çemberi",
+         "metin": "Çemberin dışına çıkmak zor oldu.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Bağırarak yardım iste",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Sis",
+         "metin": "Sesini kimse duymadı.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yanıltan Patika",
+         "metin": "Bir oduncu güldü, yolu gösterdi.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Mantar Çemberi",
+         "metin": "Ormanın sessizliği içine işledi.",
+         "etkiler": [
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Huzursuzluk"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Ağaca tırman, bak",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Sis",
+         "metin": "Tepeden yolu gördün ama düştün.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "islem": "bolge_goster",
+           "adet": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yanıltan Patika",
+         "metin": "Dallar seni çizdi.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Mantar Çemberi",
+         "metin": "Tırmanırken bohçandan bir şey düştü.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "3.15",
+     "baslik": "Taşkın",
+     "varyantlar": [
+      "Sığ Taşkın",
+      "Akıntı",
+      "Sürüklenen Kütük"
+     ],
+     "bolge": "nehir",
+     "metin_turu": "anlatim",
+     "metin": "Dere taşmış; köprü sular altında.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Suya gir",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Sığ Taşkın",
+         "metin": "Bohçan ıslandı.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Akıntı",
+         "metin": "Akıntı seni sürükledi.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Sürüklenen Kütük",
+         "metin": "Kütük bacağına çarptı.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Bekle",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Sığ Taşkın",
+         "metin": "Su çekilene kadar bekledin.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Akıntı",
+         "metin": "Su çekilmek bilmedi.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -2
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Sürüklenen Kütük",
+         "metin": "Bekledin, kütüğü izledin.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Kütükten sal yap",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Sığ Taşkın",
+         "metin": "Sal tuttu ama kolların bitti.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Akıntı",
+         "metin": "Sal dağıldı, bir şey kaybettin.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Sürüklenen Kütük",
+         "metin": "Kütüğe binip karşıya geçtin!",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "3.16",
+     "baslik": "Hafifleyen Kese",
+     "varyantlar": [
+      "Yankesici",
+      "Yırtık Kese",
+      "Kendin Düşürdün"
+     ],
+     "bolge": "sehir",
+     "metin_turu": "anlatim",
+     "metin": "Mibo kalabalığında kemerindeki kese birden hafifledi.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Peşinden koş",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Yankesici",
+         "metin": "Yankesiciyi kaçırdın.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yırtık Kese",
+         "metin": "Kimse yoktu; kese yırtıkmış.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kendin Düşürdün",
+         "metin": "Koşarken birine çarptın.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Zabıtaya bildir",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Yankesici",
+         "metin": "Zabıta not aldı, umut vermedi.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yırtık Kese",
+         "metin": "Zabıta yırtığı gösterdi, güldü.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kendin Düşürdün",
+         "metin": "Keseyi ayağının dibinde buldular; mahcup oldun.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Omuz silk",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Yankesici",
+         "metin": "Şehrin vergisi.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yırtık Kese",
+         "metin": "Bir şey gitti.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kendin Düşürdün",
+         "metin": "Bir şey gitti ama gülümsedin.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "3.17",
+     "baslik": "Devrik Araba",
+     "varyantlar": [
+      "Huysuz Arabacı",
+      "Kavgacı Arabacı",
+      "Çaresiz Arabacı"
+     ],
+     "bolge": "hepsi",
+     "metin_turu": "anlatim",
+     "metin": "Yolu devrik bir yük arabası kapatmış; başında bağıran bir arabacı.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Arabayı kaldırmaya yardım et",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Huysuz Arabacı",
+         "metin": "Belin tutuldu, arabacı teşekkür etmedi bile.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kavgacı Arabacı",
+         "metin": "Kaldırdınız, arabacı yine de kavga çıkardı.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Çaresiz Arabacı",
+         "metin": "Arabacı ağlayarak teşekkür etti.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Etrafından dolaş",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Huysuz Arabacı",
+         "metin": "Çamurlu bir dolambaç.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kavgacı Arabacı",
+         "metin": "Uzun ve çamurlu.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Çaresiz Arabacı",
+         "metin": "Dolambaçta arabacının bağırışları peşini bırakmadı.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Arabacıyla tartış",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Huysuz Arabacı",
+         "metin": "Sesler yükseldi; kimse kazanmadı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kavgacı Arabacı",
+         "metin": "İş itişmeye döndü.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Çaresiz Arabacı",
+         "metin": "Çaresiz adama bağırdığın için pişmansın.",
+         "etkiler": [
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "3.18",
+     "baslik": "Kar Körlüğü",
+     "varyantlar": [
+      "Hafif",
+      "Ağır",
+      "Geçici Körlük"
+     ],
+     "bolge": "dag",
+     "metin_turu": "anlatim",
+     "metin": "Güneş karın üstünde öyle parlıyor ki gözlerin yanıyor.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Gözünü bezle sar, yürü",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Hafif",
+         "metin": "Yavaş ama güvenli.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Ağır",
+         "metin": "Her adım bir sınav.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Geçici Körlük",
+         "metin": "Göremeden yürümek zaman aldı.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Bir kaya dibinde gözlerini dinlendir",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Hafif",
+         "metin": "Dinlendin, toparlandın.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Ağır",
+         "metin": "Uzun sürdü.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -2
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Geçici Körlük",
+         "metin": "Gözlerin açıldı.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "İnatla bakarak devam et",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Hafif",
+         "metin": "Gözlerin sulandı, cesaretin azaldı.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Ağır",
+         "metin": "Ayağın kaydı.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Geçici Körlük",
+         "metin": "Bir süre hiçbir şey göremedin.",
+         "etkiler": [
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Korku"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
     }
    ],
    "kader_zari": 3
@@ -7671,6 +10296,970 @@
        ]
       }
      ]
+    },
+    {
+     "id": "4.13",
+     "baslik": "Batan Sandal",
+     "varyantlar": [
+      "Adam Bırakır",
+      "Adam Direnir",
+      "Sandık Boş"
+     ],
+     "bolge": "deniz",
+     "metin_turu": "anlatim",
+     "metin": "Kıyıdan az ötede bir sandal batıyor. İçinde yüzme bilmeyen bir adam ve sıkı sıkı tuttuğu bir sandık var.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Adamı kurtar, sandık gitsin",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Adam Bırakır",
+         "metin": "Adam sandığı bıraktı; hayatını sana borçlu.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Adam Direnir",
+         "metin": "Adam sandığı bırakmamak için direndi; kolun yorgun.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Sandık Boş",
+         "metin": "Sandık zaten boşmuş; adam gülerek ağladı.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Sandığı kurtar",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Adam Bırakır",
+         "metin": "Sandığı çektin; adam kendi kıyıya çıktı ama sana hiç bakmadı.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Suçluluk"
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Adam Direnir",
+         "metin": "Sandığı aldın, adam kıyıya sürüklendi.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Sandık Boş",
+         "metin": "Boş bir sandık için...",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Suçluluk"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "İkisini birden dene",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Adam Bırakır",
+         "metin": "Zor oldu ama ikisi de kurtuldu.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          },
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Adam Direnir",
+         "metin": "Yarı yolda tükendin; adamı kurtardın.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -2
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Sandık Boş",
+         "metin": "İkisi de kıyıda; sen ise bir kahraman.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "4.14",
+     "baslik": "Kutsal Ağaç ve Oduncu",
+     "varyantlar": [
+      "Gerçek Açlık",
+      "Tüccarın Emri",
+      "Çürük Ağaç"
+     ],
+     "bolge": "orman",
+     "metin_turu": "anlatim",
+     "metin": "Bir oduncu köylülerin kutsal saydığı yaşlı ağacı kesmek üzere. \"Evde aç çocuklarım var,\" diyor.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Ağacı koru",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Gerçek Açlık",
+         "metin": "Ağaç kaldı; çocukların yüzü aklından çıkmadı.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Tüccarın Emri",
+         "metin": "Tüccarın oyununu bozdun; köylüler sevindi.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Çürük Ağaç",
+         "metin": "Ağacı korudun; oduncu omuz silkti.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Oduncuya yardım et",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Gerçek Açlık",
+         "metin": "Ağaç devrildi; çocuklar doyacak.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Tüccarın Emri",
+         "metin": "Köylüler sana kızgın baktı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          },
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Çürük Ağaç",
+         "metin": "Ağaç zaten çürükmüş; içi boşalmış.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Ona başka bir ağaç göster",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Gerçek Açlık",
+         "metin": "Kuru bir ağaç buldunuz; herkes kazançlı.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Tüccarın Emri",
+         "metin": "Oduncu düşündü, sonra seninle geldi.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Çürük Ağaç",
+         "metin": "Ormanı iyi tanıdığını gösterdin.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "4.15",
+     "baslik": "Sınır Taşı",
+     "varyantlar": [
+      "Eski Taş",
+      "Taşınmış Taş",
+      "Taşsız Sınır"
+     ],
+     "bolge": "koy",
+     "metin_turu": "anlatim",
+     "metin": "İki köyün çobanları sınır taşının yeri için kavga ediyor; ikisi de seni hakem istiyor.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Eski haritaya göre karar ver",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Eski Taş",
+         "metin": "Harita açıktı; kavga bitti.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Taşınmış Taş",
+         "metin": "Taşın gece taşındığını ortaya çıkardın.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Taşsız Sınır",
+         "metin": "Haritada sınır yokmuş; yine de herkes susup dinledi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Güçlü olanın tarafını tut",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Eski Taş",
+         "metin": "Güçlü köy kazandı; öbürü seni unutmayacak.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Taşınmış Taş",
+         "metin": "Haksız tarafı tuttun.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Suçluluk"
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Taşsız Sınır",
+         "metin": "Kavga bitti, haklı mı haksız mı bilinmez.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Taşı ortaya koy, araziyi böl",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Eski Taş",
+         "metin": "İkisi de yarı memnun; demek doğru.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Taşınmış Taş",
+         "metin": "Taşın yeri değişti, kavga dindi.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Taşsız Sınır",
+         "metin": "İki köy sana birer kuzu vermek istedi.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "4.16",
+     "baslik": "Çalınan Ekmek",
+     "varyantlar": [
+      "Aç Çocuk",
+      "Çete Çırağı",
+      "Kardeşi İçin"
+     ],
+     "bolge": "sehir",
+     "metin_turu": "anlatim",
+     "metin": "Bir çocuk fırından ekmek kapıp kaçıyor; fırıncı \"Tutun şunu!\" diye bağırıyor.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Çocuğu yakala",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Aç Çocuk",
+         "metin": "Fırıncı sevindi; çocuğun gözleri aklında kaldı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Çete Çırağı",
+         "metin": "Bir çete çırağını yakaladın; esnaf alkışladı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kardeşi İçin",
+         "metin": "Çocuk ekmeği kardeşine götürüyormuş.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Suçluluk"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Görmezden gel",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Aç Çocuk",
+         "metin": "Çocuk köşeyi döndü.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Çete Çırağı",
+         "metin": "Fırıncı sana ters ters baktı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kardeşi İçin",
+         "metin": "Bir kardeş doydu.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Ekmeğin parasını sen öde",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Aç Çocuk",
+         "metin": "Fırıncı şaşırdı, çocuk da.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Çete Çırağı",
+         "metin": "Çırağın çetesini öğrendin.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kardeşi İçin",
+         "metin": "İki kardeş sana bir çiçek getirdi.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": -1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 2
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "4.17",
+     "baslik": "Mühürlü Mektup",
+     "varyantlar": [
+      "Aşk Mektubu",
+      "Gizli Plan",
+      "Vasiyet"
+     ],
+     "bolge": "hepsi",
+     "metin_turu": "anlatim",
+     "metin": "Yolda düşmüş mühürlü bir mektup buldun. Mühür gevşek; içinde birinin hayatı olabilir.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Aç ve oku",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Aşk Mektubu",
+         "metin": "Bir aşk itirafı; artık bu sırrı taşıyorsun.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Sorumluluk / Sır"
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Gizli Plan",
+         "metin": "Bir çetenin planını öğrendin.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Vasiyet",
+         "metin": "Bir vasiyet; okumamalıydın.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Mühürlü haliyle sahibine götür",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Aşk Mektubu",
+         "metin": "Uzun yol ama doğru yol.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          },
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Gizli Plan",
+         "metin": "Mektubun sahibi rahatladı.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Vasiyet",
+         "metin": "Vasiyet yerine ulaştı.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Yak",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Aşk Mektubu",
+         "metin": "Kül oldu; kimse bilmeyecek.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Gizli Plan",
+         "metin": "Plan da kül oldu.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Vasiyet",
+         "metin": "Bir vasiyeti yaktın.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "4.18",
+     "baslik": "Uçurumdaki Kuzu",
+     "varyantlar": [
+      "Sağlam Çıkıntı",
+      "Kaygan Çıkıntı",
+      "Ana Koyun Bekliyor"
+     ],
+     "bolge": "kanyon",
+     "metin_turu": "anlatim",
+     "metin": "Bir kuzu uçurumun ortasındaki dar bir çıkıntıya düşmüş, meliyor. İnmek tehlikeli.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "İp bağla, in",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Sağlam Çıkıntı",
+         "metin": "Kuzuyu kucağında çıkardın.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kaygan Çıkıntı",
+         "metin": "Ayağın kaydı ama kuzuyu bırakmadın.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ana Koyun Bekliyor",
+         "metin": "Ana koyun koşup kuzusunu yaladı.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Çobanı çağır",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Sağlam Çıkıntı",
+         "metin": "Çoban geldi, birlikte çıkardınız.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          },
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kaygan Çıkıntı",
+         "metin": "Çoban geç geldi.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ana Koyun Bekliyor",
+         "metin": "Çoban sana bir peynir verdi.",
+         "etkiler": [
+          {
+           "kaynak": "Hareket Puanı",
+           "delta": -1
+          },
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Kanyon kendi hükmünü versin",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Sağlam Çıkıntı",
+         "metin": "Arkana bakmadın.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Kaygan Çıkıntı",
+         "metin": "Melemesi uzun süre kulağında kaldı.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ana Koyun Bekliyor",
+         "metin": "Ana koyunun bakışı peşini bırakmadı.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
     }
    ],
    "kader_zari": 4
@@ -9545,6 +13134,868 @@
        ]
       }
      ]
+    },
+    {
+     "id": "5.13",
+     "baslik": "Denizden Gelen Çan",
+     "varyantlar": [
+      "Batık Tapınak",
+      "Hayal",
+      "Su Kızı"
+     ],
+     "bolge": "deniz",
+     "metin_turu": "anlatim",
+     "metin": "Su altından boğuk bir çan sesi geliyor. Oysa denizde çan yok.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Sese doğru suya gir",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Batık Tapınak",
+         "metin": "Dipte eski bir tapınağın kubbesini gördün.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 2
+          },
+          {
+           "kaynak": "Güç",
+           "delta": -1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Hayal",
+         "metin": "Ses kafanın içindeydi.",
+         "etkiler": [
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Kâbus/Şüphe"
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Su Kızı",
+         "metin": "Bir el sana bir şey uzattı, sonra kayboldu.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Kıyıda oturup dinle",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Batık Tapınak",
+         "metin": "Çan bir şarkı söyledi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Hayal",
+         "metin": "Sessizlik daha da derinleşti.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Su Kızı",
+         "metin": "Bir türkü duydun; sözlerini ezberledin.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Kulaklarını tıka, uzaklaş",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Batık Tapınak",
+         "metin": "Merakını yendin.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Hayal",
+         "metin": "Sağduyu.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Su Kızı",
+         "metin": "Ses arkandan geldi, sonra sustu.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "5.14",
+     "baslik": "Fısıldaşan Ağaçlar",
+     "varyantlar": [
+      "Orman Ruhu",
+      "Yorgun Kulak",
+      "Eski Dua"
+     ],
+     "bolge": "orman",
+     "metin_turu": "anlatim",
+     "metin": "Rüzgâr yok ama yapraklar konuşuyor. Adını duyar gibisin.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Cevap ver",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Orman Ruhu",
+         "metin": "Orman sana bir yol gösterdi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yorgun Kulak",
+         "metin": "Kimse cevap vermedi; yorgunmuşsun.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Eski Dua",
+         "metin": "Sözler bir duaymış; içinde bir şey yerine oturdu.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Kulağını bir gövdeye daya",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Orman Ruhu",
+         "metin": "Ağaçların kökleri yolları anlattı.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "islem": "bolge_goster",
+           "adet": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yorgun Kulak",
+         "metin": "Bir ağaçkakan duydun sadece.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Eski Dua",
+         "metin": "Eski bir duanın bütün sözleri.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Koşarak uzaklaş",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Orman Ruhu",
+         "metin": "Peşinden fısıltılar geldi.",
+         "etkiler": [
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Korku"
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Yorgun Kulak",
+         "metin": "Koştun, nefesin kesildi.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Eski Dua",
+         "metin": "Fısıltılar güldü.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "5.15",
+     "baslik": "Taşın İçindeki Göz",
+     "varyantlar": [
+      "Kristal",
+      "Lanetli Taş",
+      "Yol Gösteren"
+     ],
+     "bolge": "dag",
+     "metin_turu": "anlatim",
+     "metin": "Kırık bir kayanın içinde, kristallerin ortasında göze benzeyen bir taş. Sana bakıyor gibi.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Taşı al",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Kristal",
+         "metin": "Güzel bir kristal.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Lanetli Taş",
+         "metin": "Taşı aldığından beri biri seni izliyor.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Gözetlenme"
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Yol Gösteren",
+         "metin": "Taş hep aynı yöne bakıyor.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          },
+          {
+           "islem": "bolge_goster",
+           "adet": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Taşa uzun uzun bak",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Kristal",
+         "metin": "Taşın içinde dağın yaşını gördün.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Lanetli Taş",
+         "metin": "Başın döndü.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": -1
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Yol Gösteren",
+         "metin": "Taşın baktığı yeri gördün.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Taşı kayaya geri göm",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Kristal",
+         "metin": "Dağ teşekkür etti sanki.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Lanetli Taş",
+         "metin": "Laneti gömdün.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Yol Gösteren",
+         "metin": "Bırakmak da bilgeliktir.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "5.16",
+     "baslik": "Fazladan Çalan Saat",
+     "varyantlar": [
+      "Bozuk Saat",
+      "Saatçinin Sırrı",
+      "Zaman Kayması"
+     ],
+     "bolge": "sehir",
+     "metin_turu": "anlatim",
+     "metin": "Mibo'nun eski saat kulesi tam önünden geçerken bir kez fazladan çaldı.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Kuleye tırman",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Bozuk Saat",
+         "metin": "Çarklardan birinin dişi kırıkmış.",
+         "etkiler": [
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Saatçinin Sırrı",
+         "metin": "Saatçinin gizli odasını buldun.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Zaman Kayması",
+         "metin": "Kuleden indiğinde güneş başka yerdeydi.",
+         "etkiler": [
+          {
+           "islem": "hareket_zari_bonus",
+           "tur": 1,
+           "delta": 2
+          },
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Saatçiyi bul",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Bozuk Saat",
+         "metin": "Saatçi seni çırağı yapmak istedi.",
+         "etkiler": [
+          {
+           "kaynak": "İtibar",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Saatçinin Sırrı",
+         "metin": "Saatçi sırrını fısıldadı.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Zaman Kayması",
+         "metin": "Saatçi hiç saat kullanmadığını söyledi.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Kendi saatine göre yürü",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Bozuk Saat",
+         "metin": "Zaman senin elinde.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Saatçinin Sırrı",
+         "metin": "Şehrin zamanına uymadın.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Zaman Kayması",
+         "metin": "Adımların bir an hızlandı.",
+         "etkiler": [
+          {
+           "islem": "hareket_zari_bonus",
+           "tur": 1,
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "5.17",
+     "baslik": "Uzakta Yürüyen Fenerler",
+     "varyantlar": [
+      "Kervan",
+      "Hayalet Alayı",
+      "Ateş Böcekleri"
+     ],
+     "bolge": "hepsi",
+     "metin_turu": "anlatim",
+     "metin": "Ufukta, kimsenin olmaması gereken bir yerde, bir sıra fener ağır ağır yürüyor.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Fenerlere yaklaş",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Kervan",
+         "metin": "Gece yürüyen bir kervanmış; sana yer açtılar.",
+         "etkiler": [
+          {
+           "kaynak": "Eşya",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Hayalet Alayı",
+         "metin": "Yaklaştıkça uzaklaştılar.",
+         "etkiler": [
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Kâbus/Şüphe"
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ateş Böcekleri",
+         "metin": "Binlerce ateş böceği etrafını sardı.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          },
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Uzaktan izle, say",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Kervan",
+         "metin": "Yirmi üç fener.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Hayalet Alayı",
+         "metin": "Sayı her seferinde değişti.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ateş Böcekleri",
+         "metin": "Sayamadın; güzeldi.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Kendi fenerini yak, işaret ver",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Kervan",
+         "metin": "Kervan sana işaret verdi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "Hayalet Alayı",
+         "metin": "Fenerler bir anda söndü.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Ateş Böcekleri",
+         "metin": "Böcekler fenerine üşüştü.",
+         "etkiler": [
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
+    },
+    {
+     "id": "5.18",
+     "baslik": "Kanyonun Yankısı",
+     "varyantlar": [
+      "Eski Kâhin",
+      "İç Ses",
+      "Kayaların Hafızası"
+     ],
+     "bolge": "kanyon",
+     "metin_turu": "anlatim",
+     "metin": "Kanyona bağırdın; dönen ses senin sözlerini değil, başka sözleri söylüyor.",
+     "secenekler": [
+      {
+       "anahtar": "A",
+       "etiket": "Soru sor",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Eski Kâhin",
+         "metin": "Yankı yolunu söyledi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "İç Ses",
+         "metin": "Yankı senin korktuğun şeyi söyledi.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kayaların Hafızası",
+         "metin": "Kayalar eski yolları hatırladı.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          },
+          {
+           "islem": "bolge_goster",
+           "adet": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "B",
+       "etiket": "Sus ve dinle",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Eski Kâhin",
+         "metin": "Sessizlik cevap oldu.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 1
+          },
+          {
+           "kaynak": "Alageyik",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "İç Ses",
+         "metin": "İçindeki ses yükseldi.",
+         "etkiler": [
+          {
+           "kaynak": "İrade",
+           "delta": 2
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kayaların Hafızası",
+         "metin": "Kayalar bir hikâye anlattı.",
+         "etkiler": [
+          {
+           "kaynak": "Bilgi",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "anahtar": "C",
+       "etiket": "Taş at, sesi sustur",
+       "sonuclar": [
+        {
+         "varyant": 1,
+         "ad": "Eski Kâhin",
+         "metin": "Yankı sustu.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          }
+         ]
+        },
+        {
+         "varyant": 2,
+         "ad": "İç Ses",
+         "metin": "Yankı sustu; sonra içinde konuşmaya devam etti.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "islem": "manevi_yuk",
+           "etiket": "Pişmanlık"
+          }
+         ]
+        },
+        {
+         "varyant": 3,
+         "ad": "Kayaların Hafızası",
+         "metin": "Taşlar kaydı, kanyon homurdandı.",
+         "etkiler": [
+          {
+           "kaynak": "Kurt",
+           "delta": 1
+          },
+          {
+           "kaynak": "Güç",
+           "delta": 1
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "yeni": "FAZ 11.5"
     }
    ],
    "kader_zari": 5
@@ -10642,25 +15093,50 @@
     },
     {
      "id": "8.16",
-     "baslik": "İki Âşık Çiftin İlanı",
-     "varyantlar": [],
+     "baslik": "Uçurtma Kovalayan Çocuklar",
+     "varyantlar": [
+      "Ağaçta Kalan Uçurtma",
+      "Uçurtmanın Kuyruğu",
+      "Rüzgâr Döndü"
+     ],
      "bolge": "hepsi",
      "metin_turu": "olay",
-     "metin": "Yolun en güzel yerinde, rüzgâra karışan neşeli bir ses yankılandı: 'Bora ile Miray 2. yılına doğru gidiyormuş, herkese benden bir kalp!'",
+     "metin": "Yolun üstünden kırmızı bir uçurtma geçti; peşinden üç çocuk, bağıra çağıra.",
      "sonuclar": [
       {
        "varyant": 1,
-       "ad": null,
-       "metin": "Etki yok (Yolculuk Defteri'ne özel bir kalp izi ve gülümseme bırakır ❤️)",
+       "ad": "Ağaçta Kalan Uçurtma",
+       "metin": "+1 Alageyik (Uçurtmayı daldan indirdin; çocukların sevinç çığlığı)",
        "etkiler": [
         {
-         "islem": "etki_yok"
+         "kaynak": "Alageyik",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "varyant": 2,
+       "ad": "Uçurtmanın Kuyruğu",
+       "metin": "+1 Bilgi (Kuyruğuna eski bir harita parçası bağlanmış)",
+       "etkiler": [
+        {
+         "kaynak": "Bilgi",
+         "delta": 1
+        }
+       ]
+      },
+      {
+       "varyant": 3,
+       "ad": "Rüzgâr Döndü",
+       "metin": "+1 İrade (Uçurtma göğe karıştı; çocuklar da sen de uzun uzun baktınız)",
+       "etkiler": [
+        {
+         "kaynak": "İrade",
+         "delta": 1
         }
        ]
       }
-     ],
-     "tek_varyant": true,
-     "bir_kez": true
+     ]
     }
    ]
   },

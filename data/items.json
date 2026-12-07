@@ -6,13 +6,13 @@
       "ad": "Erzak",
       "yuk": 1,
       "tur": "tuketim",
-      "aciklama": "Kuru ekmek, peynir, bir avuç kuru üzüm: +2 Enerji.",
+      "aciklama": "Kuru ekmek, peynir, bir avuç kuru üzüm: +5 Enerji.",
       "kullan": {
         "fiil": "Ye",
         "etkiler": [
           {
             "islem": "enerji",
-            "delta": 2
+            "delta": 5
           }
         ]
       },
@@ -462,7 +462,7 @@
       "ad": "Bıçak",
       "yuk": 1,
       "tur": "kalici",
-      "aciklama": "Güç isteyen seçeneklerde Gücün 1 fazla sayılır.",
+      "aciklama": "Güç isteyen seçeneklerde ve düelloda Gücün 1 fazla sayılır (harcanmaz).",
       "pasif": {
         "guc_sarti": 1
       },
@@ -482,7 +482,7 @@
       "ad": "Silah",
       "yuk": 2,
       "tur": "kalici",
-      "aciklama": "Güç isteyen seçeneklerde Gücün 2 fazla sayılır.",
+      "aciklama": "Güç isteyen seçeneklerde ve düelloda Gücün 2 fazla sayılır (harcanmaz); çeteler çekinir.",
       "pasif": {
         "guc_sarti": 2
       },
@@ -502,7 +502,7 @@
       "ad": "Fener",
       "yuk": 2,
       "tur": "kalici",
-      "aciklama": "Karanlıkta cesaret: İrade isteyen seçeneklerde İraden 1 fazla sayılır.",
+      "aciklama": "Karanlıkta cesaret: İrade isteyen seçeneklerde İraden 1 fazla sayılır (harcanmaz).",
       "pasif": {
         "irade_sarti": 1
       },
@@ -622,8 +622,11 @@
       "ad": "Esrarengiz Nesne",
       "yuk": 1,
       "tur": "kalici",
-      "aciklama": "Ne olduğu belli değil; yanında taşıdıkça bir şeyler öğreniyorsun (kartın etkisi).",
-      "bulunma": 0
+      "aciklama": "Ne olduğu belli değil; yanında taşıdıkça bir şeyler öğreniyorsun: her dinlenişte +1 Bilgi.",
+      "bulunma": 0,
+      "pasif": {
+        "dinlenme_bilgi": 1
+      }
     },
     {
       "id": "muhurlu_mektup",
@@ -789,6 +792,33 @@
       "yuk": 1,
       "tur": "gorev",
       "aciklama": "Bıçkın Rıza'nın paketi. Açma, dedi.",
+      "bulunma": 0
+    },
+    {
+      "id": "gecit_belgesi",
+      "ad": "Geçit Belgesi",
+      "yuk": 1,
+      "tur": "gorev",
+      "aciklama": "Yüksek Geçit garnizonunun mühürlü kâğıdı. Gösterene kapı açılır.",
+      "bulunma": 0
+    },
+    {
+      "id": "gazi_erzagi",
+      "ad": "Gazi'nin Erzağı",
+      "yuk": 2,
+      "tur": "gorev",
+      "aciklama": "Temel Gazi için un, peynir, kuru et ve çay.",
+      "bulunma": 0
+    },
+    {
+      "id": "tufek",
+      "ad": "Gazinin Tüfeği",
+      "yuk": 2,
+      "tur": "kalici",
+      "aciklama": "Temel Gazi'nin harpten kalma tüfeği. Ateş edilmez; ama gören çete yolunu kesmez.",
+      "pasif": {
+        "cete_korkutur": 1
+      },
       "bulunma": 0
     }
   ],

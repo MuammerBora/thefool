@@ -389,3 +389,134 @@ button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
 .online-card { min-width: 300px; display: flex; flex-direction: column; gap: 10px; }
 .online-seats { display: flex; flex-direction: column; gap: 6px; width: min(560px, 90vw); }
 .invite-link { width: min(420px, 70vw); font-size: 13px; }
+
+/* Ses paneli (FAZ 11) */
+.sound-panel { display: flex; flex-direction: column; gap: 12px; min-width: min(440px, 86vw); text-align: left; }
+.sound-row { display: flex; flex-direction: column; gap: 4px; }
+.sound-row-top { display: flex; justify-content: space-between; }
+.sound-range { width: 100%; accent-color: #d9a83a; }
+.setting-title { margin: 6px 0 0; color: #f0d070; }
+
+/* Konuşma sahnesi (FAZ 11): harita hafif kararır, portre + balon, seçenekler açılarak gelir */
+.scene-layer { background: rgba(10, 8, 6, 0.42); }
+.scene-line { display: flex; align-items: flex-start; gap: 10px; }
+.scene-line.me { flex-direction: row-reverse; }
+.scene-line .speech { flex: 1; margin-right: 0; margin-left: 0; }
+.scene-portrait { flex: 0 0 auto; width: 60px; height: 60px; image-rendering: pixelated; animation: portrait-in 260ms ease-out; }
+.scene-portrait canvas { display: block; width: 60px; height: 60px; image-rendering: pixelated; }
+.scene-layer .location-card { cursor: default; }
+.scene-options.waiting { visibility: hidden; height: 0; overflow: hidden; }
+.scene-options.pop > * { animation: option-pop 220ms ease-out both; }
+@keyframes option-pop { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes portrait-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+
+/* Karakter görünümü (FAZ 11) */
+.look-editor { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; text-align: left; }
+.look-preview { display: flex; justify-content: center; padding: 6px; background: #5d7a3a; border: 3px solid #000; }
+.look-preview canvas { image-rendering: pixelated; }
+.look-row { display: flex; flex-direction: column; gap: 3px; }
+.look-label { font-size: 12px; color: #c9b99a; text-transform: uppercase; letter-spacing: 1px; }
+.look-choices { display: flex; flex-wrap: wrap; gap: 4px; }
+.look-btn { font: inherit; font-size: 12px; padding: 3px 7px; background: #3a2e22; color: #efe3cc; border: 2px solid #000; cursor: pointer; }
+.look-btn.selected { background: #d9a83a; color: #1d1a16; }
+.look-btn.swatch { width: 24px; height: 22px; padding: 0; }
+.look-btn.swatch.selected { outline: 3px solid #f0d070; outline-offset: -1px; }
+
+/* Kartlar (FAZ 11): deste rengiyle ince iç çerçeve, köşe süsleri, açık tonlu kâğıt, piksel resim, açılış ve sonuç animasyonu */
+.card { position: relative; outline: 3px solid var(--deck-color); outline-offset: -12px; background: #f3e8d2; }
+.card::before, .card::after { content: ''; position: absolute; width: 10px; height: 10px; background: var(--deck-color); bottom: 10px; box-shadow: 0 0 0 2px #000; }
+.card::before { left: 10px; } .card::after { right: 10px; }
+.card.deck-2 { background: #eef5e2; } .card.deck-3 { background: #f5e6e0; } .card.deck-4 { background: #f1e8f6; }
+.card.deck-5 { background: #e6eef8; } .card.deck-6 { background: #fbf4e0; } .card.deck-7 { background: #eceef2; }
+.card.deck-8 { background: #fff6d8; } .card.deck-9 { background: #f6ecda; }
+.card-art-frame { margin: 8px 0 4px; border: 3px solid #000; box-shadow: 3px 3px 0 #000; line-height: 0; }
+.card-art { width: 100%; height: auto; image-rendering: pixelated; display: block; }
+.card-enter { animation: card-flip 380ms ease-out both; }
+@keyframes card-flip { 0% { transform: perspective(800px) rotateY(80deg) scale(0.9); opacity: 0; } 60% { opacity: 1; } 100% { transform: none; } }
+.card-reveal .card-result, .card-reveal .change-list { animation: result-glow 700ms ease-out; }
+@keyframes result-glow { 0% { filter: brightness(1.35) drop-shadow(0 0 6px #fff2a0); transform: translateY(4px); } 100% { filter: none; transform: none; } }
+.change-list li.pos { animation: pos-pop 600ms ease-out; }
+@keyframes pos-pop { 0% { background: #e6f6c8; } 100% { background: #fff8ea; } }
+/* Alageyik ve Kurt seçenekleri açık tonlarda (kullanıcı: hep koyu renk olmasın) */
+.card-option.stag-option { border-color: #b8943a; background: #fbf0cf; color: #2a2118; box-shadow: 3px 3px 0 #8a6a22; }
+.card-option.wolf-option { border-color: #5a6078; background: #e4e7ef; color: #1f2330; box-shadow: 3px 3px 0 #3a3f52; }
+
+/* Etkiler (sol üst) */
+.effects-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 3px; }
+.effects-title { font-size: 11px; color: #c9b99a; text-transform: uppercase; letter-spacing: 1px; margin-right: 2px; }
+.effect-chip { font-size: 11px; padding: 1px 6px; border: 2px solid #000; color: #f6e7c8; }
+.effect-chip.pos { background: #3e6a3a; }
+.effect-chip.neg { background: #7a3a2e; }
+
+/* FAZ 11.9: bohça başlığında kapatma, alttaki Kapat düğmesi kaydırırken hep görünür */
+.bundle-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: -12px; background: var(--panel); z-index: 2; padding-top: 4px; }
+.close-x { padding: 4px 10px; font-size: 16px; line-height: 1; }
+.bundle-card > .card-continue:last-child { position: sticky; bottom: -16px; z-index: 2; }
+.end-card { max-width: 520px; }
+
+/* FAZ 11.9.1: Oyun Radyosu ve kapak */
+.radio-widget { display: flex; flex-direction: column; gap: 4px; padding: 6px 8px; min-width: 190px; max-width: 240px; text-align: left; }
+.radio-head { display: flex; justify-content: space-between; }
+.radio-title { font-size: 11px; color: #c9b99a; text-transform: uppercase; letter-spacing: 1px; }
+.radio-now { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #f6e7c8; overflow: hidden; }
+.radio-now.paused { opacity: 0.6; }
+.radio-note { color: #f0d070; }
+.radio-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.radio-buttons { display: flex; gap: 3px; flex-wrap: wrap; }
+.radio-btn { padding: 2px 7px; font-size: 13px; min-width: 0; }
+.radio-list { display: flex; flex-direction: column; gap: 2px; max-height: 42vh; overflow-y: auto; margin-top: 4px; border-top: 2px dashed #3a3229; padding-top: 4px; }
+.radio-group { margin: 4px 0 2px; font-size: 11px; color: #c9b99a; text-transform: uppercase; }
+.radio-item { text-align: left; background: #231f1a; color: #efe3cc; border: 2px solid #000; padding: 3px 6px; font: inherit; font-size: 12px; cursor: pointer; }
+.radio-item.selected { background: #6b4f2a; }
+.game-radio { left: 10px; top: 50%; transform: translateY(-50%); z-index: 6; }
+.menu-radio { position: fixed; left: 12px; bottom: 12px; background: rgba(43, 38, 32, 0.92); border: 4px solid var(--border); box-shadow: 4px 4px 0 #000; z-index: 3; }
+.menu-cover { position: relative; }
+.menu-cover::before { content: ''; position: fixed; inset: 0; background: var(--cover) center / cover no-repeat; opacity: 0.28; z-index: -1; filter: saturate(0.9); }
+@media (max-width: 700px) {
+  .game-radio { top: auto; bottom: 200px; transform: none; min-width: 0; max-width: 46vw; }
+  .game-radio .radio-name { max-width: 30vw; }
+  .menu-radio { position: static; margin: 12px auto; }
+}
+
+.radio-widget.collapsed { min-width: 0; padding: 4px; }
+.radio-min { padding: 0 6px; font-size: 12px; }
+
+/* ---------- FAZ 12: telefon düzeni ---------- */
+.hud-menu-toggle { display: none; }
+@media (max-width: 700px) {
+  .hud { border-width: 3px; box-shadow: 2px 2px 0 #000; }
+  .hud-top { top: 6px; left: 6px; right: 6px; gap: 8px; padding: 4px 8px; flex-wrap: nowrap; }
+  .hud-titles .turn { font-size: 14px; }
+  .hud-titles .place { font-size: 11px; }
+  .hud-top .saved { display: none; }
+  .hud-menu-toggle { display: inline-block; flex: 0 0 auto; font-size: 18px; padding: 4px 12px; }
+  .hud-tools { display: none; position: absolute; top: calc(100% + 4px); right: -3px; flex-direction: column; gap: 6px; padding: 8px;
+    background: rgba(43, 38, 32, 0.97); border: 3px solid var(--border); box-shadow: 3px 3px 0 #000; z-index: 20; min-width: 190px; }
+  .hud-top.tools-open .hud-tools { display: flex; }
+  .hud-tools .choice { width: 100%; text-align: left; font-size: 15px; padding: 8px 10px; }
+  .effects-row { max-height: 34px; overflow: hidden; }
+  .effect-chip { font-size: 10px; padding: 0 4px; }
+
+  .hud-players { top: auto; bottom: auto; top: 62px; right: 6px; padding: 4px; gap: 4px; max-width: 46vw; }
+  .player-chip-btn { padding: 2px 6px 2px 2px; border-width: 3px; }
+  .chip-text { font-size: 11px; }
+  .chip-text .small { display: none; }
+
+  .hud-dice { left: 6px; right: 6px; bottom: 6px; width: auto; gap: 8px; padding: 6px 8px; }
+  .hud-dice .die { width: 38px; height: 38px; font-size: 19px; }
+  .hud-dice .dice-labels span { width: 38px; font-size: 10px; }
+  .hud-dice .roll-result p { font-size: 12px; margin: 2px 0; }
+  .hud-dice .action-buttons { gap: 6px; }
+  .hud-dice .action-buttons .menu-btn { font-size: 13px; padding: 7px 6px; flex: 1 1 100px; }
+
+  .hud-prompt { top: auto; bottom: 150px; left: 6px; right: 6px; width: auto; max-height: 42vh; padding: 6px 8px; }
+  .exit-btn { padding: 5px 8px; font-size: 14px; }
+  .hud-toast { top: 64px; font-size: 13px; padding: 6px 10px; }
+
+  .game-radio { top: 62px; bottom: auto; left: 6px; transform: none; max-width: 52vw; }
+  .card-overlay { padding: 6px; }
+  .hud-top.tools-open { z-index: 30; }
+  .hud-players .align-bar.compact .align-track { width: 58px; }
+  .hud-players .stat-row.energy.compact { grid-template-columns: 12px 56px 32px; font-size: 10px; }
+  .hud-dice .rest-title, .hud-dice .rest-box > p { display: none; }
+}
