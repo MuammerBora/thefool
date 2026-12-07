@@ -34,9 +34,13 @@ export class MainMenuScreen extends Screen {
     );
     wrap.append(list, message);
 
-    const dev = el('button', 'link-btn', this.t('menu.gelistirici'));
-    dev.addEventListener('click', () => router.show('diagnostic'));
-    wrap.append(dev);
+    // (FAZ 12, kullanıcı) Geliştirici kontrolü yalnız bilgisayarda (localhost / dosya) ya da adreste ?gelistirici varsa görünür
+    if (GameConfig.isDevHost()) {
+      const dev = el('button', 'link-btn', this.t('menu.gelistirici'));
+      dev.addEventListener('click', () => router.show('diagnostic'));
+      wrap.append(dev);
+    }
+    wrap.append(el('p', 'menu-credit', this.t('menu.tasarlayan', { ad: GameConfig.credits.designer })));
 
     // (FAZ 11.9.1) Kapak resmi arka planda, solda Oyun Radyosu; menüde kullanıcının parçaları çalar
     wrap.classList.add('menu-cover');

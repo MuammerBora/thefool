@@ -55,7 +55,7 @@ async function start() {
     // Bütün ekranların paylaştığı bağımlılıklar
     const devTools = DevTools.forBrowser(); // geliştirici hileleri (kodla açılır)
     const context = {
-      texts: new Texts(texts),
+      texts: new Texts(texts, { stripKeys: Boolean(globalThis.matchMedia?.('(hover: none) and (pointer: coarse)').matches) }),
       settings,
       audio,
       dev: devTools,

@@ -5,6 +5,7 @@
 import { Screen } from '../Screen.js';
 import { el } from '../dom.js';
 import { soundPanel } from '../components/SoundPanel.js';
+import { GameConfig } from '../../core/GameConfig.js';
 
 export class SettingsScreen extends Screen {
   #list;
@@ -42,8 +43,22 @@ export class SettingsScreen extends Screen {
         ['dusuk', this.t('ayarlar.grafik_dusuk')],
         ['oto', this.t('ayarlar.grafik_oto')],
         ['yuksek', this.t('ayarlar.grafik_yuksek')]
-      ])
+      ]),
+      this.#about()
     );
+  }
+
+  // (FAZ 12, kullanıcı) Hakkında: tasarlayan ve GitHub hesabı
+  #about() {
+    const box = el('div', 'about-box');
+    box.append(el('h3', 'setting-title', this.t('ayarlar.hakkinda')));
+    box.append(el('p', null, this.t('menu.tasarlayan', { ad: GameConfig.credits.designer })));
+    const a = el('a', 'about-link', GameConfig.credits.github.replace('https://', ''));
+    a.href = GameConfig.credits.github; a.target = '_blank'; a.rel = 'noopener';
+    const row = el('p', null, `${this.t('ayarlar.github')}: `);
+    row.append(a);
+    box.append(row);
+    return box;
   }
 
   // Bir ayar satırı: etiket + seçenek düğmeleri (seçili olan vurgulu)

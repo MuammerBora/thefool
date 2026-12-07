@@ -5,14 +5,19 @@
 export class Texts {
   #dict;
 
-  constructor(dict) {
+  #stripKeys;
+
+  // stripKeys (FAZ 12): klavyesi olmayan dokunmatik cihazda tuş ipuçları ("(Enter)", "(Boşluk)", "· R") yazılmaz
+  constructor(dict, { stripKeys = false } = {}) {
     this.#dict = dict;
+    this.#stripKeys = stripKeys;
   }
 
   // t('faz0.baslik') veya t('faz0.deste_ac', { n: 3, ad: 'Talihsizlikler' })
   t(path, params = {}) {
     const value = path.split('.').reduce((node, key) => node?.[key], this.#dict);
     if (typeof value !== 'string') return `[${path}]`; // eksik metin ekranda belli olsun
-    return value.replace(/\{(\w+)\}/g, (_, key) => String(params[key] ?? `{${key}}`));
+    const text = value.replace(/\{(\w+)\}/g, (_, key) => String(params[key] ?? `{${key}}`));
+    return this.#stripKeys ? text.replace(/\s*\((?:Boşluk|Enter|Esc|[A-ZÇĞİÖŞÜ])\)/g, '').replace(/\s*·\s*[A-Z]$/, '') : text;
   }
 }

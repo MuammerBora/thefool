@@ -325,6 +325,9 @@ export class LocationEvents {
     const { changes, choices } = applier.applyResult({ metin: option.metin, etkiler: option.etkiler ?? [] }, player, { deckId: 'mekan', cardId: visit.interactionId });
     // (FAZ 11.9, kullanıcı) "İrade 4 gerekir" gibi şartlı seçenek seçilince o kaynak harcanır
     if (option.gerekir) changes.push(...applier.applyResult({ metin: '', etkiler: spendFor(option.gerekir, player) }, player, null).changes);
+    // (FAZ 12, kullanıcı) Sınamayı geçince de eşik kadar kaynak harcanır ("İrade 4 gerekir" dendiyse 4 İrade gider;
+    // eşyanın kattığı kısım harcanmaz). Geçemeyen bir şey ödemez, başarısız kolun sonucunu yaşar.
+    if (test?.basari && test.esik > 0) changes.push(...applier.applyResult({ metin: '', etkiler: spendFor({ [test.kaynak]: test.esik }, player) }, player, null).changes);
     // Rastgele eşya kaybı (kapkaç): seçim sorulmaz
     for (let i = 0; i < (option.rastgeleKayip ?? 0) && player.bundle.items.length; i++) {
       const item = player.bundle.items[Math.floor(this.#rng() * player.bundle.items.length)];

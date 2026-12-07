@@ -188,7 +188,7 @@ export class MapView {
     this.#ctx.imageSmoothingEnabled = false;
   }
 
-  #centerOnActive(instant) {
+  #centerOnActive(instant, dt = 16.67) {
     if (!this.#state) return;
     const fig = this.#figures.get(this.#state.currentPlayerIndex);
     if (!fig) return;
@@ -196,16 +196,19 @@ export class MapView {
       this.#cam.x = fig.x;
       this.#cam.y = fig.y;
     } else {
-      this.#cam.x += (fig.x - this.#cam.x) * 0.12;
-      this.#cam.y += (fig.y - this.#cam.y) * 0.12;
+      // (FAZ 12) Ekranın kare hızından bağımsız: 60 Hz telefonda da 144 Hz bilgisayarda da kamera aynı hızda yetişir
+      const k = 1 - Math.pow(1 - 0.12, dt / 16.67);
+      this.#cam.x += (fig.x - this.#cam.x) * k;
+      this.#cam.y += (fig.y - this.#cam.y) * k;
     }
   }
 
   #tick(time) {
-    const dt = this.#last ? Math.min(100, time - this.#last) : 16;
+    // (FAZ 12) Yavaş telefonda kareler seyrekse yürüyüş ağır çekime düşmesin: kare arası 250 ms'ye kadar sayılır
+    const dt = this.#last ? Math.min(250, time - this.#last) : 16;
     this.#last = time;
     this.#advanceFigures(dt);
-    if (this.#follow) this.#centerOnActive(false);
+    if (this.#follow) this.#centerOnActive(false, dt);
     if (time - this.#lastDraw >= this.#minFrameMs - 1) { this.#lastDraw = time; this.#draw(time); }
 
     const busy = this.busy;

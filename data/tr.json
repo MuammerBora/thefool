@@ -33,13 +33,15 @@
     "kapali": "Kapalı"
   },
   "acilis": {
-    "devam": "Başlamak için bir tuşa bas ya da tıkla"
+    "devam": "Başlamak için bir tuşa bas ya da tıkla",
+    "devam_dokun": "Başlamak için dokun"
   },
   "menu": {
     "oyuna_gir": "Oyuna Gir",
     "kayitli": "Kayıtlı Oyunlar",
     "ayarlar": "Ayarlar",
     "gelistirici": "Geliştirici kontrolü",
+    "tasarlayan": "Tasarlayan: {ad}",
     "devam": "Devam Et",
     "cevrimici": "Çevrimiçi Oda"
   },
@@ -60,6 +62,8 @@
     "normal": "Normal",
     "hizli": "Hızlı",
     "foto": "Açılış fotoğrafı",
+    "hakkinda": "Hakkında",
+    "github": "GitHub",
     "grafik": "Harita çözünürlüğü (zayıf telefonda Düşük)",
     "grafik_dusuk": "Düşük",
     "grafik_oto": "Otomatik",

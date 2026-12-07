@@ -22,7 +22,7 @@ export class SplashScreen extends Screen {
       spriteCanvas(Gender.MALE, GameConfig.players.colors[0], 6),
       spriteCanvas(Gender.FEMALE, GameConfig.players.colors[1], 6)
     );
-    wrap.append(walkers, el('p', 'blink', this.t('acilis.devam')));
+    wrap.append(walkers, el('p', 'blink', this.t(globalThis.matchMedia?.('(hover: none) and (pointer: coarse)').matches ? 'acilis.devam_dokun' : 'acilis.devam')));
     wrap.addEventListener('click', () => this.#continue());
     root.append(wrap);
   }
