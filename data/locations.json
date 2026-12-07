@@ -6210,7 +6210,7 @@
         {
           "id": "odeme",
           "etiket": "Ücretini al",
-          "metin": "\"Ruh var, demiş! Ah kâhya, ah!\" Nevzat'ın yüzü güldü, sonra karardı: \"Ama kötü haberim var. En değerli tablom Sisli Sabah çalındı. Kara Çarşı... Fırın Köşesi'nin mahzeninde saklıyorlarmış.\"",
+          "metin": "\"Ruh var, demiş! Ah kâhya, ah!\" Nevzat'ın yüzü güldü, sonra karardı: \"Ama kötü haberim var. En değerli tablom Sisli Sabah çalındı. Kara Çarşı... Parseller Camii'nin dibindeki eski fırının mahzeninde saklıyorlarmış.\"",
           "etkiler": [
             {
               "islem": "esya_bul"
@@ -6242,7 +6242,7 @@
         {
           "id": "kazik",
           "etiket": "Ücretini iste",
-          "metin": "Nevzat mektubu masaya vurdu: \"Kâhya fazla ödediğini yazmış!\" Sonra derin bir nefes aldı: \"Yine de cesur birine ihtiyacım var. Sisli Sabah çalındı; Fırın Köşesi'nin mahzeninde.\"",
+          "metin": "Nevzat mektubu masaya vurdu: \"Kâhya fazla ödediğini yazmış!\" Sonra derin bir nefes aldı: \"Yine de cesur birine ihtiyacım var. Sisli Sabah çalındı; Parseller Camii'nin dibindeki eski fırının mahzeninde.\"",
           "etkiler": [
             {
               "kaynak": "İtibar",
@@ -6535,7 +6535,7 @@
     "gorev_mafya_1a": {
       "baslik": "Bıçkın Rıza",
       "konusan": "riza",
-      "metin": "Ahırların arkasında tahta bir masa. Kolları dövmeli bir adam çay koydu. \"Fırın Köşesi'ndeki Hamdi iki aydır haracını ödemiyor. Git, nazikçe hatırlat.\"",
+      "metin": "Ahırların arkasında tahta bir masa. Kolları dövmeli bir adam çay koydu. \"Parseller Camii'nin dibindeki fırıncı Hamdi iki aydır haracını ödemiyor. Git, nazikçe hatırlat.\"",
       "secenekler": [
         {
           "id": "tamam",
@@ -13272,7 +13272,7 @@
             "yer": "LLS12"
           },
           "etkilesim": "gorev_galeri_3a",
-          "ipucu": "Fırın Köşesi'nin mahzeninden çalınan tabloyu geri al."
+          "ipucu": "Parseller Camii'nin dibindeki eski fırının mahzeninden çalınan tabloyu geri al."
         },
         {
           "hedef": {
@@ -13299,7 +13299,7 @@
             "yer": "LLS12"
           },
           "etkilesim": "gorev_mafya_1b",
-          "ipucu": "Fırın Köşesi'ndeki Hamdi'den haracı al."
+          "ipucu": "Parseller Camii'nin dibindeki fırıncı Hamdi'den haracı al."
         },
         {
           "hedef": {

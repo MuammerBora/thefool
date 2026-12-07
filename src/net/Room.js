@@ -28,7 +28,7 @@ export class Room {
   }
 
   // Oda kur. Dönen: { code, meta, token } — token sahibin koltuk anahtarı (tarayıcıda saklanır)
-  static async create(store, { clientId, name, gender, modeId, count }, rng = Math.random) {
+  static async create(store, { clientId, name, gender, look = null, modeId, count }, rng = Math.random) {
     const mode = GameConfig.modes[modeId];
     if (!mode || mode.players < 2) throw new Error('Çevrimiçi oda yalnız Çift ya da Çok kişi olur.');
     const max = mode.maxPlayers ?? mode.players;
@@ -38,7 +38,7 @@ export class Room {
       const code = Room.newCode(rng);
       const meta = {
         kod: code, mod: modeId, durum: RoomStatus.LOBBY, sahip: clientId, kurulus: now(),
-        koltuklar: Array.from({ length: seats }, (_, i) => (i === 0 ? { ad: name, cinsiyet: gender, istemci: clientId, anahtar: token } : null)),
+        koltuklar: Array.from({ length: seats }, (_, i) => (i === 0 ? { ad: name, cinsiyet: gender, gorunum: look, istemci: clientId, anahtar: token } : null)),
         istekler: {}
       };
       const r = await store.transact(Room.path(code, 'meta'), (old) => (old ? undefined : meta));
@@ -49,7 +49,7 @@ export class Room {
 
   // Katılma isteği. seat: (oyun başladıysa) geri istenen koltuk. Aynı tarayıcıdan anahtarla gelen kendiliğinden oturur.
   // Dönen: { durum: 'oturdu' | 'bekliyor' | 'dolu' | 'yok', seat? }
-  static async request(store, code, { clientId, name, gender, token = null, seat = null }) {
+  static async request(store, code, { clientId, name, gender, look = null, token = null, seat = null }) {
     let outcome = { durum: 'yok' };
     // Anahtarla dönüş yalnız koltuğun bağlantısı kopmuşsa: aynı tarayıcının başka bir sekmesi bağlı koltuğu alamaz
     const presence = token ? (await store.read(Room.path(code, 'nabiz'))) ?? {} : {};
@@ -67,7 +67,7 @@ export class Room {
       const empty = meta.koltuklar.findIndex((s) => !s);
       if (meta.durum === RoomStatus.LOBBY && empty < 0) { outcome = { durum: 'dolu' }; return undefined; }
       if (!name) { outcome = { durum: 'yeni' }; return undefined; } // anahtar tutmadı, adı yok: önce adını yazsın
-      meta.istekler[clientId] = { ad: name, cinsiyet: gender, koltuk: seat, zaman: now() };
+      meta.istekler[clientId] = { ad: name, cinsiyet: gender, gorunum: look, koltuk: seat, zaman: now() };
       outcome = { durum: 'bekliyor' };
       return meta;
     });
@@ -85,7 +85,7 @@ export class Room {
       if (meta.durum === RoomStatus.LOBBY) {
         seat = meta.koltuklar.findIndex((s) => !s);
         if (seat < 0) { error = 'Oda dolu.'; return undefined; }
-        meta.koltuklar[seat] = { ad: req.ad, cinsiyet: req.cinsiyet, istemci: clientId, anahtar: Room.newToken() };
+        meta.koltuklar[seat] = { ad: req.ad, cinsiyet: req.cinsiyet, gorunum: req.gorunum ?? null, istemci: clientId, anahtar: Room.newToken() };
       } else {
         seat = req.koltuk;
         const s = meta.koltuklar[seat];
@@ -170,6 +170,6 @@ export class Room {
 
   // Koltuklardan GameSetup'a gidecek yolcu listesi
   static players(meta) {
-    return meta.koltuklar.map((s) => ({ name: s.ad, gender: s.cinsiyet }));
+    return meta.koltuklar.map((s) => ({ name: s.ad, gender: s.cinsiyet, look: s.gorunum ?? null }));
   }
 }

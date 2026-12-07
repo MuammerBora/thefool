@@ -35,7 +35,7 @@ export class SplashScreen extends Screen {
   #continue() {
     if (this.#done) return; // iki kez tetiklenmesin
     this.#done = true;
-    const wantsPhoto = this.context.settings.get('showSplashPhoto');
-    this.context.router.show(wantsPhoto ? 'photo' : 'menu');
+    // (FAZ 12, kullanıcı) tam ekran fotoğraf ekranı kalktı: kapak yalnız ana menünün arka planı
+    this.context.router.show('menu');
   }
 }

@@ -31,6 +31,8 @@ const COLORS = Object.freeze({
 
 // Sabit sözde rastgele: süs nesneleri her açılışta aynı yerde dursun
 // Yerleşim büyüklükleri: kaç halka blok, zemin yarıçapı (dünya birimi)
+// (FAZ 12) Parseller Camii'nin kavşağa (LLS12) göre yeri ve evsiz arsası (dünya birimi)
+const MOSQUE = Object.freeze({ dx: 20, dy: 96, scale: 0.6, clearX: 42, clearUp: 48, clearDown: 10 });
 const SETTLEMENT = Object.freeze({
   village: { houses: 9, spread: 34, ground: 62 },
   town: { houses: 16, spread: 50, ground: 88 },
@@ -1812,6 +1814,10 @@ export class MapRenderer {
       .filter((p) => p.x > box.x0 - 40 && p.x < box.x1 + 40 && p.y > box.y0 - 40 && p.y < box.y1 + 40);
     const centers = this.#graph.allNodeIds().map((id) => ({ node: this.#graph.getNode(id), p: this.#layout.pointOf(id) }))
       .filter(({ node }) => SETTLEMENT[node.kind]).map(({ node, p }) => ({ p, r: (SETTLEMENT[node.kind].spread ?? 40) + 18 }));
+    // (FAZ 12, kullanıcı) Parseller Camii: kavşağın (LLS12) altında tek minareli cami; o arsaya ev konmaz
+    const mp = this.#graph.getNode('LLS12') ? this.#layout.pointOf('LLS12') : null;
+    const mosque = mp ? { x: mp.x + MOSQUE.dx, y: mp.y + MOSQUE.dy } : null;
+    const onMosque = (p) => mosque && Math.abs(p.x - mosque.x) < MOSQUE.clearX && p.y > mosque.y - MOSQUE.clearUp && p.y < mosque.y + MOSQUE.clearDown;
     const houses = [];
     const step = 26;
     let k = 0;
@@ -1821,6 +1827,7 @@ export class MapRenderer {
         const jx = (noise(k, 11) - 0.5) * 10, jy = (noise(k, 12) - 0.5) * 8;
         const p = { x: x + jx + ((y / step) % 2 ? step / 2 : 0), y: y + jy };
         if (!inside(p)) continue;
+        if (onMosque(p)) continue;
         if (centers.some((cc) => Math.hypot(cc.p.x - p.x, cc.p.y - p.y) < cc.r)) continue;
         let near = Infinity;
         for (const q of roadPts) { const d = Math.abs(q.x - p.x) + Math.abs(q.y - p.y); if (d < near) near = d; if (near < 24) break; }
@@ -1831,7 +1838,7 @@ export class MapRenderer {
         houses.push({ x: p.x, y: p.y, tree: r < 0.17, f: near < 46 ? 1.15 + 0.3 * noise(k, 3) : 0.8 + 0.25 * noise(k, 4), k });
       }
     }
-    const plan = { hull, houses };
+    const plan = { hull, houses, mosque: mosque && inside(mosque) ? mosque : null };
     this.#cityCache.set(key, plan);
     return plan;
   }
@@ -1876,6 +1883,34 @@ export class MapRenderer {
       ctx.fillStyle = '#3b2a1e'; ctx.fillRect(Math.round(c.x - 0.75 * s), y + hh - 2.5 * s, Math.ceil(1.5 * s), Math.ceil(2.5 * s));
       if (h.f > 1.1) { ctx.fillStyle = '#f0d890'; ctx.fillRect(x + s, y + s, Math.ceil(1.5 * s), Math.ceil(1.5 * s)); }
     }
+    if (plan.mosque) this.#drawMosque(ctx, S(plan.mosque), s * MOSQUE.scale);
+  }
+
+  // (FAZ 12, kullanıcı) Parseller Camii: avlu duvarı, kubbeli harim, tek minare (şerefe, kurşun külah, alem)
+  #drawMosque(ctx, c, s) {
+    const box = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(Math.round(c.x + x * s), Math.round(c.y + y * s), Math.ceil(w * s), Math.ceil(h * s)); };
+    const stone = '#e6dcc6', stoneD = '#c9bca0', stoneDD = '#a89a7e', lead = '#7d8a96', leadL = '#a3b0bc', gold = '#e8c860';
+    box(-24, -1, 50, 4, 'rgba(0,0,0,0.35)');                                             // gölge
+    box(-23, -6, 46, 6, '#8e8270'); box(-23, -6, 46, 1, '#b0a48c');                       // avlu duvarı
+    for (let i = -21; i < 22; i += 6) box(i, -5, 3, 3, '#4a3a2a');                        // duvar pencereleri
+    box(-3, -5, 6, 5, '#3b2a1e'); box(-4, -7, 8, 2, stoneDD);                              // avlu kapısı
+    box(-17, -15, 30, 10, stone); box(-17, -15, 30, 1, '#f4ecd8'); box(9, -15, 4, 10, stoneD); // harim
+    for (const x of [-14, -9, -4, 1, 6]) { box(x, -12, 2, 4, '#3a4a5a'); box(x, -13, 2, 1, stoneDD); } // pencereler
+    box(-18, -17, 32, 2, stoneDD);                                                         // saçak
+    box(-15, -20, 7, 3, lead); box(5, -20, 7, 3, lead);                                    // yarım kubbeler
+    box(-15, -20, 7, 1, leadL); box(5, -20, 7, 1, leadL);
+    box(-9, -21, 18, 4, stoneD);                                                           // kasnak
+    for (const [w, y] of [[16, -24], [14, -26], [12, -28], [9, -29.5], [5, -30.5]]) box(-w / 2, y, w, 3, lead); // ana kubbe
+    box(-6, -27, 3, 2, leadL); box(-4, -29, 2, 1.5, leadL);
+    box(-0.5, -33.5, 1, 3, gold); box(-1.5, -35, 3, 1.5, gold);                           // alem
+    const mx = 17;                                                                          // tek minare (sağda)
+    box(mx - 0.5, -6, 5, 6, stoneDD);                                                      // kaide
+    box(mx, -36, 4, 30, stone); box(mx + 3, -36, 1, 30, stoneD);                           // gövde
+    for (let y = -33; y < -8; y += 5) box(mx + 1.5, y, 1, 2, '#3a4a5a');                   // mazgal pencereler
+    box(mx - 1.2, -38, 6.4, 2, stoneDD); box(mx - 1.2, -38.5, 6.4, 0.6, '#f4ecd8');        // şerefe
+    box(mx + 0.4, -43, 3.2, 5, stone); box(mx + 2.6, -43, 1, 5, stoneD);                   // petek
+    for (const [w, y] of [[4, -45], [3, -47], [2, -49], [1, -51]]) box(mx + 2 - w / 2, y, w, 2, lead); // külah
+    box(mx + 1.6, -53.5, 0.8, 2.5, gold); box(mx + 1, -54.5, 2, 1, gold);                  // alem
   }
 
   // ---- Göl ve orman (Harita 2.5): kullanıcının çizdiği alanlar; ileride daha iyi piksellenecek ----
@@ -1973,7 +2008,7 @@ export class MapRenderer {
 
   #carriageLoop() {
     if (this.#carriageRoute !== null) return this.#carriageRoute;
-    // Şehrin çevre sokakları: Değirmen → Fırın Köşesi → Çarşı → Ahırkapı → Ormankapı → Kuyubaşı → Değirmen
+    // Şehrin çevre sokakları: Değirmen → Parseller Camii → Çarşı → Ahırkapı → Ormankapı → Kuyubaşı → Değirmen
     const legs = [['LLS', 'LL20'], ['LLSF', 'LLS12'], ['SSR', 'SS20'], ['SRS', 'SR20'], ['LSKO', 'SSS20'], ['LSK', 'LSK8']];
     const pts = [];
     for (const [code, from] of legs) {

@@ -703,9 +703,9 @@
       "kind": "crossroad",
       "scale": "Şehir kavşağı",
       "sehir": "Mibo",
-      "name": "Fırın Köşesi",
-      "theme": "Sabahları ekmek kokan köşe, taş fırın",
-      "visual": "Sabahları ekmek kokan köşe, taş fırın",
+      "name": "Parseller Camii",
+      "theme": "Tek minareli mahalle camisi; dibinde sabahları ekmek kokan eski taş fırın",
+      "visual": "Tek minareli mahalle camisi; dibinde sabahları ekmek kokan eski taş fırın",
       "merchant": null,
       "pos": {
         "x": 269,

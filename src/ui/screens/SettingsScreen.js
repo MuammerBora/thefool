@@ -42,10 +42,6 @@ export class SettingsScreen extends Screen {
         ['dusuk', this.t('ayarlar.grafik_dusuk')],
         ['oto', this.t('ayarlar.grafik_oto')],
         ['yuksek', this.t('ayarlar.grafik_yuksek')]
-      ]),
-      this.#choiceRow('showSplashPhoto', this.t('ayarlar.foto'), [
-        [true, this.t('genel.acik')],
-        [false, this.t('genel.kapali')]
       ])
     );
   }

@@ -1,6 +1,6 @@
 // BUDALA — Çevrimiçi oda ekranı (FAZ 10, 2. adım)
 // Oda kur (Çift ya da Çok kişi 2–4) → davet bağlantısı → gelen istekleri onayla → herkes oturunca Başlat.
-// Bağlantıyla gelen: adını yazar, Kız/Erkek seçer, istek gönderir; onaylanınca bekler, oyun başlayınca açılır.
+// Bağlantıyla gelen: adını yazar, Kız/Erkek ve görünümünü seçer, istek gönderir; onaylanınca bekler, oyun başlayınca açılır.
 // Oyun sürerken gelen (başka cihazdan dönen): bağlantısı kopmuş koltuğunu ister, sahip onaylar.
 // Depo context.getNetStore()'dan gelir: data/firebase.json doluysa Firebase, değilse aynı tarayıcının sekmeleri (LocalRoomStore).
 
@@ -10,6 +10,7 @@ import { GameConfig } from '../../core/GameConfig.js';
 import { GameSetup } from '../../core/GameSetup.js';
 import { GameState } from '../../core/state/GameState.js';
 import { Gender, spriteCanvas } from '../../render/CharacterSprites.js';
+import { lookEditor } from '../components/LookEditor.js';
 import { Room, RoomStatus } from '../../net/Room.js';
 import { NetSession } from '../../net/NetSession.js';
 
@@ -111,31 +112,36 @@ export class OnlineScreen extends Screen {
     input.value = this.#draft.name;
     input.addEventListener('input', () => { this.#draft.name = input.value; });
     label.append(input);
+    // (FAZ 12, kullanıcı) çevrimiçide de görünüm seçilir: saç, başlık, kıyafet, renk, aksesuar
+    const editor = lookEditor(this.t.bind(this), this.#draft, GameConfig.players.colors[0]);
     const choices = el('div', 'gender-choices');
     for (const [gender, text] of [[Gender.FEMALE, this.t('kurulum.kiz')], [Gender.MALE, this.t('kurulum.erkek')]]) {
       const b = el('button', `gender-btn${this.#draft.gender === gender ? ' selected' : ''}`);
       b.append(spriteCanvas(gender, GameConfig.players.colors[0], 4), el('span', null, text));
       b.addEventListener('click', () => {
-        this.#draft.gender = gender;
+        editor.setGender(gender);
         choices.querySelectorAll('.gender-btn').forEach((x) => x.classList.remove('selected'));
         b.classList.add('selected');
       });
       choices.append(b);
     }
-    box.append(label, choices);
+    box.append(label, choices, editor.element);
     return box;
   }
 
   #profile() {
     if (!this.#draft.gender) throw new Error(this.t('kurulum.secim_eksik'));
     const name = this.#draft.name.trim() || this.t('cevrimici.adsiz');
-    return { name, gender: this.#draft.gender };
+    // Renk seçilmediyse koltuğun kendi rengi kullanılsın (iki yolcu aynı renge düşmesin)
+    const look = this.#draft.look ? { ...this.#draft.look } : null;
+    if (look && !this.#draft.colorPicked) delete look.renk;
+    return { name, gender: this.#draft.gender, look };
   }
 
   async #create() {
     try {
-      const { name, gender } = this.#profile();
-      const { code, token } = await Room.create(this.#store, { clientId: this.#clientId, name, gender, modeId: this.#draft.modeId, count: this.#draft.count });
+      const { name, gender, look } = this.#profile();
+      const { code, token } = await Room.create(this.#store, { clientId: this.#clientId, name, gender, look, modeId: this.#draft.modeId, count: this.#draft.count });
       NetSession.saveToken(code, 0, token);
       history.replaceState(null, '', `?oda=${code}`);
       this.#open(code);
@@ -266,7 +272,7 @@ export class OnlineScreen extends Screen {
   async #request(seat) {
     const meta = this.#session.meta;
     try {
-      const profile = seat === null ? this.#profile() : { name: meta.koltuklar[seat].ad, gender: meta.koltuklar[seat].cinsiyet };
+      const profile = seat === null ? this.#profile() : { name: meta.koltuklar[seat].ad, gender: meta.koltuklar[seat].cinsiyet, look: meta.koltuklar[seat].gorunum ?? null };
       const r = await Room.request(this.#store, meta.kod, { clientId: this.#clientId, ...profile, seat });
       if (r.durum === 'dolu') this.#flash(this.t('cevrimici.dolu'));
       else this.#requested = true;
