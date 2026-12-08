@@ -621,3 +621,12 @@ button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
 .shop-greet { margin: 4px 0 6px; font-style: italic; color: #e8d8b0; font-size: 14px; }
 .shop-greet.neg { color: #e0a090; }
 .small-choice { font-size: 13px; padding: 3px 10px; margin-top: 4px; }
+/* FAZ 11.9.2: eşle mini oyun */
+.minigame-card { width: min(460px, 94vw); }
+.minigame-log { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; font-size: 14px; min-height: 60px; }
+.minigame-log p { margin: 0; }
+.minigame-log p:last-child { color: #f0d070; }
+.action-buttons.wrap { flex-wrap: wrap; }
+.location-card .action-buttons.wrap { display: flex; gap: 8px; }
+.location-card .action-buttons.wrap .card-option { flex: 1 1 100px; grid-template-columns: 1fr; text-align: center; }
+.duel-text { white-space: pre-line; }

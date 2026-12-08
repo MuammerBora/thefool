@@ -18,6 +18,7 @@ import { GameConfig } from '../core/GameConfig.js';
 import { CardEffectApplier } from './CardEffectApplier.js';
 import { MovementEngine } from './MovementEngine.js';
 import { Duel } from './Duel.js';
+import { MiniGames } from './MiniGames.js';
 import { itemBonus, spendFor } from './CardRequirements.js';
 
 export const LocationStage = Object.freeze({ CHOOSE: 'secim', RESULT: 'sonuc' });
@@ -235,6 +236,8 @@ export class LocationEvents {
     if (kosul.bayrak && !story.flags[kosul.bayrak]) return false;
     if (kosul.bayrakYok && story.flags[kosul.bayrakYok]) return false;
     if (kosul.bayrakHicbiri && kosul.bayrakHicbiri.some((b) => story.flags[b])) return false; // hiçbiri yoksa (ör. evcil hayvanı yok)
+    if (kosul.bayrakBiri && !kosul.bayrakBiri.some((b) => story.flags[b])) return false;    // (FAZ 11.9.2) en az biri varsa
+    if (kosul.gorevDegil && Quests.all(player)[kosul.gorevDegil]) return false;                // görev hiç başlamadıysa
     if (kosul.bayraklar && !kosul.bayraklar.every((b) => story.flags[b])) return false;      // hepsi varsa
     if (kosul.bayraklarDegil && kosul.bayraklarDegil.every((b) => story.flags[b])) return false; // hepsi birden değilse
     if (kosul.esya && !party.some((p) => p.bundle.hasItem(kosul.esya))) return false;      // bohçada (çiftte ikisinden birinde) şu eşya varsa
@@ -263,6 +266,7 @@ export class LocationEvents {
     const visit = state.locationVisit;
     if (!visit) return [];
     if (visit.duel && !visit.duel.bitti) return DUEL_OPTIONS.map((o) => ({ ...o, kilit: null, duello: true }));
+    if (visit.game && !visit.game.bitti) return MiniGames.options(visit.game).map((o) => ({ ...o, kilit: null, oyunHamle: true }));
     const player = state.players[visit.playerIndex];
     const story = LocationEvents.story(player);
     const inter = this.interaction(visit.interactionId);
@@ -304,6 +308,7 @@ export class LocationEvents {
     const visit = state.locationVisit;
     if (!visit || visit.stage !== LocationStage.CHOOSE) throw new Error('Seçim yapılacak mekân yok.');
     if (visit.duel && !visit.duel.bitti) return this.#duelRound(state, visit, optionId, applier);
+    if (visit.game && !visit.game.bitti) return this.#gameRound(state, visit, optionId, applier);
     let option = this.options(state).find((o) => o.id === optionId);
     if (!option) throw new Error(`Geçersiz seçenek: ${optionId}`);
     if (option.kilit) throw new Error('Bu seçenek kilitli.');
@@ -369,6 +374,11 @@ export class LocationEvents {
     visit.result = { optionId: option.id, label: option.etiket, soz: Boolean(option.soz), text: option.metin, changes, choices,
       devam: (Boolean(option.devam) || Boolean(next)) && !moved, sonraki: next, moved, emanet: option.emanet ?? null, sinav: test,
       son: option.son ?? null };
+    if (option.oyun) { // (FAZ 11.9.2) mini oyun başlar: sonuçtan sonra hamleler sorulur
+      visit.game = MiniGames.start(option.oyun);
+      visit.result.devam = true;
+      visit.result.sonraki = null;
+    }
     if (option.duello) { // (FAZ 11.5) mini düello başlar: sonuçtan sonra üç el sorulur
       visit.duel = Duel.start(option.duello);
       visit.result.devam = true;
@@ -405,6 +415,29 @@ export class LocationEvents {
       devam: true, sonraki: null, moved: null, emanet: null, sinav: null, son: null,
       duello: { el: r.el, biz: d.biz, onlar: d.onlar, bitti: r.bitti, sonuc: r.sonuc, rakip: d.rakip } };
     state.addLog('duello', { etkilesim: visit.interactionId, el: r.el, sonuc: r.sonuc });
+    return visit.result;
+  }
+
+  // (FAZ 11.9.2) Mini oyunun bir hamlesi. Bitince: oynandı bayrağı (ör. Ozan'la üç oyun), kazanana küçük keyif.
+  #gameRound(state, visit, optionId, applier) {
+    const player = state.players[visit.playerIndex];
+    const story = LocationEvents.story(player);
+    const g = visit.game;
+    const label = MiniGames.options(g).find((o) => o.id === optionId)?.etiket ?? optionId;
+    const r = MiniGames.play(g, optionId, this.#rng);
+    let text = r.metin;
+    let changes = [], choices = [];
+    if (r.bitti) {
+      text += `\n${MiniGames.ending(g)}`;
+      if (g.bayrak) story.flags[g.bayrak] = true;
+      const reward = r.sonuc === 'kazan' ? GameConfig.miniGames.winReward : [];
+      ({ changes, choices } = applier.applyResult({ metin: '', etkiler: reward }, player, { deckId: 'mekan', cardId: visit.interactionId }));
+      story.oyunSayisi = (story.oyunSayisi ?? 0) + 1;
+    }
+    visit.stage = LocationStage.RESULT;
+    visit.result = { optionId, label, soz: false, text, changes, choices, devam: true, sonraki: null, moved: null, emanet: null, sinav: null, son: null,
+      oyun: { tur: g.tur, biz: g.biz, onlar: g.onlar, rakip: g.rakip, bitti: r.bitti, sonuc: r.sonuc, el: g.el } };
+    state.addLog('mini_oyun', { etkilesim: visit.interactionId, tur: g.tur, sonuc: r.sonuc });
     return visit.result;
   }
 

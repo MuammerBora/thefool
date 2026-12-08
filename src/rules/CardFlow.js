@@ -198,7 +198,8 @@ export class CardFlow {
         teklif: MerchantTrade.describe(verir, result.takas.alir ?? []),
         indirim: discount > 0,
         kilit: horseBuy && player.horse ? { sebep: 'at_var' } : eksik.length ? { sebep: 'bedel', eksik } : null,
-        calinabilir: this.#merchant.canSteal(player) && (result.takas.alir ?? []).length > 0,
+        // (FAZ 11.9.2, kullanıcı) Atın varken at çalınamaz da (yalnız satın alma değil)
+        calinabilir: this.#merchant.canSteal(player) && (result.takas.alir ?? []).length > 0 && !(horseBuy && player.horse),
         _surcharge: surcharge
       };
     });

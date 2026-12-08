@@ -2,6 +2,7 @@
 // Kart penceresine benzer ama kart destesinden değil, data/locations.json'dan gelir.
 // Seçenekler A, B, C... tuşlarıyla; sonuç ekranında Enter devam eder.
 
+import { MiniGames } from '../../rules/MiniGames.js';
 import { el } from '../dom.js';
 import { portraitCanvas } from '../../render/Portraits.js';
 
@@ -57,6 +58,11 @@ export class LocationPanel {
         typed = said.typed;
         box.append(...said.nodes);
       }
+      if (visit.game && !visit.game.bitti) { // (FAZ 11.9.2) mini oyun: skor
+        const g = visit.game;
+        box.append(el('p', 'card-choice duel-score', this.#t(`minioyun.skor_${g.tur}`, { rakip: g.rakip, biz: g.biz, onlar: g.onlar, el: g.el + 1 })));
+        if (!g.el && !g.biz && !g.onlar) box.append(el('p', 'small muted', this.#t(`minioyun.kural_${g.tur}`)));
+      }
       if (visit.duel && !visit.duel.bitti) { // (FAZ 11.5) düello: skor ve sıradaki el
         box.append(el('p', 'card-choice duel-score', this.#t('duello.skor', { rakip: visit.duel.rakip, el: visit.duel.el + 1, eller: visit.duel.eller, biz: visit.duel.biz, onlar: visit.duel.onlar })));
         if (!visit.duel.el) box.append(el('p', 'small muted', this.#t('duello.kural')));
@@ -85,7 +91,7 @@ export class LocationPanel {
       else box.append(el('p', 'card-choice', `» ${r.label}`));
       if (r.sinav) box.append(el('p', `card-choice ${r.sinav.basari ? 'pos' : 'neg'}`, this.#t(r.sinav.basari ? 'mekan.sinav_kazandin' : 'mekan.sinav_kaybettin', r.sinav)));
       if (r.text) {
-        const said = speaker && !r.duello ? this.#say(speaker, r.text, pid) : this.#plain(el('p', `card-text dialog${r.duello ? ' duel-text' : ''}`, r.text), r.text);
+        const said = speaker && !r.duello && !r.oyun ? this.#say(speaker, r.text, pid) : this.#plain(el('p', `card-text dialog${r.duello || r.oyun ? ' duel-text' : ''}`, r.text), r.text);
         typed = said.typed;
         box.append(...said.nodes);
       }
@@ -110,6 +116,21 @@ export class LocationPanel {
         after.append(q);
       });
       if (r.choices?.length) { box.append(after); this.#root.replaceChildren(box); return this.#startTyping(visit, typed, pid, after); }
+      // (FAZ 11.9.2) Mini oyun sürüyor: sonraki hamleler hemen burada (ara "devam" yok)
+      if (r.oyun && !r.oyun.bitti && visit.game && !visit.game.bitti) {
+        const g = visit.game;
+        after.append(el('p', 'card-choice duel-score', this.#t(`minioyun.skor_${g.tur}`, { rakip: g.rakip, biz: g.biz, onlar: g.onlar, el: g.el + 1 })));
+        const moves = el('div', 'action-buttons wrap');
+        for (const m of MiniGames.options(g)) {
+          const b = el('button', 'card-option', m.etiket);
+          b.addEventListener('click', () => { this.#flow.finishLocation(state); this.#choose(state, m.id); });
+          moves.append(b);
+        }
+        after.append(moves);
+        box.append(after);
+        this.#root.replaceChildren(box);
+        return this.#startTyping(visit, typed, pid, after);
+      }
       const next = el('button', 'card-continue', r.devam ? this.#t(speaker || r.sonraki ? 'mekan.konus_devam' : 'mekan.devam') : this.#t('mekan.kapat'));
       next.addEventListener('click', () => this.#finish(state));
       after.append(next);

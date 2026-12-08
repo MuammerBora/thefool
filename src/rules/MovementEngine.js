@@ -293,7 +293,9 @@ export class MovementEngine {
       }
     }
     // Şehir sokağından mahalleye geçerken kapı yok: İtibar şehre dışarıdan girerken bakılır (Harita 2.3, VARSAYILAN)
-    const kind = this.#graph.getNode(toward)?.kind;
+    // (FAZ 11.9.2) Şehrin kenar kavşağına (ör. Parseller Camii) dışarıdan gelen yol da şehir kapısıdır
+    const target = this.#graph.getNode(toward);
+    const kind = target?.sehir && !road.street ? 'bigtown' : target?.kind;
     // Kasaba Mührü taşıyan Mibo'ya İtibar sorulmadan girer (görev ödülü)
     const sealed = kind === 'bigtown' && party.every((m) => m.bundle.hasItem('muhur'));
     const need = road.street || sealed ? 0 : cfg.entryReputation[kind];

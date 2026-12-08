@@ -138,7 +138,8 @@ export class ShopPanel {
         actions.append(buy);
         if (AlignmentPerks.canSteal(player) && player.notoriety < 3) {
           const steal = el('button', 'choice danger', this.#t('dukkan.cal'));
-          steal.disabled = Boolean(problem) || noRoom;
+          steal.disabled = Boolean(problem) || noRoom || hasHorse; // (FAZ 11.9.2) atın varken at çalınmaz
+          if (hasHorse) steal.title = this.#t('dukkan.at_var');
           steal.title = this.#t('ticaret.cal_not');
           steal.addEventListener('click', () => this.#act(state, () => {
             const r = this.#flow.shopBuy(state, player.index, offer.key, { steal: true });

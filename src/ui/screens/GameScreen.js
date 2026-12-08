@@ -3,6 +3,7 @@
 // Tur: Boşluk = zar at → figür yürür (kavşakta 1-9 ile yön) → durulan kutunun kartı → kart zarı destesi → Enter = turu bitir.
 // M = genel bakış, C = ortala, Esc = bilgi kartını kapat / ana menüye dönmek ister misin sorusu. Her adım otomatik kaydedilir.
 
+import { MiniGamePanel } from '../components/MiniGamePanel.js';
 import { QuestCompass } from '../../rules/QuestCompass.js';
 import { Screen } from '../Screen.js';
 import { el } from '../dom.js';
@@ -67,6 +68,7 @@ export class GameScreen extends Screen {
   #toastTimer = null;
   #infoIndex = null; // bilgi kartı açık olan yolcu
   #topObserver = null;
+  #miniGame = null;
   #lastStats = null;  // uçan sayılar için son görülen değerler
   #lastPerks = null;  // yönelim eşiklerinden açık olanlar
   #bagOpen = false;   // bilgi kartında bohça kareleri açık mı
@@ -167,6 +169,8 @@ export class GameScreen extends Screen {
       this.#smallButton(this.t('ses.dugme'), () => this.#toggleSound()),
       this.#ui.shopBtn,
       this.#smallButton(this.t('bohca.ac'), () => this.#toggleBundle()),
+      // (FAZ 11.9.2, kullanıcı) Eşinle mini oyun: çift/çok kişide aynı cihazda (çevrimiçide şimdilik yok)
+      ...(this.#state.players.length > 1 && !this.#net ? [this.#smallButton(this.t('minioyun.dugme'), () => this.#miniGame.show(this.#state, this.context.graph))] : []),
       this.#smallButton(this.t('defter.ac'), () => this.#toggleJournal()),
       this.#ui.overviewBtn,
       this.#smallButton(this.t('harita.ortala'), () => this.#map.recenter()),
@@ -318,10 +322,12 @@ export class GameScreen extends Screen {
     this.#ui.soundLayer.hidden = true;
     this.#ui.endLayer = el('div', 'card-overlay bundle-overlay');
     this.#ui.endLayer.hidden = true;
+    this.#ui.miniLayer = el('div', 'card-overlay bundle-overlay');
+    this.#miniGame = new MiniGamePanel(this.#ui.miniLayer, (k, v) => this.t(k, v), { audio: this.context.audio });
     this.#ui.endLayer.addEventListener('click', (e) => { if (e.target === this.#ui.endLayer) this.#toggleEndJourney(); });
     this.#ui.devLayer = el('div', 'dev-panel');
     this.#ui.devLayer.hidden = true;
-    wrap.append(mapLayer, top, action, this.#ui.prompt, this.#ui.players, this.#ui.toast, this.#ui.cardLayer, this.#ui.locLayer, this.#ui.infoLayer, this.#ui.bundleLayer, this.#ui.journalLayer, this.#ui.shopLayer, this.#ui.confirmLayer, this.#ui.soundLayer, this.#ui.endLayer, this.#ui.devLayer);
+    wrap.append(mapLayer, top, action, this.#ui.prompt, this.#ui.players, this.#ui.toast, this.#ui.cardLayer, this.#ui.locLayer, this.#ui.infoLayer, this.#ui.bundleLayer, this.#ui.journalLayer, this.#ui.shopLayer, this.#ui.confirmLayer, this.#ui.soundLayer, this.#ui.endLayer, this.#ui.miniLayer, this.#ui.devLayer);
     // (FAZ 11.9.1) Solda Oyun Radyosu
     const radio = radioWidget((k, v) => this.t(k, v), this.context.audio, { compact: true });
     radio.classList.add('hud', 'game-radio');

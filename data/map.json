@@ -1,6 +1,6 @@
 {
   "meta": {
-    "surum": "2.7 (2026-12-06: Gizli Göl → Bozkurt Ormanı (bitiş değil), düz çayır, yeni orman alanları, düzgün kıyı)",
+    "surum": "2.8 (2026-12-08: Ambarlı, Harman Yeri, Bostanlar; Mibo güneyi tarım yeri)",
     "kaynak": "BudalaGaming_1.rtf, BUDALA_drawio__1_.png, sohbet kararları",
     "koordinat_uzayi": {
       "genislik": 1650,
@@ -187,7 +187,7 @@
         "LL",
         "LLL",
         "LLS",
-        "SLL",
+        "SLLH",
         "LSK",
         "SMD"
       ],
@@ -210,7 +210,7 @@
         "y": 1035
       },
       "roads": [
-        "SS",
+        "SSB",
         "LLSF",
         "SSS",
         "SSR",
@@ -714,7 +714,68 @@
       "roads": [
         "LLS",
         "LLSF",
-        "SMF"
+        "SMF",
+        "AMB"
+      ]
+    },
+    "HARMAN": {
+      "aliases": [],
+      "layer": 4,
+      "region": "L",
+      "kind": "crossroad",
+      "scale": "Kavşak",
+      "name": "Harman Yeri",
+      "theme": "Döven sürülen harman, saman yığınları",
+      "visual": "Döven sürülen harman, saman yığınları",
+      "merchant": null,
+      "pos": {
+        "x": 181,
+        "y": 1207
+      },
+      "roads": [
+        "SLL",
+        "SLLH",
+        "AMH"
+      ]
+    },
+    "BOSTAN": {
+      "aliases": [],
+      "layer": 4,
+      "region": "S",
+      "kind": "crossroad",
+      "scale": "Kavşak",
+      "name": "Bostanlar",
+      "theme": "Sebze bostanları, korkuluk, kuyu çıkrığı",
+      "visual": "Sebze bostanları, korkuluk, kuyu çıkrığı",
+      "merchant": null,
+      "pos": {
+        "x": 399,
+        "y": 1229
+      },
+      "roads": [
+        "SS",
+        "SSB",
+        "AMS"
+      ]
+    },
+    "AMBAR": {
+      "aliases": [],
+      "layer": 4,
+      "region": "S",
+      "kind": "crossroad",
+      "scale": "Kavşak",
+      "name": "Ambarlı",
+      "theme": "Kırmızı çiftlik ambarı, yolların birleştiği tarım yeri",
+      "visual": "Kırmızı ambar, saman balyaları, çit",
+      "merchant": null,
+      "pos": {
+        "x": 255,
+        "y": 1127
+      },
+      "roads": [
+        "AMB",
+        "AMH",
+        "AMS"
       ]
     }
   },
@@ -1273,8 +1334,8 @@
     },
     "SS": {
       "code": "SS",
-      "to": "SS20",
-      "steps": 20,
+      "to": "BOSTAN",
+      "steps": 11,
       "kind": "road",
       "region": "S",
       "biome": {
@@ -1341,52 +1402,7 @@
         },
         {
           "n": 11,
-          "id": "SS11",
-          "type": "sans"
-        },
-        {
-          "n": 12,
-          "id": "SS12",
-          "type": "plain"
-        },
-        {
-          "n": 13,
-          "id": "SS13",
-          "type": "sans"
-        },
-        {
-          "n": 14,
-          "id": "SS14",
-          "type": "tuccar"
-        },
-        {
-          "n": 15,
-          "id": "SS15",
-          "type": "plain"
-        },
-        {
-          "n": 16,
-          "id": "SS16",
-          "type": "plain"
-        },
-        {
-          "n": 17,
-          "id": "SS17",
-          "type": "yonelim"
-        },
-        {
-          "n": 18,
-          "id": "SS18",
-          "type": "tuccar"
-        },
-        {
-          "n": 19,
-          "id": "SS19",
-          "type": "sans"
-        },
-        {
-          "n": 20,
-          "id": "SS20",
+          "id": "BOSTAN",
           "type": "node"
         }
       ],
@@ -4122,8 +4138,8 @@
     },
     "SLL": {
       "code": "SLL",
-      "to": "LL20",
-      "steps": 8,
+      "to": "HARMAN",
+      "steps": 4,
       "kind": "road",
       "region": "L",
       "biome": {
@@ -4156,27 +4172,7 @@
         },
         {
           "n": 4,
-          "id": "SLL4",
-          "type": "sans"
-        },
-        {
-          "n": 5,
-          "id": "SLL5",
-          "type": "plain"
-        },
-        {
-          "n": 6,
-          "id": "SLL6",
-          "type": "sans"
-        },
-        {
-          "n": 7,
-          "id": "SLL7",
-          "type": "yonelim"
-        },
-        {
-          "n": 8,
-          "id": "SLL8",
+          "id": "HARMAN",
           "type": "node"
         }
       ],
@@ -5180,6 +5176,282 @@
         }
       ],
       "from": "MEYDAN"
+    },
+    "SLLH": {
+      "code": "SLLH",
+      "to": "LL20",
+      "steps": 4,
+      "kind": "road",
+      "region": "L",
+      "biome": {
+        "tur": "yol",
+        "look": "Terk edilmiş köyden dere boyuna, değirmene (L1)",
+        "mix": {
+          "S": 40,
+          "L": 60
+        },
+        "levels": {
+          "L": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SLL5",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SLL6",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SLL7",
+          "type": "yonelim"
+        },
+        {
+          "n": 4,
+          "id": "SLL8",
+          "type": "node"
+        }
+      ],
+      "from": "HARMAN"
+    },
+    "SSB": {
+      "code": "SSB",
+      "to": "SS20",
+      "steps": 9,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "%100 seyrek orman (S2)",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "SS12",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "SS13",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "SS14",
+          "type": "tuccar"
+        },
+        {
+          "n": 4,
+          "id": "SS15",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "SS16",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "SS17",
+          "type": "yonelim"
+        },
+        {
+          "n": 7,
+          "id": "SS18",
+          "type": "tuccar"
+        },
+        {
+          "n": 8,
+          "id": "SS19",
+          "type": "sans"
+        },
+        {
+          "n": 9,
+          "id": "SS20",
+          "type": "node"
+        }
+      ],
+      "from": "BOSTAN"
+    },
+    "AMB": {
+      "code": "AMB",
+      "to": "AMBAR",
+      "steps": 6,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "Camiden aşağı, bağ bahçe arasından ambara",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "AMB1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "AMB2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "AMB3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "AMB4",
+          "type": "sans"
+        },
+        {
+          "n": 5,
+          "id": "AMB5",
+          "type": "plain"
+        },
+        {
+          "n": 6,
+          "id": "AMBAR",
+          "type": "node"
+        }
+      ],
+      "from": "LLS12"
+    },
+    "AMH": {
+      "code": "AMH",
+      "to": "HARMAN",
+      "steps": 5,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "Tarla kenarından harman yerine",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "AMH1",
+          "type": "sans"
+        },
+        {
+          "n": 2,
+          "id": "AMH2",
+          "type": "plain"
+        },
+        {
+          "n": 3,
+          "id": "AMH3",
+          "type": "sans"
+        },
+        {
+          "n": 4,
+          "id": "AMH4",
+          "type": "plain"
+        },
+        {
+          "n": 5,
+          "id": "HARMAN",
+          "type": "node"
+        }
+      ],
+      "from": "AMBAR"
+    },
+    "AMS": {
+      "code": "AMS",
+      "to": "BOSTAN",
+      "steps": 10,
+      "kind": "road",
+      "region": "S",
+      "biome": {
+        "tur": "yol",
+        "look": "Ovanın içinden bostanlara",
+        "mix": {
+          "S": 100
+        },
+        "levels": {
+          "S": 2
+        }
+      },
+      "bridges_after_tile": [],
+      "tiles": [
+        {
+          "n": 1,
+          "id": "AMS1",
+          "type": "plain"
+        },
+        {
+          "n": 2,
+          "id": "AMS2",
+          "type": "sans"
+        },
+        {
+          "n": 3,
+          "id": "AMS3",
+          "type": "plain"
+        },
+        {
+          "n": 4,
+          "id": "AMS4",
+          "type": "yonelim"
+        },
+        {
+          "n": 5,
+          "id": "AMS5",
+          "type": "sans"
+        },
+        {
+          "n": 6,
+          "id": "AMS6",
+          "type": "plain"
+        },
+        {
+          "n": 7,
+          "id": "AMS7",
+          "type": "sans"
+        },
+        {
+          "n": 8,
+          "id": "AMS8",
+          "type": "plain"
+        },
+        {
+          "n": 9,
+          "id": "AMS9",
+          "type": "sans"
+        },
+        {
+          "n": 10,
+          "id": "BOSTAN",
+          "type": "node"
+        }
+      ],
+      "from": "AMBAR"
     }
   },
   "links": [],
@@ -5207,6 +5479,18 @@
       "at": 12,
       "newCode": "LLSF",
       "node": "LLS12"
+    },
+    {
+      "code": "SLL",
+      "at": 4,
+      "newCode": "SLLH",
+      "node": "HARMAN"
+    },
+    {
+      "code": "SS",
+      "at": 11,
+      "newCode": "SSB",
+      "node": "BOSTAN"
     }
   ],
   "rerouted": [
@@ -6244,6 +6528,90 @@
         [
           1345,
           1920
+        ]
+      ]
+    },
+    {
+      "tur": "ciftlik",
+      "ad": "Ambarlı Çiftlikleri",
+      "nokta": [
+        [
+          175,
+          1045
+        ],
+        [
+          385,
+          1045
+        ],
+        [
+          392,
+          1150
+        ],
+        [
+          330,
+          1170
+        ],
+        [
+          262,
+          1150
+        ],
+        [
+          205,
+          1195
+        ],
+        [
+          160,
+          1180
+        ],
+        [
+          150,
+          1110
+        ]
+      ]
+    },
+    {
+      "tur": "cayir",
+      "ad": "Ambarlı Ovası",
+      "nokta": [
+        [
+          160,
+          1180
+        ],
+        [
+          205,
+          1195
+        ],
+        [
+          262,
+          1150
+        ],
+        [
+          330,
+          1170
+        ],
+        [
+          392,
+          1150
+        ],
+        [
+          405,
+          1260
+        ],
+        [
+          390,
+          1320
+        ],
+        [
+          250,
+          1340
+        ],
+        [
+          195,
+          1300
+        ],
+        [
+          165,
+          1240
         ]
       ]
     }

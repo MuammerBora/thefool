@@ -12,7 +12,8 @@ function noise(i, salt) {
 
 export const REGION_BASE = Object.freeze({
   deniz: '#1d4266', issiz: '#6b5b45', dag: '#3d3a35', kanyon: '#8a4e32',
-  orman: '#22462a', karaorman: '#0f1c12', ova: '#6c9a40', gecis: '#5b8645', duz: '#6a9c44', kar: '#e6eaf0'
+  orman: '#22462a', karaorman: '#0f1c12', ova: '#6c9a40', gecis: '#5b8645', duz: '#6a9c44', kar: '#e6eaf0',
+  ciftlik: '#6c9e42', cayir: '#72a448' // (FAZ 11.9.2) Ambarlı çiftlikleri ve ovası
 });
 
 const CELL = 40; // bölge ızgarası (dünya birimi)
@@ -249,6 +250,8 @@ const MOTTLE = {
   karaorman: ['rgba(6,14,8,0.6)', 'rgba(18,32,20,0.55)', 'rgba(12,24,16,0.5)'],
   ova: ['rgba(130,170,70,0.45)', 'rgba(90,140,50,0.45)', 'rgba(150,180,80,0.35)'],
   duz: ['rgba(0,0,0,0)'],
+  ciftlik: ['rgba(120,165,64,0.4)', 'rgba(90,140,50,0.35)', 'rgba(150,180,80,0.3)'],
+  cayir: ['rgba(130,180,80,0.25)', 'rgba(100,150,60,0.2)'],
   kar: ['rgba(200,210,225,0.6)', 'rgba(255,255,255,0.7)', 'rgba(180,192,210,0.45)'],
   gecis: ['rgba(110,150,70,0.45)', 'rgba(70,110,56,0.45)', 'rgba(130,140,80,0.35)']
 };
@@ -265,11 +268,14 @@ function pick(t, n, m) {
     case 'ova': return n > 0.9 ? 'cali' : n > 0.62 ? 'cicek' : n > 0.4 ? 'ot' : null;
     case 'kar': return n > 0.78 ? 'karli_cam' : n > 0.66 ? 'kar_tumsek' : null;
     case 'gecis': return n > 0.86 ? 'tepe' : n > 0.7 ? (m > 0.5 ? 'yuvarlak' : 'cam') : n > 0.45 ? 'ot' : null;
+    // (FAZ 11.9.2) Ambarlı çiftlikleri: tarlalar, seyrek çiftlik evleri, seyrek ağaç; ova: dümdüz, birkaç ağaç
+    case 'ciftlik': return n > 0.86 ? 'ciftev' : n > 0.5 ? 'tarla' : n > 0.44 ? 'yuvarlak' : n > 0.34 ? 'ot' : null;
+    case 'cayir': return n > 0.95 ? 'yuvarlak' : n > 0.85 ? 'ot' : null;
     default: return null;
   }
 }
-const TALL = new Set(['dag', 'tepe', 'kayalik', 'cam', 'kara_cam', 'yuvarlak', 'karli_cam']);
-const CLEAR = { karli_cam: 40, kar_tumsek: 26,  dag: 70, tepe: 60, kayalik: 50, cam: 38, yuvarlak: 38, kara_cam: 34, goz: 40, cicek: 26, ot: 24, camur: 36, catlak: 26, dalga: 10, balikci: 60 };
+const TALL = new Set(['dag', 'tepe', 'kayalik', 'cam', 'kara_cam', 'yuvarlak', 'karli_cam', 'ciftev']);
+const CLEAR = { tarla: 40, ciftev: 44, karli_cam: 40, kar_tumsek: 26,  dag: 70, tepe: 60, kayalik: 50, cam: 38, yuvarlak: 38, kara_cam: 34, goz: 40, cicek: 26, ot: 24, camur: 36, catlak: 26, dalga: 10, balikci: 60 };
 
 const snap = (v, u) => Math.round(v / u) * u;
 
@@ -365,6 +371,23 @@ const DRAW = {
     ctx.fillStyle = '#4e7a30';
     const x = snap(p.x, u), y = snap(p.y, u);
     ctx.fillRect(x, y - 2 * u, u * 0.7, 2 * u); ctx.fillRect(x + u, y - 3 * u, u * 0.7, 3 * u); ctx.fillRect(x + 2 * u, y - 1.5 * u, u * 0.7, 1.5 * u);
+  },
+  tarla(ctx, p, u, s) { // sürülmüş tarla ya da ekin sıraları
+    const x = snap(p.x - 9 * u, u), y = snap(p.y - 4 * u, u), w = 18 * u * s.f, h = 9 * u;
+    const ripe = s.k % 3;
+    ctx.fillStyle = ['#8a6a3e', '#c8b050', '#5e8a34'][ripe]; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = ['#6e522e', '#a89038', '#4a7228'][ripe];
+    for (let i = 0; i < h; i += 2 * u) ctx.fillRect(x, y + i, w, u * 0.8);
+    ctx.fillStyle = '#7a5a32'; ctx.fillRect(x - u, y - u, w + 2 * u, u * 0.6); ctx.fillRect(x - u, y + h, w + 2 * u, u * 0.6); // çit
+  },
+  ciftev(ctx, p, u, s) { // seyrek çiftlik evi ve yanında saman yığını
+    const x = snap(p.x - 5 * u, u), y = snap(p.y, u);
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(x + u, y, 12 * u, 1.5 * u);
+    ctx.fillStyle = '#d6b47e'; ctx.fillRect(x, y - 6 * u, 10 * u, 6 * u);
+    ctx.fillStyle = ['#a8473a', '#8a4a2a', '#6b4f2a'][s.k % 3]; ctx.fillRect(x - u, y - 9 * u, 12 * u, 3 * u);
+    ctx.fillStyle = '#3b2a1e'; ctx.fillRect(x + 4 * u, y - 3 * u, 2 * u, 3 * u);
+    ctx.fillStyle = '#f0d890'; ctx.fillRect(x + 1 * u, y - 5 * u, 1.5 * u, 1.5 * u);
+    ctx.fillStyle = '#d8b850'; ctx.fillRect(x + 12 * u, y - 4 * u, 5 * u, 4 * u); ctx.fillRect(x + 13 * u, y - 5 * u, 3 * u, u); // saman
   },
   cali(ctx, p, u, s) {
     const x = snap(p.x, u), y = snap(p.y, u), w = 7 * u * s.f;

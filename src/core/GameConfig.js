@@ -223,6 +223,14 @@ export const GameConfig = Object.freeze({
   // Açılış: BUDALA ekranı, sonra varsa özel fotoğraf (assets/acilis.jpg). Dosya yoksa atlanır.
   // (FAZ 11.9.1) Kullanıcının kapak resmi (assets/kapak.jpg, "Budala: Bitmeyen Yolculuk") özel fotoğraf yoksa gösterilir;
   // ana menünün arka planı da odur. Özel fotoğraf (acilis.*) yayına konmaz, kapak konur.
+  // (FAZ 11.9.2, kullanıcı) Mini oyunlar: kazanana küçük keyif (VARSAYILAN); görevini bitirdiğin tanıdıklar (Ozan'dan öğrenince)
+  miniGames: Object.freeze({
+    winReward: Object.freeze([{ kaynak: 'İrade', delta: 1 }]),
+    npcs: Object.freeze([
+      { yer: 'LLL20', bayrak: 'sile_tamam' }, { yer: 'RRR12', bayrak: 'yigit_tamam' }, { yer: 'KÖPRÜ_NODE', bayrak: 'rifat_kavustu' },
+      { yer: 'L10', bayrak: 'fener_yandi' }, { yer: 'LLLL25#', konustu: 'liman_varis' }, { yer: 'RRRR25#', konustu: 'zirve_varis' }
+    ])
+  }),
   // (FAZ 12, kullanıcı) Künye: ana menünün altında ve Ayarlar > Hakkında'da
   credits: Object.freeze({ designer: 'M. Bora Dalçık', github: 'https://github.com/muammerbora' }),
   // Geliştirici kontrolü yalnız bilgisayarda görünür (yayındaki sitede gizli; adrese ?gelistirici eklenirse açılır)

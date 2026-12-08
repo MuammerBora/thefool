@@ -3,6 +3,7 @@
 // Kural bilmez; neyin açık olduğunu yolcunun sis kaydından (player.fog) okur.
 // Her şey ekran koordinatında çizilir (yazılar keskin kalsın diye); dünya -> ekran dönüşümü kameradadır.
 
+import { MiniGames } from '../rules/MiniGames.js';
 import { spriteFor, characterCanvas } from './CharacterSprites.js';
 import { CharacterLook } from './CharacterLook.js';
 import { GameConfig } from '../core/GameConfig.js';
@@ -62,7 +63,7 @@ const CACHE_MARGIN = 320; // sabit katman önbelleğinin ekran dışı payı (pi
 
 // FAZ 11 (kullanıcı): yüksekten geçen yol ve kanyon yolu; RRS, RRSR'nin altından tünelle geçer
 const HIGH_ROADS = new Set(['RRSR']);
-const BIG_NODES = new Set(['RRSS12', 'RRRR25#', 'RRSD12', 'L10', 'S10', 'SRRS25', 'R10', 'RRS20', 'D15', 'LLLL25#', 'RRSS25#', 'RRRL25#']);
+const BIG_NODES = new Set(['AMBAR', 'BOSTAN', 'HARMAN', 'LSK8', 'RRSS12', 'RRRR25#', 'RRSD12', 'L10', 'S10', 'SRRS25', 'R10', 'RRS20', 'D15', 'LLLL25#', 'RRSS25#', 'RRRL25#']);
 const CANYON_ROADS = new Set(['RRSU']);
 const TUNNELS = [{ under: 'RRS', over: 'RRSR' }];
 
@@ -349,6 +350,18 @@ export class MapRenderer {
     this.#drawCarriages(ctx, fog, S, z, scene.time ?? 0);
     this.#drawRiders(ctx, fog, S, z, scene.time ?? 0);
     this.#drawCrowd(ctx, roads, partials, nodes, S, z, scene.time ?? 0);
+    // (FAZ 11.9.2, kullanıcı) Oyun oynanabilecek tanıdıklar: göze batmayan küçük zar
+    for (const id of MiniGames.npcNodes(scene.viewer, GameConfig.miniGames.npcs)) {
+      if (!nodes.some((n) => n.id === id)) continue;
+      const p = S(this.#layout.pointOf(id));
+      const d = Math.max(7, Math.round(12 * Math.min(1.4, z + 0.3))), x = Math.round(p.x + 22 * Math.max(0.6, z)), y = Math.round(p.y - 30 * Math.max(0.6, z));
+      ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(x + 2, y + 2, d, d);
+      ctx.fillStyle = '#f4ecd8'; ctx.fillRect(x, y, d, d);
+      ctx.strokeStyle = '#3b2a1e'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, d - 1, d - 1);
+      const q = Math.max(1, Math.round(d / 6));
+      ctx.fillStyle = '#3b2a1e'; ctx.fillRect(x + q, y + q, q * 1.4, q * 1.4); ctx.fillRect(x + d - q * 2.4, y + d - q * 2.4, q * 1.4, q * 1.4);
+      ctx.fillStyle = '#c8402e'; ctx.fillRect(x + d / 2 - q * 0.7, y + d / 2 - q * 0.7, q * 1.4, q * 1.4);
+    }
     // 5b) Taşınan emanetin hedefi: sarı, sallanan "!"; açılmış emanetin sahibi: kırmızı, sabit "!"
     const marks = [];
     const errandTarget = scene.viewer.bundle?.items?.find((i) => i.id === 'emanet' && i.hedef)?.hedef;
@@ -466,11 +479,14 @@ export class MapRenderer {
 
             const bs = Math.round(size * 0.9);
             let dx, dy;
-            if (dir === 'yan') { dx = (couple ? 1 : -1) * face * size * (0.8 + 0.55 * k); dy = -size * 0.08; }
+            if (f.horse) { // (FAZ 11.9.2) at üstündeyken atın gövdesinin arkasında kaybolmasın: atın önünde, yanında yürür
+              const hf = f.flip ? -1 : 1;
+              dx = (couple ? 1 : -1) * hf * size * (1.45 + 0.55 * k); dy = size * 0.12;
+            } else if (dir === 'yan') { dx = (couple ? 1 : -1) * face * size * (0.8 + 0.55 * k); dy = -size * 0.08; }
             else if (dir === 'arka') { dx = size * (0.45 - 0.9 * k); dy = (couple ? -1 : 1) * size * 0.35; }
             else { dx = size * (0.45 - 0.9 * k); dy = (couple ? 1 : -1) * size * 0.35; }
             const bx = Math.round(p.x + offset + dx - bs / 2), by = Math.round(p.y + dy - bs * 0.95 - hop * 0.6);
-            if ((dy < 0) === behindPass) this.#drawCompanion(ctx, who, bx, by, bs, dir, f.flip, f.frame ?? 0, scene.time ?? 0);
+            if ((dy < 0) === behindPass) this.#drawCompanion(ctx, who, bx, by, bs, f.horse ? 'yan' : dir, f.flip, f.frame ?? 0, scene.time ?? 0);
           });
         };
         if (COMPANIONS[f.companion] || f.companion === 'bora_miray') drawMates(true);
@@ -1021,7 +1037,9 @@ export class MapRenderer {
       return;
     }
     for (let i = 2; i < samples.length - 2; i += 3) {
-      if (this.#regions.active && this.#regions.regionAt(samples[i].x, samples[i].y)?.tur === 'duz') continue; // (kullanıcı) dümdüz çayır: süs yok
+      const tur = this.#regions.active ? this.#regions.regionAt(samples[i].x, samples[i].y)?.tur : null;
+      if (tur === 'duz' || tur === 'cayir') continue; // (kullanıcı) dümdüz çayır / ova: süs yok
+      if (tur === 'ciftlik' && noise(i, salt + 7) > 0.12) continue; // (FAZ 11.9.2) çiftlik: yol kenarında seyrek ağaç
       const side = noise(i, salt) > 0.5 ? 1 : -1;
       const dist = 30 + noise(i, salt + 1) * 22;
       const w = at(i, dist * side);
@@ -1588,6 +1606,31 @@ export class MapRenderer {
           box(6, -1, 9, 5, '#4a4a4a'); box(7, -3, 7, 2, '#9a5a3a'); box(7, 4, 2, 2, '#222'); box(12, 4, 2, 2, '#222'); // cevher arabası
           box(17, -6, 1, 8, '#7a5a32'); box(15, -7, 5, 1.5, '#9a9488'); // kazma
           box(-28, 0, 5, 4, '#9a9488'); box(-26, -2, 3, 2, '#b0aaa0'); box(20, 2, 4, 3, '#9a9488');
+          break;
+        }
+        if (node.id === 'AMBAR') { // (FAZ 11.9.2, kullanıcı) Ambarlı: kırmızı çiftlik ambarı, saman balyaları, çit, at arabası
+          box(-24, 4, 48, 3, 'rgba(0,0,0,0.3)');
+          box(-16, -14, 24, 18, '#b03a2e'); box(-16, -14, 24, 1.2, '#c85040'); box(4, -14, 4, 18, '#8a2c22');          // gövde
+          box(-18, -22, 28, 8, '#7a2a20'); box(-14, -26, 20, 4, '#7a2a20'); box(-9, -28, 10, 2, '#7a2a20');          // dam
+          box(-7, -19, 6, 4, '#efe8da'); box(-6, -18, 4, 2, '#3b2a1e');                                              // saman kapağı
+          box(-10, -8, 12, 12, '#efe8da'); box(-9, -7, 10, 10, '#8a2c22');                                           // büyük kapı
+          for (let i = 0; i < 10; i++) { box(-9 + i, -7 + i, 1.2, 1.2, '#efe8da'); box(0 - i, -7 + i, 1.2, 1.2, '#efe8da'); } // X
+          box(12, -2, 6, 5, '#d8b850'); box(12, -2, 6, 1, '#f0d070'); box(15, -6, 6, 4, '#d8b850'); box(19, 0, 6, 4, '#c8a840'); // balyalar
+          for (let i = 0; i < 6; i++) box(-24 + i * 3, -2, 1, 5, '#8a6a3a'); box(-24, -1, 17, 0.8, '#8a6a3a'); box(-24, 2, 17, 0.8, '#8a6a3a'); // çit
+          break;
+        }
+        if (node.id === 'BOSTAN') { // Bostanlar: sebze sıraları, korkuluk, kulübe
+          box(-20, 4, 40, 2, 'rgba(0,0,0,0.25)');
+          for (let r = 0; r < 4; r++) { box(-20, -8 + r * 4, 26, 2, '#7a5a32'); for (let i = 0; i < 6; i++) box(-19 + i * 4.4, -9 + r * 4, 2, 1.6, r % 2 ? '#c8402e' : '#5a9a3a'); }
+          box(10, -10, 10, 8, '#a8743e'); box(9, -13, 12, 3, '#6b4f2a'); box(13, -6, 3, 4, '#3b2a1e');                 // kulübe
+          box(-2, -20, 1, 12, '#5a3a22'); box(-6, -17, 9, 1, '#5a3a22'); box(-3, -22, 3, 3, '#e8c39e'); box(-4, -23, 5, 1.5, '#c9a46a'); box(-4, -16, 5, 4, '#5a7aa8'); // korkuluk
+          break;
+        }
+        if (node.id === 'HARMAN') { // Harman Yeri: yuvarlak harman, döven, saman yığınları
+          box(-14, -6, 28, 12, '#c8b070'); box(-12, -8, 24, 2, '#c8b070'); box(-12, 6, 24, 2, '#c8b070');
+          box(-8, -2, 10, 3, '#7a5a32'); box(-7, -3, 8, 1, '#5a3a22');                                               // döven
+          box(12, -14, 8, 10, '#d8b850'); box(13, -16, 6, 2, '#d8b850'); box(14, -17, 4, 1, '#d8b850'); box(19, -10, 1, 6, '#b89838'); // yığın
+          box(-22, -10, 7, 8, '#d8b850'); box(-21, -12, 5, 2, '#d8b850');
           break;
         }
         if (node.id === 'LSK8') { // (FAZ 11.9.2, kullanıcı) Kuyubaşı: su çekilen taş kuyu (çatılı, makaralı, kovalı)
@@ -2380,7 +2423,7 @@ export class MapRenderer {
     const dir = f.flip ? -1 : 1;
     const phase = Math.floor(time / 2600) % 3;               // 0 oturur, 1 koklar, 2 kuyruk sallar / bakar
     const run = f.walking;
-    const bx = cx - dir * size * (run ? 0.75 : 0.62) + (run ? 0 : Math.sin(time / 1300) * u * 2);
+    const bx = cx - dir * size * ((run ? 0.75 : 0.62) + (f.horse ? 0.75 : 0)) + (run ? 0 : Math.sin(time / 1300) * u * 2); // (FAZ 11.9.2) atlıyken atın arkasında kalmasın
     const by = groundY - (run ? Math.abs(Math.sin(time / 90)) * u * 2.5 : 0);
     const X = (dx, w) => Math.round(dir > 0 ? bx + dx * u : bx - (dx + w) * u);
     const box = (dx, dy, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(X(dx, w), Math.round(by + dy * u), Math.ceil(w * u), Math.ceil(h * u)); };

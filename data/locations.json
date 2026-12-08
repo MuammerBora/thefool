@@ -338,6 +338,15 @@
     },
     "emanet_sahipleri": {
       "ad": "Emanet Sahipleri"
+    },
+    "hoca_ciftci": {
+      "ad": "Hoca Efendi"
+    },
+    "bostanci": {
+      "ad": "Bostancı Kâmil"
+    },
+    "ev_genci": {
+      "ad": "Ev Genci Ozan"
     }
   },
   "etkilesimler": {
@@ -11072,6 +11081,16 @@
           "sonraki": "liman_sapkaci"
         },
         {
+          "id": "oyun",
+          "etiket": "Reis Hızır ile bir oyun oyna",
+          "kosul": {
+            "bayrak": "oyun_ustasi"
+          },
+          "sonraki": "oyun_liman_reisi",
+          "metin": "",
+          "etkiler": []
+        },
+        {
           "id": "devam",
           "etiket": "Yola devam et",
           "metin": "Burası seni bekler. Geldiğin yoldan dönebilirsin.",
@@ -11504,6 +11523,16 @@
       "tekrar": "her_zaman",
       "metin": "Sütunların arasında yalnız rüzgâr ve kendi nefesin. Bir sütuna bağlı kırmızı atkı: Yabancı Çılgın'ın unuttuğu.",
       "secenekler": [
+        {
+          "id": "oyun",
+          "etiket": "Yabancı Çılgın ile bir oyun oyna",
+          "kosul": {
+            "bayrak": "oyun_ustasi"
+          },
+          "sonraki": "oyun_yabanci_cilgin",
+          "metin": "",
+          "etkiler": []
+        },
         {
           "id": "devam",
           "etiket": "Yola devam et",
@@ -12210,6 +12239,693 @@
           ]
         }
       ]
+    },
+    "ciftlik_inek": {
+      "baslik": "Kaçak İnek",
+      "yolOlayi": true,
+      "metin": "Bir inek tarlanın çitini devirmiş, yolun ortasında keyifle ot çiğniyor. Uzaktan bir çoban koşarak geliyor, değneğini sallıyor.",
+      "secenekler": [
+        {
+          "id": "kov",
+          "etiket": "İneği tarlaya geri sür",
+          "metin": "İnek önce sana baktı, sonra lütfedip yürüdü. Çoban nefes nefese teşekkür etti, cebine bir avuç kuru üzüm koydu.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "gec",
+          "etiket": "Etrafından dolaş",
+          "metin": "İnek arkandan uzun uzun böğürdü. Hakaret mi, veda mı, bilemedin.",
+          "etkiler": []
+        }
+      ]
+    },
+    "ciftlik_korkuluk": {
+      "baslik": "Korkuluk",
+      "yolOlayi": true,
+      "metin": "Tarlanın ortasında eski bir korkuluk; şapkası rüzgârla yolun ortasına uçmuş. Kargalar korkuluğun omzunda oturmuş, gülüyor gibi.",
+      "secenekler": [
+        {
+          "id": "tak",
+          "etiket": "Şapkayı yerine tak",
+          "metin": "Şapkayı korkuluğa geçirdin; kargalar homurdanarak havalandı. Tarla sahibi uzaktan el salladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "giy",
+          "etiket": "Şapkayı kendin dene",
+          "metin": "Şapka başına tam oldu. Kargalar bu sefer sana gülüyor gibi. Şapkayı geri bıraktın.",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ciftlik_cocuk": {
+      "baslik": "Tarla Kenarında",
+      "yolOlayi": true,
+      "metin": "Tarla kenarında iki çocuk elinde sepetle erik topluyor. Biri sana sepetinden bir avuç uzattı: \"Hocamız der ki yolcuya ikram sevaptır!\"",
+      "secenekler": [
+        {
+          "id": "al",
+          "etiket": "Teşekkür et, al",
+          "metin": "Çocuklar kıkırdadı, tarlanın içine koşup kayboldu. Erikler mis gibi kokuyordu.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 2
+            }
+          ]
+        },
+        {
+          "id": "ver",
+          "etiket": "Sen de onlara bir şey ver",
+          "metin": "Cebindeki son şekeri ikiye böldün. Çocuklar sevinçten zıpladı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ambar_hoca": {
+      "baslik": "Ambarlı",
+      "konusan": "hoca_ciftci",
+      "tekrar": "her_zaman",
+      "metin": "Kırmızı ambarın önünde, cübbesinin eteklerini beline sıkıştırmış bir adam saman balyası taşıyor. Seni görünce balyayı bırakıp alnını sildi. \"Selamünaleyküm evladım! Yukarıdaki Parseller Camii'nin hocasıyım; namaz aralarında da bu tarlaya bakarım. Bir ricam olsa, kısa bir yol: Bostanlar'daki Kâmil'e geçen bahar sabanımı ödünç verdim. Getiriversen, akşama kadar şu tarlayı sürerim.\"",
+      "secenekler": [
+        {
+          "id": "gider",
+          "soz": true,
+          "etiket": "\"Hemen gider getiririm, Hocam.\"",
+          "kosul": {
+            "gorevYok": true
+          },
+          "metin": "\"Allah razı olsun! Kâmil iyi adamdır ama unutkandır; sabanı ambarına koyup üstüne domates dizmiştir şimdi.\" Hoca güldü, Bostanlar'ı gösterdi.",
+          "etkiler": [],
+          "gorev": {
+            "id": "ambar_saban",
+            "islem": "baslat"
+          },
+          "tutum": {
+            "karakter": "hoca_ciftci",
+            "durum": "dost",
+            "guven": 1
+          }
+        },
+        {
+          "id": "mesgul",
+          "soz": true,
+          "etiket": "\"Şu an başka bir işim var Hocam.\"",
+          "kosul": {
+            "gorevVar": true
+          },
+          "metin": "\"İşin rast gelsin. Ambar da ben de buradayız; tarla kaçmaz.\"",
+          "etkiler": []
+        },
+        {
+          "id": "sohbet",
+          "etiket": "Biraz sohbet et",
+          "tekSefer": true,
+          "metin": "Hoca balyanın üstüne oturdu: \"Bu toprak sabır ister evladım. Ektiğini hemen biçemezsin; ama ekmezsen hiç biçemezsin.\" Bir süre tarlaya baktınız.",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "git",
+          "etiket": "Selam ver, yoluna devam et",
+          "metin": "\"Yolun açık olsun!\"",
+          "etkiler": []
+        }
+      ]
+    },
+    "ambar_bostan": {
+      "baslik": "Bostanlar",
+      "konusan": "bostanci",
+      "tekrar": "her_zaman",
+      "metin": "Domates sırıklarının arasından bir adam doğruldu, elinde bir kucak kabak. \"Hoca mı gönderdi? Saban! Vallahi unutmuşum.\" Ambarının kapısını açtı; sabanın üstünde gerçekten domates kasaları duruyordu.",
+      "secenekler": [
+        {
+          "id": "yardim",
+          "etiket": "Kasaları indirmesine yardım et",
+          "metin": "Kasaları birlikte indirdiniz. Kâmil sabanı omzuna verdi, eline de bir torba domates sıkıştırdı: \"Hocaya selamımı söyle. Bu da senin.\"",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -1
+            },
+            {
+              "islem": "esya_ekle",
+              "id": "erzak"
+            }
+          ],
+          "gorev": {
+            "id": "ambar_saban",
+            "islem": "ilerle"
+          }
+        },
+        {
+          "id": "al",
+          "etiket": "Sabanı al, hemen dön",
+          "metin": "\"Acelen var anlaşılan,\" dedi Kâmil, gülerek. \"Hocaya selam!\"",
+          "etkiler": [],
+          "gorev": {
+            "id": "ambar_saban",
+            "islem": "ilerle"
+          }
+        }
+      ]
+    },
+    "ambar_donus": {
+      "baslik": "Ambarlı",
+      "konusan": "hoca_ciftci",
+      "tekrar": "her_zaman",
+      "metin": "Hoca sabanı görünce ellerini açtı: \"Maşallah! Kâmil domatesleri indirdi mi bari?\" Sabanı ambarın duvarına dayadı, sonra sesini alçalttı. \"Evladım, ambarın arkasında birilerinin bırakıp gittiği üç can var: bir kedi, bir köpek, bir de tavşan. Ben bakıyorum ama yol arkadaşı isteyen olur mu diye düşünüyordum. Birini alır mısın?\"",
+      "secenekler": [
+        {
+          "id": "kedi",
+          "etiket": "Kediyi al",
+          "kosul": {
+            "bayrakHicbiri": [
+              "evcil_kopek",
+              "evcil_kedi",
+              "evcil_tavsan"
+            ]
+          },
+          "metin": "Sarman kedi bacaklarına süründü, sonra bohçanın üstüne atladı. Hoca güldü: \"O seni çoktan seçmiş.\"",
+          "bayrak": "evcil_kedi",
+          "iz": "Can Dostu: Sarman (Ambarlı)",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "gorev": {
+            "id": "ambar_saban",
+            "islem": "bitir"
+          },
+          "tutum": {
+            "karakter": "hoca_ciftci",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "kopek",
+          "etiket": "Köpeği al",
+          "kosul": {
+            "bayrakHicbiri": [
+              "evcil_kopek",
+              "evcil_kedi",
+              "evcil_tavsan"
+            ]
+          },
+          "metin": "Benekli köpek kuyruğunu sallayıp etrafında üç tur attı. \"Adı Paşa,\" dedi Hoca. \"Ama sen istediğini koy.\"",
+          "bayrak": "evcil_kopek",
+          "iz": "Can Dostu: Paşa (Ambarlı)",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "gorev": {
+            "id": "ambar_saban",
+            "islem": "bitir"
+          },
+          "tutum": {
+            "karakter": "hoca_ciftci",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "tavsan",
+          "etiket": "Tavşanı al",
+          "kosul": {
+            "bayrakHicbiri": [
+              "evcil_kopek",
+              "evcil_kedi",
+              "evcil_tavsan"
+            ]
+          },
+          "metin": "Kahverengi tavşan avuçlarına sığdı, burnunu oynattı. \"Havuç sever,\" dedi Hoca, \"bir de sabırlı yolcuları.\"",
+          "bayrak": "evcil_tavsan",
+          "iz": "Can Dostu: Fındık (Ambarlı)",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            }
+          ],
+          "gorev": {
+            "id": "ambar_saban",
+            "islem": "bitir"
+          },
+          "tutum": {
+            "karakter": "hoca_ciftci",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "zaten",
+          "soz": true,
+          "etiket": "\"Benim yanımda zaten bir can dostum var Hocam.\"",
+          "kosul": {
+            "bayrakBiri": [
+              "evcil_kopek",
+              "evcil_kedi",
+              "evcil_tavsan"
+            ]
+          },
+          "metin": "\"Maşallah, ona iyi bak. Bunlar da bende kalsın; ambarın bekçisi olurlar.\" Hoca sana bir avuç kuru incir verdi.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 2
+            }
+          ],
+          "gorev": {
+            "id": "ambar_saban",
+            "islem": "bitir"
+          },
+          "tutum": {
+            "karakter": "hoca_ciftci",
+            "durum": "dost",
+            "guven": 2
+          }
+        },
+        {
+          "id": "hayir",
+          "soz": true,
+          "etiket": "\"Ben yalnız yürümeye alışığım Hocam.\"",
+          "kosul": {
+            "bayrakHicbiri": [
+              "evcil_kopek",
+              "evcil_kedi",
+              "evcil_tavsan"
+            ]
+          },
+          "metin": "\"Peki evladım. Fikrin değişirse ambarın kapısı açık.\" Hoca sana bir avuç kuru incir verdi.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": 2
+            }
+          ],
+          "gorev": {
+            "id": "ambar_saban",
+            "islem": "bitir"
+          },
+          "tutum": {
+            "karakter": "hoca_ciftci",
+            "durum": "dost",
+            "guven": 2
+          }
+        }
+      ]
+    },
+    "ev_genci": {
+      "baslik": "Çapraz Hanı",
+      "konusan": "ev_genci",
+      "tekrar": "her_zaman",
+      "metin": "Hanın köşesinde, masaya zar, aşık kemikleri dizmiş bir genç oturuyor. \"Gel gel! Ben Ozan. Bütün gün evde oturup oyun icat ediyorum; annem bana 'ev genci' diyor. Üç oyunumu da oynayan olursa, ona bütün tanıdıklarına oyun teklif etmeyi öğretirim. Var mısın?\"",
+      "secenekler": [
+        {
+          "id": "oyun_tkm",
+          "etiket": "Taş Kağıt Makas oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "tkm",
+            "rakip": "Ozan",
+            "bayrak": "ozan_tkm"
+          },
+          "metin": "Ozan ellerini ovuşturdu: \"Üç el! Taş makası kırar, makas kâğıdı keser, kâğıt taşı sarar.\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_zar21",
+          "etiket": "Zar 21 oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "zar21",
+            "rakip": "Ozan",
+            "bayrak": "ozan_zar21"
+          },
+          "metin": "Ozan zarı avucunda salladı: \"Attıkça toplanır; 21'e en çok yaklaşan kazanır. 21'i geçen yanar!\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_asik",
+          "etiket": "Aşık at",
+          "tekrar": true,
+          "oyun": {
+            "tur": "asik",
+            "rakip": "Ozan",
+            "bayrak": "ozan_asik"
+          },
+          "metin": "Ozan dört yüzlü kemiği masaya koydu: \"Tava 1, çukur 2, çık 3, tök 4 puan. Üçer atış; çok toplayan kazanır.\"",
+          "etkiler": []
+        },
+        {
+          "id": "ogren",
+          "soz": true,
+          "etiket": "\"Üçünü de oynadım. Öğret bakalım!\"",
+          "kosul": {
+            "bayraklar": [
+              "ozan_tkm",
+              "ozan_zar21",
+              "ozan_asik"
+            ],
+            "bayrakYok": "oyun_ustasi"
+          },
+          "metin": "Ozan ayağa fırladı: \"Tamam! İşini bitirdiğin tanıdıklarına gidersen başlarında küçük bir zar görürsün; istersen onlarla oynarsın. Bora, Yiğit, Rıfat Bey, Fenerci, Gözetleme Kulesi'ndeki deli, Urla'nın reisi... Hepsine selamımı söyle!\"",
+          "bayrak": "oyun_ustasi",
+          "iz": "Oyun Ustası (Çapraz Hanı)",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "git",
+          "etiket": "Sonra gelirim",
+          "metin": "\"Ben hep buradayım! Zarlar da.\"",
+          "etkiler": []
+        }
+      ]
+    },
+    "oyun_bora": {
+      "baslik": "Bir Oyun?",
+      "konusan": "muh_bora",
+      "tekrar": "her_zaman",
+      "metin": "Bora baretini masaya koydu: \"Mühendis aklıyla oynarım, haberin olsun!\"",
+      "secenekler": [
+        {
+          "id": "oyun_tkm",
+          "etiket": "Taş Kağıt Makas oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "tkm",
+            "rakip": "Bora"
+          },
+          "metin": "Bora sırıttı: \"Üç el, hazır mısın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_zar21",
+          "etiket": "Zar 21 oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "zar21",
+            "rakip": "Bora"
+          },
+          "metin": "Bora zarı avucuna aldı: \"21'e kim yakın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_asik",
+          "etiket": "Aşık at",
+          "tekrar": true,
+          "oyun": {
+            "tur": "asik",
+            "rakip": "Bora"
+          },
+          "metin": "Bora aşık kemiğini havaya attı, tuttu: \"Üçer atış!\"",
+          "etkiler": []
+        },
+        {
+          "id": "git",
+          "etiket": "Sonra",
+          "metin": "\"Ne zaman istersen.\"",
+          "etkiler": []
+        }
+      ]
+    },
+    "oyun_yigit": {
+      "baslik": "Bir Oyun?",
+      "konusan": "yigit",
+      "tekrar": "her_zaman",
+      "metin": "Yiğit kartalını sırığa kondurdu: \"Kanyonda canını kurtardım; bakalım oyunda da kurtarabilecek misin?\"",
+      "secenekler": [
+        {
+          "id": "oyun_tkm",
+          "etiket": "Taş Kağıt Makas oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "tkm",
+            "rakip": "Yiğit"
+          },
+          "metin": "Yiğit sırıttı: \"Üç el, hazır mısın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_zar21",
+          "etiket": "Zar 21 oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "zar21",
+            "rakip": "Yiğit"
+          },
+          "metin": "Yiğit zarı avucuna aldı: \"21'e kim yakın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_asik",
+          "etiket": "Aşık at",
+          "tekrar": true,
+          "oyun": {
+            "tur": "asik",
+            "rakip": "Yiğit"
+          },
+          "metin": "Yiğit aşık kemiğini havaya attı, tuttu: \"Üçer atış!\"",
+          "etkiler": []
+        },
+        {
+          "id": "git",
+          "etiket": "Sonra",
+          "metin": "\"Ne zaman istersen.\"",
+          "etkiler": []
+        }
+      ]
+    },
+    "oyun_rifat": {
+      "baslik": "Bir Oyun?",
+      "konusan": "rifat",
+      "tekrar": "her_zaman",
+      "metin": "Rıfat Bey kasketini geriye itti: \"Madende otuz yıl zar attık evlat; teneffüslerde tabii.\"",
+      "secenekler": [
+        {
+          "id": "oyun_tkm",
+          "etiket": "Taş Kağıt Makas oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "tkm",
+            "rakip": "Rıfat Bey"
+          },
+          "metin": "Rıfat Bey sırıttı: \"Üç el, hazır mısın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_zar21",
+          "etiket": "Zar 21 oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "zar21",
+            "rakip": "Rıfat Bey"
+          },
+          "metin": "Rıfat Bey zarı avucuna aldı: \"21'e kim yakın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_asik",
+          "etiket": "Aşık at",
+          "tekrar": true,
+          "oyun": {
+            "tur": "asik",
+            "rakip": "Rıfat Bey"
+          },
+          "metin": "Rıfat Bey aşık kemiğini havaya attı, tuttu: \"Üçer atış!\"",
+          "etkiler": []
+        },
+        {
+          "id": "git",
+          "etiket": "Sonra",
+          "metin": "\"Ne zaman istersen.\"",
+          "etkiler": []
+        }
+      ]
+    },
+    "oyun_fenerci": {
+      "baslik": "Bir Oyun?",
+      "konusan": "fenerci",
+      "tekrar": "her_zaman",
+      "metin": "Fenerci kadın kandili masaya koydu: \"Gemi gelene kadar bir oyun, ha?\"",
+      "secenekler": [
+        {
+          "id": "oyun_tkm",
+          "etiket": "Taş Kağıt Makas oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "tkm",
+            "rakip": "Fenerci"
+          },
+          "metin": "Fenerci sırıttı: \"Üç el, hazır mısın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_zar21",
+          "etiket": "Zar 21 oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "zar21",
+            "rakip": "Fenerci"
+          },
+          "metin": "Fenerci zarı avucuna aldı: \"21'e kim yakın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_asik",
+          "etiket": "Aşık at",
+          "tekrar": true,
+          "oyun": {
+            "tur": "asik",
+            "rakip": "Fenerci"
+          },
+          "metin": "Fenerci aşık kemiğini havaya attı, tuttu: \"Üçer atış!\"",
+          "etkiler": []
+        },
+        {
+          "id": "git",
+          "etiket": "Sonra",
+          "metin": "\"Ne zaman istersen.\"",
+          "etkiler": []
+        }
+      ]
+    },
+    "oyun_liman_reisi": {
+      "baslik": "Bir Oyun?",
+      "konusan": "liman_reisi",
+      "tekrar": "her_zaman",
+      "metin": "Reis Hızır güverteden seslendi: \"Oyuncu yolcu! Gel bakalım, bu sefer masada!\"",
+      "secenekler": [
+        {
+          "id": "oyun_tkm",
+          "etiket": "Taş Kağıt Makas oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "tkm",
+            "rakip": "Reis Hızır"
+          },
+          "metin": "Reis Hızır sırıttı: \"Üç el, hazır mısın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_zar21",
+          "etiket": "Zar 21 oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "zar21",
+            "rakip": "Reis Hızır"
+          },
+          "metin": "Reis Hızır zarı avucuna aldı: \"21'e kim yakın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_asik",
+          "etiket": "Aşık at",
+          "tekrar": true,
+          "oyun": {
+            "tur": "asik",
+            "rakip": "Reis Hızır"
+          },
+          "metin": "Reis Hızır aşık kemiğini havaya attı, tuttu: \"Üçer atış!\"",
+          "etkiler": []
+        },
+        {
+          "id": "git",
+          "etiket": "Sonra",
+          "metin": "\"Ne zaman istersen.\"",
+          "etkiler": []
+        }
+      ]
+    },
+    "oyun_yabanci_cilgin": {
+      "baslik": "Bir Oyun?",
+      "konusan": "yabanci_cilgin",
+      "tekrar": "her_zaman",
+      "metin": "Yabancı Çılgın sütunun tepesinden atladı: \"Yarış bitti, şimdi oyun!\"",
+      "secenekler": [
+        {
+          "id": "oyun_tkm",
+          "etiket": "Taş Kağıt Makas oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "tkm",
+            "rakip": "Yabancı Çılgın"
+          },
+          "metin": "Yabancı Çılgın sırıttı: \"Üç el, hazır mısın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_zar21",
+          "etiket": "Zar 21 oyna",
+          "tekrar": true,
+          "oyun": {
+            "tur": "zar21",
+            "rakip": "Yabancı Çılgın"
+          },
+          "metin": "Yabancı Çılgın zarı avucuna aldı: \"21'e kim yakın?\"",
+          "etkiler": []
+        },
+        {
+          "id": "oyun_asik",
+          "etiket": "Aşık at",
+          "tekrar": true,
+          "oyun": {
+            "tur": "asik",
+            "rakip": "Yabancı Çılgın"
+          },
+          "metin": "Yabancı Çılgın aşık kemiğini havaya attı, tuttu: \"Üçer atış!\"",
+          "etkiler": []
+        },
+        {
+          "id": "git",
+          "etiket": "Sonra",
+          "metin": "\"Ne zaman istersen.\"",
+          "etkiler": []
+        }
+      ]
     }
   },
   "karsilasmalar": [
@@ -12606,6 +13322,63 @@
       "yer": "LSK8",
       "kosul": {
         "bayrakYok": "tuana_tamam"
+      },
+      "olasilik": 1
+    },
+    {
+      "id": "ambar_hoca",
+      "yer": "AMBAR",
+      "kosul": {
+        "gorevDegil": "ambar_saban"
+      },
+      "olasilik": 1
+    },
+    {
+      "id": "ev_genci",
+      "yer": "SRRS25",
+      "olasilik": 1
+    },
+    {
+      "id": "oyun_bora",
+      "yer": "LLL20",
+      "kosul": {
+        "bayraklar": [
+          "sile_tamam",
+          "oyun_ustasi"
+        ]
+      },
+      "olasilik": 1
+    },
+    {
+      "id": "oyun_yigit",
+      "yer": "RRR12",
+      "kosul": {
+        "bayraklar": [
+          "yigit_tamam",
+          "oyun_ustasi"
+        ]
+      },
+      "olasilik": 1
+    },
+    {
+      "id": "oyun_rifat",
+      "yer": "KÖPRÜ_NODE",
+      "kosul": {
+        "bayraklar": [
+          "rifat_kavustu",
+          "oyun_ustasi"
+        ]
+      },
+      "olasilik": 1
+    },
+    {
+      "id": "oyun_fenerci",
+      "yer": "L10",
+      "kosul": {
+        "bayraklar": [
+          "fener_yandi",
+          "oyun_ustasi"
+        ]
       },
       "olasilik": 1
     }
@@ -13268,6 +14041,56 @@
       "olasilikAyari": "roads.eventChance",
       "olasilik": 0.4,
       "yolOlayi": true
+    },
+    "SLLH": {
+      "havuz": [
+        "yol_SLL",
+        "nehir_sal",
+        "nehir_kurbaga"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "SSB": {
+      "havuz": [
+        "yol_SS",
+        "orman_mantar",
+        "orman_baykus"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "AMB": {
+      "havuz": [
+        "ciftlik_inek",
+        "ciftlik_korkuluk",
+        "ciftlik_cocuk"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "AMH": {
+      "havuz": [
+        "ciftlik_inek",
+        "ciftlik_korkuluk",
+        "ciftlik_cocuk"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
+    },
+    "AMS": {
+      "havuz": [
+        "ciftlik_inek",
+        "ciftlik_korkuluk",
+        "ciftlik_cocuk"
+      ],
+      "olasilikAyari": "roads.eventChance",
+      "olasilik": 0.4,
+      "yolOlayi": true
     }
   },
   "yolcular": [
@@ -13728,6 +14551,27 @@
           },
           "etkilesim": "tuana_miray",
           "ipucu": "Tuana'yı Şile'ye, arkadaşı Miray'a götür."
+        }
+      ]
+    },
+    "ambar_saban": {
+      "ad": "Hocanın Sabanı",
+      "tur": "getir",
+      "refakatci": null,
+      "adimlar": [
+        {
+          "hedef": {
+            "yer": "BOSTAN"
+          },
+          "etkilesim": "ambar_bostan",
+          "ipucu": "Bostanlar'daki Kâmil'den Hoca'nın sabanını al."
+        },
+        {
+          "hedef": {
+            "yer": "AMBAR"
+          },
+          "etkilesim": "ambar_donus",
+          "ipucu": "Sabanı Ambarlı'daki Hoca'ya götür."
         }
       ]
     }
