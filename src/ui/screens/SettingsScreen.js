@@ -57,7 +57,11 @@ export class SettingsScreen extends Screen {
     a.href = GameConfig.credits.github; a.target = '_blank'; a.rel = 'noopener';
     const row = el('p', null, `${this.t('ayarlar.github')}: `);
     row.append(a);
-    box.append(row);
+    const privacy = el('a', 'about-link', this.t('ayarlar.gizlilik'));
+    privacy.href = 'gizlilik.html'; privacy.target = '_blank'; privacy.rel = 'noopener';
+    const prow = el('p');
+    prow.append(privacy);
+    box.append(row, prow);
     return box;
   }
 

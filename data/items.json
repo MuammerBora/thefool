@@ -820,6 +820,17 @@
         "cete_korkutur": 1
       },
       "bulunma": 0
+    },
+    {
+      "id": "asker_kilici",
+      "ad": "Askerin Kılıcı",
+      "yuk": 3,
+      "tur": "kalici",
+      "aciklama": "Yaralı bir askerden zorla alınmış ağır kılıç. Güç isteyen seçeneklerde ve düelloda Gücün 2 fazla sayılır (harcanmaz); çeteler çekinir. Bohçada 3 yer kaplar.",
+      "pasif": {
+        "guc_sarti": 2
+      },
+      "bulunma": 0
     }
   ],
   "atlar": [

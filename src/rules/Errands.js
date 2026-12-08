@@ -104,7 +104,8 @@ export class Errands {
     const leader = state.currentPlayer;
     const nodeId = leader.position.nodeId ? this.#graph.canonicalId(leader.position.nodeId) : null;
     const node = nodeId ? this.#graph.getNode(nodeId) : null;
-    if (move && node && SETTLEMENTS.has(node.kind) && !leader.finished && !Errands.carried(leader)
+    // (FAZ 11.9.2, kullanıcı) Üç emanet açan "Emanet Hırsızı": artık kimse emanet bırakmaz
+    if (move && node && SETTLEMENTS.has(node.kind) && !leader.finished && !Errands.carried(leader) && !leader.story?.flags?.emanet_hain
       && !delivered.some((d) => d.playerIndex === leader.index) && this.#rng() < GameConfig.errands.offerChance) {
       const options = this.nearestSettlements(nodeId);
       if (options.length) {
@@ -182,6 +183,10 @@ export class Errands {
     if (!Errands.canOpen(player)) throw new Error('Emanet açılamaz.');
     const errand = Errands.carried(player);
     player.bundle.removeItem(errand.id);
+    // (FAZ 11.9.2, kullanıcı) Açılan emanetler sayılır; eşikte ün: Emanet Hırsızı (Mibo'da emanet sahipleri yolunu keser)
+    const story = (player.story ??= {});
+    story.emanetIhanet = (story.emanetIhanet ?? 0) + 1;
+    if (story.emanetIhanet >= GameConfig.errands.traitorAt) (story.flags ??= {}).emanet_hain = true;
     (player.story ??= {}).acikEmanet = { hedef: errand.hedef, alici: Errands.recipientOf(errand) };
     const c = GameConfig.errands.open;
     const kurt = player.alignment.add('Kurt', c.kurt);

@@ -39,6 +39,13 @@ export class Quests {
       if (!q.sohbetler?.length || q.sohbetSirasi >= q.sohbetler.length) continue;
       if (q.sonSohbet !== null && round - q.sonSohbet < 2) continue;
       const rec = Quests.all(player)[q.id];
+      // (FAZ 11.9.2) Adımı geçmiş sohbet (yolda vakit olmadı) atlanır, sıradakini bekletmesin
+      while (rec.sohbetSirasi < rec.sohbetler.length) {
+        const e = rec.sohbetler[rec.sohbetSirasi];
+        if (e && typeof e === 'object' && e.adim !== undefined && rec.adim > e.adim) rec.sohbetSirasi += 1;
+        else break;
+      }
+      if (rec.sohbetSirasi >= rec.sohbetler.length) continue;
       // Sohbet bir adıma bağlı olabilir: { id, adim } (ör. "Yolda Üçünüz" ancak Miray katılınca)
       const entry = rec.sohbetler[rec.sohbetSirasi];
       if (entry && typeof entry === 'object' && entry.adim !== undefined && rec.adim !== entry.adim) continue;

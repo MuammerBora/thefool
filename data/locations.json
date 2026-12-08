@@ -335,6 +335,9 @@
     },
     "tuana": {
       "ad": "Tuana"
+    },
+    "emanet_sahipleri": {
+      "ad": "Emanet Sahipleri"
     }
   },
   "etkilesimler": {
@@ -974,11 +977,8 @@
           "id": "kilic",
           "yonelim": "Kurt",
           "etiket": "Kılıcını al, nasılsa ona lazım olmayacak",
-          "metin": "Direnecek gücü yoktu. Kılıcı aldın, arkana bakmadın.",
+          "metin": "Direnecek gücü yoktu. Kılıcı kınıyla birlikte bohçana soktun; ağırdı. Arkana bakmadın.",
           "etkiler": [
-            {
-              "islem": "esya_bul"
-            },
             {
               "kaynak": "Kurt",
               "delta": 1
@@ -986,6 +986,10 @@
             {
               "kaynak": "İrade",
               "delta": -2
+            },
+            {
+              "islem": "esya_ekle",
+              "id": "asker_kilici"
             }
           ],
           "tutum": {
@@ -12013,9 +12017,222 @@
           }
         }
       ]
+    },
+    "sile_gezi_tanisma": {
+      "baslik": "Yolda Bora",
+      "konusan": "muh_bora",
+      "tekrar": "her_zaman",
+      "metin": "Bora baretini düzeltip yanına geldi. \"Bak sana bir şey soracağım: seni daha önce hiç buralarda görmemiştim. Nerelisin sen, yolcu? Bu yollara ne düştün?\"",
+      "secenekler": [
+        {
+          "id": "koy",
+          "soz": true,
+          "etiket": "\"Budala'nın Köyü'ndenim. Bir sabah kalktım, yürüdüm.\"",
+          "metin": "Bora güldü: \"Bir sabah kalkıp yürümek! Ben köprü yaparken bile üç ay plan çizerim.\" Sonra ciddileşti: \"Ama bazen en iyi yol çizilmeyendir herhalde.\"",
+          "etkiler": [
+            {
+              "kaynak": "İrade",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "arayis",
+          "soz": true,
+          "etiket": "\"Bir şey arıyorum ama ne olduğunu ben de bilmiyorum.\"",
+          "metin": "\"Ben de Miray'ı ararken bilmiyordum,\" dedi Bora. \"Bir köprünün ölçüsünü alırken buldum onu. Bakarsın senin aradığın da bir köprünün ucundadır.\"",
+          "etkiler": [
+            {
+              "kaynak": "Bilgi",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "soru",
+          "soz": true,
+          "etiket": "\"Önce sen anlat: mühendis misin, kaşif mi?\"",
+          "metin": "Bora göğsünü kabarttı: \"Mühendis! Mibo'nun yarısının köprüsü benim çizimim.\" Rulo kâğıtlarından birini açıp gösterdi; yarısı köprü, yarısı Miray'ın portresiydi. Kızarıp hemen dürdü.",
+          "etkiler": [
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ]
+        }
+      ]
+    },
+    "hain_pusu_1": {
+      "baslik": "Emanetin Hesabı",
+      "konusan": "emanet_sahipleri",
+      "tekrar": "bir_kez",
+      "metin": "Dar bir sokağın iki ucu birden kapandı. Önde demirci, yanında ebe kadın, arkada hancı. \"Üç emanet açtın, üç kapı çaldın,\" dedi demirci. \"Bu şehirde herkes biliyor artık. Şimdi hesabını vereceksin.\"",
+      "secenekler": [
+        {
+          "id": "dovus",
+          "etiket": "Yumruklarını kaldır",
+          "sinav": {
+            "kaynak": "Güç",
+            "esik": 10,
+            "basarisiz": {
+              "metin": "Üçü birden üstüne çullandı. Kalktığında bohçan hafiflemişti, yüzün de.",
+              "etkiler": [
+                {
+                  "islem": "enerji",
+                  "delta": -4
+                },
+                {
+                  "kaynak": "İtibar",
+                  "delta": -1
+                }
+              ],
+              "rastgeleKayip": 1
+            }
+          },
+          "metin": "Demircinin çekici yere düştü; ebe kadın geri çekildi. \"Bu iş burada bitmez,\" dediler, dağıldılar.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -2
+            },
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ],
+          "bayrak": "hain_pusu_1_gecti"
+        },
+        {
+          "id": "ode",
+          "etiket": "Bohçandan bir şey ver, özür dile",
+          "metin": "Hancı verdiğini tarttı, tükürdü. \"Bu üç emaneti ödemez ama bugünlük git.\"",
+          "etkiler": [
+            {
+              "kaynak": "Eşya",
+              "delta": -1
+            },
+            {
+              "kaynak": "İrade",
+              "delta": -1
+            }
+          ],
+          "bayrak": "hain_pusu_1_gecti"
+        },
+        {
+          "id": "kac",
+          "etiket": "Bir boşluk bul, kaç",
+          "metin": "Bir avludan atlayıp kayboldun. Arkandan bağırdılar: \"Yüzün aklımızda!\"",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -3
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": -1
+            }
+          ],
+          "bayrak": "hain_pusu_1_gecti"
+        }
+      ]
+    },
+    "hain_pusu_2": {
+      "baslik": "Yine Onlar",
+      "konusan": "emanet_sahipleri",
+      "tekrar": "bir_kez",
+      "metin": "Çarşının ortasında biri parmağıyla seni gösterdi: \"İşte o! Emanet hırsızı!\" Kalabalık dönüp baktı. Demirci yine öndeydi, bu sefer yanında iki çırağı.",
+      "secenekler": [
+        {
+          "id": "dovus",
+          "etiket": "Bu sefer kaçmayacaksın",
+          "sinav": {
+            "kaynak": "Güç",
+            "esik": 13,
+            "basarisiz": {
+              "metin": "Çıraklar kollarını tuttu, demirci bohçanı silkeledi. Kalabalık seyretti; kimse araya girmedi.",
+              "etkiler": [
+                {
+                  "islem": "enerji",
+                  "delta": -5
+                },
+                {
+                  "kaynak": "İtibar",
+                  "delta": -2
+                }
+              ],
+              "rastgeleKayip": 2
+            }
+          },
+          "metin": "Çıraklar kaçtı, demirci başını salladı: \"Gücün var, vicdanın yok.\" Bir daha yolunu kesmediler.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -2
+            },
+            {
+              "kaynak": "Kurt",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "yuzles",
+          "soz": true,
+          "etiket": "\"Haklısınız. Ne istiyorsanız söyleyin.\"",
+          "gerekir": {
+            "İrade": 4
+          },
+          "metin": "Demirci şaşırdı. Bir süre sustu, sonra çekicini indirdi: \"Söz yetmez. Ama ilk kez biri yüzüme baktı.\" Kalabalık dağıldı.",
+          "etkiler": [
+            {
+              "kaynak": "Alageyik",
+              "delta": 1
+            },
+            {
+              "kaynak": "İtibar",
+              "delta": 1
+            }
+          ]
+        },
+        {
+          "id": "kac",
+          "etiket": "Kalabalığa karış",
+          "metin": "Bir baharat çuvalının arkasından ötekine; sonunda kurtuldun. Mibo'da adın artık başka anılıyor.",
+          "etkiler": [
+            {
+              "islem": "enerji",
+              "delta": -3
+            },
+            {
+              "islem": "manevi_yuk",
+              "etiket": "Suçluluk"
+            }
+          ]
+        }
+      ]
     }
   },
   "karsilasmalar": [
+    {
+      "id": "hain_pusu_1",
+      "yerTuru": [
+        "bigtown"
+      ],
+      "kosul": {
+        "bayrak": "emanet_hain"
+      },
+      "olasilik": 0.5
+    },
+    {
+      "id": "hain_pusu_2",
+      "yerTuru": [
+        "bigtown"
+      ],
+      "kosul": {
+        "bayrak": "hain_pusu_1_gecti"
+      },
+      "olasilik": 0.3
+    },
     {
       "id": "sile_barinak",
       "yer": "LLL20",
@@ -13380,6 +13597,10 @@
       "tur": "refakat",
       "refakatci": null,
       "sohbetler": [
+        {
+          "id": "sile_gezi_tanisma",
+          "adim": 1
+        },
         {
           "id": "sile_gezi_yol",
           "adim": 2

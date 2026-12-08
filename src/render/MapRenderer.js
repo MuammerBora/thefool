@@ -31,6 +31,15 @@ const COLORS = Object.freeze({
 
 // Sabit sözde rastgele: süs nesneleri her açılışta aynı yerde dursun
 // Yerleşim büyüklükleri: kaç halka blok, zemin yarıçapı (dünya birimi)
+// (FAZ 11.9.2) Yol arkadaşlarının görünümü (karakter çizicisinden; dört yöne döner)
+const COMPANIONS = Object.freeze({
+  bora: { gender: 'erkek', look: { sac: 'kisa', sacRenk: '#2a1e16', baslik: 'baret', kiyafet: 'gomlek', renk: '#3d6a9a', aksesuar: 'kemer' } },
+  miray: { gender: 'kiz', look: { sac: 'uzun', sacRenk: '#8a5a2a', baslik: 'tac', kiyafet: 'elbise', renk: '#4a9a8a', aksesuar: 'yok' } },
+  rifat: { gender: 'erkek', look: { sac: 'kazinmis', sacRenk: '#d8d4cc', baslik: 'kasket', kiyafet: 'ceket', renk: '#6b5a3a', aksesuar: 'yok' } },
+  yigit: { gender: 'erkek', look: { sac: 'kivircik', sacRenk: '#2a1e16', baslik: 'yok', kiyafet: 'gomlek', renk: '#7a3a2e', aksesuar: 'kemer' } },
+  asker: { gender: 'erkek', look: { sac: 'kisa', sacRenk: '#5a3a22', baslik: 'migfer', kiyafet: 'mont', renk: '#4a5a3a', aksesuar: 'kemer' } },
+  tuana: { gender: 'kiz', look: { sac: 'toplu', sacRenk: '#5a3a22', baslik: 'yok', kiyafet: 'elbise', renk: '#d07a9a', aksesuar: 'canta' } }
+});
 // (FAZ 12) Parseller Camii'nin kavşağa (LLS12) göre yeri ve evsiz arsası (dünya birimi)
 const MOSQUE = Object.freeze({ dx: 20, dy: 96, scale: 0.6, clearX: 42, clearUp: 48, clearDown: 10 });
 const SETTLEMENT = Object.freeze({
@@ -384,13 +393,18 @@ export class MapRenderer {
       const stub = this.#layout.roadStub(exit.code, exit.node, 0.12).map(S);
       const p = stub[stub.length - 1];
       const r = 14;
-      ctx.fillStyle = exit.lock ? COLORS.locked : COLORS.open;
+      ctx.fillStyle = exit.lock ? COLORS.locked : exit.quest ? '#f0d070' : COLORS.open;
       ctx.strokeStyle = '#000';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.rect(p.x - r, p.y - r, r * 2, r * 2);
       ctx.fill();
       ctx.stroke();
+      if (exit.quest) { // (FAZ 11.9.2) görev yönü: altın kutu ve üstünde yıldız
+        ctx.fillStyle = '#f0d070'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2;
+        ctx.font = 'bold 18px "Courier New", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.strokeText('★', p.x + r, p.y - r); ctx.fillText('★', p.x + r, p.y - r);
+      }
       ctx.fillStyle = '#1d1a16';
       ctx.font = 'bold 16px "Courier New", monospace';
       ctx.textAlign = 'center';
@@ -440,6 +454,26 @@ export class MapRenderer {
         if (f.spirit) this.#drawSpirit(ctx, f, p.x + offset, p.y, size, scene.time ?? 0);
         if (f.pet) this.#drawPet(ctx, f, p.x + offset, p.y, size, scene.time ?? 0);
         ctx.globalAlpha = f.finished ? 0.6 : 1;
+        // Yol arkadaşları: yolcunun arkasında (ekranda üstünde) kalanlar yolcudan önce çizilir
+        const drawMates = (behindPass) => {
+          // (FAZ 11.9.2, kullanıcı) Yol arkadaşları yolcu gibi dört yöne döner; yolcunun arkasından yürür, içinden geçmez.
+          // bora_miray: ikisi kol kola önde (yürüme yönünde), yolcu birkaç adım arkada
+          const people = f.companion === 'bora_miray' ? ['bora', 'miray'] : [f.companion];
+          const couple = f.companion === 'bora_miray';
+          const dir = f.dir ?? 'on';
+          const face = f.flip ? -1 : 1;
+          people.forEach((who, k) => {
+
+            const bs = Math.round(size * 0.9);
+            let dx, dy;
+            if (dir === 'yan') { dx = (couple ? 1 : -1) * face * size * (0.8 + 0.55 * k); dy = -size * 0.08; }
+            else if (dir === 'arka') { dx = size * (0.45 - 0.9 * k); dy = (couple ? -1 : 1) * size * 0.35; }
+            else { dx = size * (0.45 - 0.9 * k); dy = (couple ? 1 : -1) * size * 0.35; }
+            const bx = Math.round(p.x + offset + dx - bs / 2), by = Math.round(p.y + dy - bs * 0.95 - hop * 0.6);
+            if ((dy < 0) === behindPass) this.#drawCompanion(ctx, who, bx, by, bs, dir, f.flip, f.frame ?? 0, scene.time ?? 0);
+          });
+        };
+        if (COMPANIONS[f.companion] || f.companion === 'bora_miray') drawMates(true);
         if (f.horse) this.#drawHorse(ctx, f, p.x + offset, p.y - hop * 0.5, size);
         // FAZ 11: katmanlı yolcu, dört yön; at üstünde yana bakar ve bacaklar sabit
         const img = characterCanvas(f.look ?? CharacterLook.defaults(f.gender, f.color), f.gender, f.horse ? 'yan' : (f.dir ?? 'on'), f.horse ? 0 : (f.frame ?? 0), 4);
@@ -458,71 +492,8 @@ export class MapRenderer {
           ctx.fillStyle = 'rgba(255,255,255,0.75)';
           ctx.fillRect(p.x + offset + (f.flip ? -6 : 4) * u, y + 4.5 * u, 2 * u, 1.5 * u); ctx.fillRect(p.x + offset + (f.flip ? -8 : 6) * u, y + 3.5 * u, 1.5 * u, 1.2 * u);
         }
-        if (['bora', 'bora_miray', 'rifat', 'yigit', 'asker', 'tuana'].includes(f.companion)) {
-          // Yetişkin yol arkadaşları: Bora (sarı baret, rulo çizim), Miray (taç, sepette tavşan Çakıl), Rıfat Bey (kasket)
-          const people = f.companion === 'bora_miray' ? ['bora', 'miray'] : [f.companion];
-          people.forEach((who, k) => {
-            const bs = Math.round(size * 0.9);
-            // bora_miray: ikisi kol kola önde (yürüme yönünde), yolcu birkaç adım arkada
-            const couple = f.companion === 'bora_miray';
-            const dir = f.flip ? -1 : 1;
-            const lead = couple ? dir * size * (0.55 + 0.42 * k) : size * (0.35 + 0.55 * k);
-            const bx = Math.round(p.x + offset + lead), by = Math.round(p.y - bs * 0.95 - hop * 0.6);
-            const look = { bora: ['erkek', '#3d6a9a'], miray: ['kiz', '#4a9a8a'], rifat: ['erkek', '#6b5a3a'], yigit: ['erkek', '#7a3a2e'], asker: ['erkek', '#4a5a3a'], tuana: ['kiz', '#d07a9a'] }[who];
-            const img = this.#sprite(look[0], look[1], f.frame ?? 0);
-            if (f.flip) { ctx.save(); ctx.translate(bx + bs, by); ctx.scale(-1, 1); ctx.drawImage(img, 0, 0, bs, bs); ctx.restore(); }
-            else ctx.drawImage(img, bx, by, bs, bs);
-            const u = bs / 16;
-            ctx.save(); ctx.translate((f.flip ? -1.5 : 1.5) * u, 0); // FAZ 11 figüründe baş 1,5 piksel sağda
-            if (couple && k === 1) { // iki kolun birleştiği yer
-              ctx.fillStyle = '#000'; ctx.fillRect(Math.min(bx, bx - dir * 0.42 * size) + bs * 0.5, by + 8 * u, 0.42 * size, 1.6 * u);
-              ctx.fillStyle = '#e8c39e'; ctx.fillRect(Math.min(bx, bx - dir * 0.42 * size) + bs * 0.5, by + 8.3 * u, 0.42 * size, 1 * u);
-            }
-            if (who === 'bora') {
-              ctx.fillStyle = '#000'; ctx.fillRect(bx + 3.5 * u, by - 0.2 * u, 7 * u, 3 * u);
-              ctx.fillStyle = '#f2c230'; ctx.fillRect(bx + 4 * u, by + 0.2 * u, 6 * u, 2.2 * u); ctx.fillRect(bx + 3 * u, by + 2 * u, 8 * u, 0.9 * u);
-              ctx.fillStyle = '#e8e2d0'; ctx.fillRect(bx + 1 * u, by + 7 * u, 5 * u, 1.6 * u);
-              ctx.fillStyle = '#6fa0d0'; ctx.fillRect(bx + 1 * u, by + 7 * u, 0.8 * u, 1.6 * u);
-            } else if (who === 'miray') {
-              // taç
-              ctx.fillStyle = '#000'; ctx.fillRect(bx + 4.5 * u, by - 1.2 * u, 6 * u, 2.6 * u);
-              ctx.fillStyle = '#f0c840'; ctx.fillRect(bx + 5 * u, by - 0.2 * u, 5 * u, 1.4 * u);
-              ctx.fillRect(bx + 5 * u, by - 1.6 * u, 1 * u, 1.4 * u); ctx.fillRect(bx + 7 * u, by - 2 * u, 1 * u, 1.8 * u); ctx.fillRect(bx + 9 * u, by - 1.6 * u, 1 * u, 1.4 * u);
-              ctx.fillStyle = '#c8402e'; ctx.fillRect(bx + 7 * u, by + 0.2 * u, 1 * u, 0.8 * u);
-              // sepet ve Çakıl (bej tavşan)
-              ctx.fillStyle = '#8a5a32'; ctx.fillRect(bx + 11 * u, by + 9 * u, 4 * u, 3 * u);
-              ctx.fillStyle = '#d9c8a6'; ctx.fillRect(bx + 11.5 * u, by + 7.5 * u, 3 * u, 2 * u);
-              ctx.fillRect(bx + 12 * u, by + 5.5 * u, 0.8 * u, 2 * u); ctx.fillRect(bx + 13.5 * u, by + 5.5 * u, 0.8 * u, 2 * u);
-              ctx.fillStyle = '#222'; ctx.fillRect(bx + 12.6 * u, by + 8 * u, 0.5 * u, 0.5 * u);
-            } else if (who === 'rifat') {
-              // kasket ve bıyık
-              ctx.fillStyle = '#4a4a4a'; ctx.fillRect(bx + 4 * u, by + 0.6 * u, 7 * u, 1.8 * u); ctx.fillRect(bx + 9 * u, by + 2 * u, 3 * u, 0.8 * u);
-              ctx.fillStyle = '#e8e2d0'; ctx.fillRect(bx + 6 * u, by + 5.2 * u, 3 * u, 0.6 * u);
-            } else if (who === 'tuana') {
-              // Tuana: saçında sarı kurdele, elinde buruşuk harita
-              ctx.fillStyle = '#f0c840'; ctx.fillRect(bx + 9 * u, by + 1 * u, 3 * u, 1.6 * u);
-              ctx.fillStyle = '#efe6cf'; ctx.fillRect(bx + 11 * u, by + 9 * u, 3.5 * u, 2.5 * u);
-              ctx.fillStyle = '#8a6a3a'; ctx.fillRect(bx + 11.5 * u, by + 10 * u, 2.5 * u, 0.5 * u);
-            } else if (who === 'asker') {
-              // Er Kâzım: miğfer, omzunda mızrak
-              ctx.fillStyle = '#000'; ctx.fillRect(bx + 3.5 * u, by - 0.2 * u, 8 * u, 3.2 * u);
-              ctx.fillStyle = '#7c776c'; ctx.fillRect(bx + 4 * u, by + 0.2 * u, 7 * u, 2.4 * u);
-              ctx.fillStyle = '#5a3a22'; ctx.fillRect(bx + 12 * u, by - 4 * u, 0.8 * u, 16 * u);
-              ctx.fillStyle = '#c8c8cc'; ctx.fillRect(bx + 11.6 * u, by - 5.5 * u, 1.6 * u, 2 * u);
-            } else if (who === 'yigit') {
-              // Yiğit: kızıl kuşak, sağ omzunda kartal (kanatları yürürken hafifçe açılıp kapanır)
-              const flap = Math.sin((scene.time ?? 0) / 260) > 0.6 ? 1 : 0;
-              ctx.fillStyle = '#c8402e'; ctx.fillRect(bx + 4 * u, by + 10 * u, 8 * u, 1 * u);
-              const ex = bx + 2 * u, ey = by + 2.6 * u;
-              ctx.fillStyle = '#000'; ctx.fillRect(ex - 0.5 * u, ey - 0.5 * u, 4 * u, 5 * u);
-              ctx.fillStyle = '#6a4220'; ctx.fillRect(ex, ey + 1.5 * u, 3 * u, 3 * u);
-              ctx.fillStyle = '#8a5a2e'; ctx.fillRect(ex - flap * 2 * u, ey + 2 * u, (1 + flap * 2) * u, 1.2 * u);
-              ctx.fillStyle = '#f0ede4'; ctx.fillRect(ex + 0.5 * u, ey, 2.2 * u, 1.8 * u);
-              ctx.fillStyle = '#e8b830'; ctx.fillRect(ex + 2.7 * u, ey + 0.6 * u, 0.9 * u, 0.8 * u);
-              ctx.fillStyle = '#111'; ctx.fillRect(ex + 1.8 * u, ey + 0.4 * u, 0.5 * u, 0.5 * u);
-            }
-            ctx.restore();
-          });
+        if (COMPANIONS[f.companion] || f.companion === 'bora_miray') {
+          drawMates(false);
         } else if (f.companion) {
           // Görevde yanında yürüyen (ör. kayıp çocuk): figürün yanında küçük, elinden tutar gibi
           const u = size / 16;
@@ -1619,6 +1590,20 @@ export class MapRenderer {
           box(-28, 0, 5, 4, '#9a9488'); box(-26, -2, 3, 2, '#b0aaa0'); box(20, 2, 4, 3, '#9a9488');
           break;
         }
+        if (node.id === 'LSK8') { // (FAZ 11.9.2, kullanıcı) Kuyubaşı: su çekilen taş kuyu (çatılı, makaralı, kovalı)
+          box(-10, 2, 20, 3, 'rgba(0,0,0,0.3)');
+          box(-8, -6, 16, 8, '#8a847a'); box(-8, -6, 16, 1.5, '#b0aaa0');                       // taş bilezik
+          for (const [x, y] of [[-6, -3], [-1, -3], [4, -3], [-4, 0], [1, 0]]) box(x, y, 3, 1, '#6e675c'); // taş araları
+          box(-6, -7, 12, 1.5, '#1e2a34');                                                    // kuyunun ağzı (karanlık su)
+          box(-8, -19, 1.6, 13, '#5a3a22'); box(6.4, -19, 1.6, 13, '#5a3a22');                // direkler
+          box(-10, -22, 20, 2, '#8a4a2a'); box(-8, -24, 16, 2, '#a8573a'); box(-5, -25.5, 10, 1.5, '#8a4a2a'); // çatı
+          box(-6.4, -16, 12.8, 1.2, '#7a5a32');                                               // makara mili
+          box(7.6, -17, 1, 3, '#7a5a32'); box(8.6, -15, 2, 1, '#7a5a32');                     // kol
+          box(-0.3, -15, 0.6, 7, '#c9b98a');                                                  // ip
+          box(-2, -9, 4, 3, '#7a6a5a'); box(-2, -9, 4, 0.8, '#9a8a7a');                       // kova
+          box(10, -2, 5, 3, '#7a6a5a'); box(10.5, -1.5, 4, 1, '#3a6a8a');                     // yanında dolu kova
+          break;
+        }
         box(-6, -6, 12, 12, '#6b6150');
         box(-5, -5, 10, 10, '#9a907c');
         box(-1, -10, 2, 10, '#5a3a22');
@@ -2358,6 +2343,38 @@ export class MapRenderer {
   }
 
   // Can dostu (Şile barınağı): yürürken arkadan koşar (zıplayarak), dururken oturur, ara sıra durup yeri koklar
+  // Yol arkadaşı: karakter çizicisinden (dört yön) + kendine özgü eşyası (yönle birlikte aynalanır)
+  #drawCompanion(ctx, who, bx, by, bs, dir, flip, frame, time) {
+    const c = COMPANIONS[who];
+    ctx.fillStyle = 'rgba(0,0,0,0.3)';
+    ctx.beginPath(); ctx.ellipse(bx + bs / 2, by + bs * 0.97, bs * 0.3, bs * 0.08, 0, 0, Math.PI * 2); ctx.fill();
+    const img = characterCanvas(c.look, c.gender, dir, frame, 4);
+    ctx.save();
+    if (flip && dir === 'yan') { ctx.translate(bx + bs, by); ctx.scale(-1, 1); } else ctx.translate(bx, by);
+    ctx.drawImage(img, 0, 0, bs, bs);
+    const u = bs / 16;
+    const box = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(x * u, y * u, w * u, h * u); };
+    const back = dir === 'arka', side = dir === 'yan';
+    const hand = side ? 11 : 12; // önden sağ el, yandan öndeki el
+    if (who === 'bora' && !back) { box(hand - 1, 8, 4, 1.4, '#e8e2d0'); box(hand - 1, 8, 0.7, 1.4, '#6fa0d0'); } // rulo çizim
+    if (who === 'miray' && !back) { // sepet ve içinde Çakıl (bej tavşan)
+      box(hand - 1, 9, 4, 3, '#8a5a32'); box(hand - 0.5, 7.5, 3, 2, '#d9c8a6');
+      box(hand, 5.5, 0.8, 2, '#d9c8a6'); box(hand + 1.5, 5.5, 0.8, 2, '#d9c8a6'); box(hand + 0.6, 8, 0.5, 0.5, '#222');
+    }
+    if (who === 'rifat' && !back) box(side ? 8 : 6, 5.2, side ? 2 : 3, 0.6, '#e8e2d0'); // bıyık
+    if (who === 'tuana') { if (!back) { box(hand - 0.5, 9, 3.5, 2.5, '#efe6cf'); box(hand, 10, 2.5, 0.5, '#8a6a3a'); } box(side ? 3 : 9, 1, 3, 1.6, '#f0c840'); } // harita, kurdele
+    if (who === 'asker') { const sx = back ? 3 : side ? 3 : 12; box(sx, -4, 0.8, 16, '#5a3a22'); box(sx - 0.4, -5.5, 1.6, 2, '#c8c8cc'); } // mızrak
+    if (who === 'yigit') { // omzunda kartal (kanatlar yürürken açılıp kapanır)
+      const flap = Math.sin(time / 260) > 0.6 ? 1 : 0;
+      const ex = side ? 3 : back ? 9 : 2, ey = 2.6;
+      box(ex - 0.5, ey - 0.5, 4, 5, '#000'); box(ex, ey + 1.5, 3, 3, '#6a4220');
+      box(ex - flap * 2, ey + 2, 1 + flap * 2, 1.2, '#8a5a2e');
+      if (!back) { box(ex + 0.5, ey, 2.2, 1.8, '#f0ede4'); box(ex + 2.7, ey + 0.6, 0.9, 0.8, '#e8b830'); box(ex + 1.8, ey + 0.4, 0.5, 0.5, '#111'); }
+      else box(ex + 0.5, ey, 2.2, 1.8, '#6a4220');
+    }
+    ctx.restore();
+  }
+
   #drawPet(ctx, f, cx, groundY, size, time) {
     const u = size / 20;
     const dir = f.flip ? -1 : 1;

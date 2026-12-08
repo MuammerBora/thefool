@@ -64,6 +64,7 @@
     "foto": "Açılış fotoğrafı",
     "hakkinda": "Hakkında",
     "github": "GitHub",
+    "gizlilik": "Gizlilik politikası",
     "grafik": "Harita çözünürlüğü (zayıf telefonda Düşük)",
     "grafik_dusuk": "Düşük",
     "grafik_oto": "Otomatik",
@@ -243,7 +244,8 @@
     "ortala": "Ortala (C)",
     "yuruyor": "Yürüyor…",
     "kalan": "Kalan hareket: {n}",
-    "yon_sec": "{ad}, yön seç ({n} adım kaldı) — 1-9 ya da haritadaki numara:",
+    "yon_sec": "{ad}, yön seç ({n} adım kaldı):",
+    "gorev_yonu": "Görevinin hedefine giden yol",
     "adim": "{n} kutu",
     "dag": "dağ geçidi",
     "kopru": "köprü",
@@ -417,7 +419,11 @@
       "kart_acik": "Önce kartı kapat.",
       "yok": "Burada tüccar yok."
     },
-    "at_var": "Zaten bir atın var; yeni at alamazsın."
+    "at_var": "Zaten bir atın var; yeni at alamazsın.",
+    "ustele": "Üstele",
+    "ustele_cevap": "\"Dedim ya, yok! Senin gibilerin hesabını ben iyi bilirim.\"|Tüccar tezgâhın örtüsünü malların üstüne çekti: \"Kapalı.\"|\"Bir daha gelirsen çırağıma kovalatırım.\" Kapı yüzüne kapandı.",
+    "selam": "\"Yine sen! Hoş geldin {ad}. Yollar nasıl, ayakların tutuyor mu?\"|Tüccar seni görünce el salladı: \"Geçen seferki yolculuk nasıl geçti? Otur bir çay iç.\"|\"{ad}! Sana göre bir şey ayırmıştım, bir bak bakalım.\"",
+    "selam_dost": "Tüccar tezgâhın arkasından çıkıp sarıldı: \"Can dostum {ad}! Evdekiler nasıl, yolun açık mı?\"|\"Benim en sevdiğim müşterim geldi! Önce bir hal hatır, sonra alışveriş.\"|Tüccar sesini alçalttı: \"Sana söylüyorum, kimseye söyleme: bu sefer en iyi malları sakladım.\""
   },
   "takas": {
     "baslik": "Yol arkadaşına takas teklifi",
@@ -582,6 +588,9 @@
     "kime": "Kime"
   },
   "yol_ad": {
+    "SL": "Issız Patika",
+    "SLL": "Yıkık Köy Yolu",
+    "RRSR": "Aşıt Sırtı",
     "D": "Tarla Patikası",
     "L": "Dere Boyu",
     "S": "Çınar Yolu",
@@ -810,6 +819,7 @@
   "etki": {
     "baslik": "Etkiler",
     "hiz": "Hız +{n} hareket (kalıcı)",
+    "emanet_hain": "Emanet Hırsızı: kimse emanet bırakmaz",
     "at_hiz": "Isabel Atı: +{n} hareket",
     "at_alaca": "Alaca Atı: bohça +3",
     "at_ahalTeke": "Ahal Teke: dağ ve köprü yükü serbest",

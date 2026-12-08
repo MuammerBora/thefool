@@ -163,6 +163,9 @@ function drawFigure(px, L, girl, dir, frame) {
   if (b === 'kovboy') { px(side ? 3 : 3, 1, side ? 10 : 10, 1, '#8a5a32'); px(5, -1 + 1, 6, 1, '#6b4422'); px(5, 1, 6, 1, '#5a3a1e'); }
   if (b === 'kasket') { px(5, 0, 6, 2, '#4a4a4a'); if (side) px(10, 1, 3, 1, '#3a3a3a'); else if (!back) px(5, 2, 6, 1, '#3a3a3a'); }
   if (b === 'bere') { px(5, 0, 6, 2, '#7a2e3a'); px(7, 0, 2, 1, '#efe8da'); }
+  // (FAZ 11.9.2) Yalnız yol arkadaşlarında: Bora'nın sarı bareti, Er Kâzım'ın miğferi (yön değişince başla birlikte döner)
+  if (b === 'baret') { px(5, 0, 6, 2, '#f2c230'); px(4, 2, side ? 8 : 8, 1, '#d8a820'); if (!back) px(7, 0, 2, 1, '#f8dc70'); }
+  if (b === 'migfer') { px(5, 0, 6, 2, '#7c776c'); px(4, 2, 8, 1, '#5e5a52'); px(7, 0, 2, 1, '#a8a296'); if (!back && !side) px(7, 2, 2, 2, '#5e5a52'); }
   if (b === 'kapusonlu') {
     if (back) px(4, 0, 8, 7, dark);
     else if (side) { px(4, 0, 6, 2, dark); px(4, 2, 3, 5, dark); }

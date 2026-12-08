@@ -583,3 +583,41 @@ button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
 .about-box p { margin: 4px 0; }
 .about-link { color: #f0d070; }
 .splash .blink { text-align: center; padding: 0 16px; }
+
+/* ---------- FAZ 11.9.2: telefon düzeltmeleri ---------- */
+.hud-players { top: calc(var(--top-h, 68px) + 10px); }
+.info-card { position: relative; max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+.info-x { position: sticky; top: 0; align-self: flex-end; margin-bottom: -44px; z-index: 2; font: inherit; font-size: 18px; width: 38px; height: 38px;
+  background: #2a2118; color: #efe3cc; border: 3px solid #000; box-shadow: 2px 2px 0 #000; cursor: pointer; }
+.menu.wide, .menu { padding-bottom: max(48px, env(safe-area-inset-bottom)); }
+@media (max-width: 700px), (max-height: 520px) and (orientation: landscape) {
+  .effects-row { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; max-height: none; scrollbar-width: none; }
+  .effects-row::-webkit-scrollbar { display: none; }
+  .effect-chip { white-space: nowrap; flex: 0 0 auto; }
+  .hud-players, .game-radio { top: calc(var(--top-h, 56px) + 6px); }
+  .menu.wide { padding-bottom: 45vh; }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hud-players { top: 6px; }
+  .game-radio { top: auto; }
+}
+.exit-btn.quest-exit { border-color: #f0d070; }
+.exit-btn.quest-exit .exit-name { color: #f0d070; }
+/* FAZ 11.9.2: yön listesi telefonda sıkı: ad ve açıklama tek satır, liste kendi içinde kayar */
+@media (max-width: 700px) {
+  .hud-prompt { max-height: 38vh; overflow-y: auto; }
+  .hud-prompt .prompt-title { font-size: 13px; margin-bottom: 4px; }
+  .exit-list { display: flex; flex-direction: column; gap: 4px; }
+  .exit-btn { grid-template-columns: 18px auto 1fr; align-items: baseline; padding: 4px 8px; font-size: 14px; box-shadow: 2px 2px 0 #000; }
+  .exit-btn .exit-note { grid-column: auto; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+}
+/* FAZ 11.9.2: anlatım balonun dışında */
+.scene-narration { margin: 2px 4px 10px; font-style: italic; color: #5a4a36; font-size: 15px; line-height: 1.4; }
+.scene-line.cont .scene-portrait { visibility: hidden; }
+.scene-line.cont { padding-left: 70px; }
+.scene-line.cont .speech { margin-left: 0; }
+@media (max-width: 700px) { .scene-narration { font-size: 14px; margin-bottom: 8px; } .scene-line.cont { padding-left: 50px; } }
+.scene-who { margin: 0 4px 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #6b5a44; }
+.shop-greet { margin: 4px 0 6px; font-style: italic; color: #e8d8b0; font-size: 14px; }
+.shop-greet.neg { color: #e0a090; }
+.small-choice { font-size: 13px; padding: 3px 10px; margin-top: 4px; }

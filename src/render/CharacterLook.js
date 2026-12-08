@@ -10,6 +10,9 @@ export const LOOK_OPTIONS = Object.freeze({
   aksesuar: ['yok', 'canta', 'atki', 'kemer', 'bros']
 });
 
+// Seçicide görünmeyen, yalnız yol arkadaşlarının giydiği (FAZ 11.9.2)
+const EXTRA_OPTIONS = Object.freeze({ baslik: ['baret', 'migfer'] });
+
 export class CharacterLook {
   // Varsayılan: kız uzun saç + elbise, erkek kısa saç + ceket; renk yolcunun rengi
   static defaults(gender, color) {
@@ -24,7 +27,7 @@ export class CharacterLook {
     for (const key of Object.keys(base)) {
       const v = look?.[key];
       if (key === 'renk' || key === 'sacRenk') out[key] = /^#[0-9a-f]{6}$/i.test(v ?? '') ? v : base[key];
-      else if (LOOK_OPTIONS[key].includes(v)) out[key] = v;
+      else if (LOOK_OPTIONS[key].includes(v) || EXTRA_OPTIONS[key]?.includes(v)) out[key] = v;
     }
     return out;
   }

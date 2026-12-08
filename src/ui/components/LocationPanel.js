@@ -53,9 +53,9 @@ export class LocationPanel {
     let typed = null; // { text, node } harf harf yazılacak söz
     if (visit.stage === 'secim') {
       if (!visit.used.length) {
-        const b = speaker ? this.#bubble(speaker, inter.metin, false, pid) : el('p', 'card-text', inter.metin);
-        typed = { text: inter.metin, node: b.querySelector('.speech-text') ?? b };
-        box.append(b);
+        const said = speaker ? this.#say(speaker, inter.metin, pid) : this.#plain(el('p', 'card-text', inter.metin), inter.metin);
+        typed = said.typed;
+        box.append(...said.nodes);
       }
       if (visit.duel && !visit.duel.bitti) { // (FAZ 11.5) düello: skor ve sıradaki el
         box.append(el('p', 'card-choice duel-score', this.#t('duello.skor', { rakip: visit.duel.rakip, el: visit.duel.el + 1, eller: visit.duel.eller, biz: visit.duel.biz, onlar: visit.duel.onlar })));
@@ -85,9 +85,9 @@ export class LocationPanel {
       else box.append(el('p', 'card-choice', `» ${r.label}`));
       if (r.sinav) box.append(el('p', `card-choice ${r.sinav.basari ? 'pos' : 'neg'}`, this.#t(r.sinav.basari ? 'mekan.sinav_kazandin' : 'mekan.sinav_kaybettin', r.sinav)));
       if (r.text) {
-        const b = speaker && !r.duello ? this.#bubble(speaker, r.text, false, pid) : el('p', `card-text dialog${r.duello ? ' duel-text' : ''}`, r.text);
-        typed = { text: r.text, node: b.querySelector('.speech-text') ?? b };
-        box.append(b);
+        const said = speaker && !r.duello ? this.#say(speaker, r.text, pid) : this.#plain(el('p', `card-text dialog${r.duello ? ' duel-text' : ''}`, r.text), r.text);
+        typed = said.typed;
+        box.append(...said.nodes);
       }
       const after = el('div', 'scene-options'); // sonuç, sorular ve devam: yazı bitince
       const list = el('ul', 'card-changes');
@@ -120,11 +120,67 @@ export class LocationPanel {
     this.#root.replaceChildren(box);
   }
 
+  // (FAZ 11.9.2, kullanıcı) Anlatım ile konuşma ayrı: tırnak içi sözler konuşanın balonunda, aradaki anlatım balonun dışında.
+  // Tırnak yoksa metnin tamamı balonda (eskisi gibi). Dönen: { nodes, typed: { text, segs: [{ node, text }] } }
+  #say(speaker, text, pid) {
+    const parts = LocationPanel.splitSpeech(text);
+    if (!parts.some((x) => x.soz)) { // tırnaksız metin anlatımdır: konuşanın adı üstte küçük, yazı balonsuz
+      const who = el('p', 'scene-who', speaker);
+      const n = el('p', 'scene-narration', text);
+      return { nodes: [who, n], typed: { text, segs: [{ node: n, text, soz: false }] } };
+    }
+    if (parts.length === 1) {
+      const b = this.#bubble(speaker, parts[0].text, false, pid);
+      return { nodes: [b], typed: { text: parts[0].text, segs: [{ node: b.querySelector('.speech-text'), text: parts[0].text }], portrait: b.querySelector('.scene-portrait') } };
+    }
+    const nodes = [];
+    const segs = [];
+    let portrait = null;
+    let first = true;
+    for (const part of parts) {
+      if (part.soz) {
+        const b = this.#bubble(first ? speaker : '', part.text, false, first ? pid : null);
+        if (!first) b.classList.add('cont');
+        portrait ??= b.querySelector('.scene-portrait');
+        first = false;
+        nodes.push(b);
+        segs.push({ node: b.querySelector('.speech-text'), text: part.text, soz: true });
+      } else {
+        const n = el('p', 'scene-narration', part.text);
+        nodes.push(n);
+        segs.push({ node: n, text: part.text, soz: false });
+      }
+    }
+    return { nodes, typed: { text: segs.map((x) => x.text).join(''), segs, portrait } };
+  }
+
+  #plain(node, text) {
+    return { nodes: [node], typed: { text, segs: [{ node, text }] } };
+  }
+
+  // "Anlatım: "Söz" anlatım" → [{ text, soz }]
+  static splitSpeech(text) {
+    const out = [];
+    const re = /"([^"]+)"|“([^”]+)”|«([^»]+)»/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      const before = text.slice(last, m.index).trim();
+      if (before) out.push({ text: before, soz: false });
+      out.push({ text: (m[1] ?? m[2] ?? m[3]).trim(), soz: true });
+      last = re.lastIndex;
+    }
+    const rest = text.slice(last).trim();
+    if (rest) out.push({ text: rest, soz: false });
+    return out.length ? out : [{ text, soz: false }];
+  }
+
   // Konuşma satırı: portre + ad + söz. me: yolcunun kendi sözü (sağda)
   #bubble(who, text, me = false, portraitId = null) {
     const line = el('div', `scene-line${me ? ' me' : ''}`);
     const b = el('div', `speech${me ? ' me' : ''}`);
-    b.append(el('span', 'speech-who', who), el('p', 'speech-text', text));
+    if (who) b.append(el('span', 'speech-who', who));
+    b.append(el('p', 'speech-text', text));
     if (portraitId) {
       const frame = el('div', 'scene-portrait');
       frame.append(portraitCanvas(portraitId));
@@ -139,10 +195,13 @@ export class LocationPanel {
     const key = typed ? `${visit.interactionId}|${visit.stage}|${visit.used.length}|${typed.text}` : null;
     if (!typed) { this.#tw = { ...this.#tw, key: null, done: true }; opts.classList.add('pop'); return; }
     if (key !== this.#tw.key) this.#tw = { key, start: performance.now(), done: false, text: typed.text, blinkAt: performance.now() + 2500 };
-    Object.assign(this.#tw, { node: typed.node, opts, pid, portrait: typed.node.closest('.scene-line')?.querySelector('.scene-portrait') });
+    const first = typed.segs[0].node;
+    Object.assign(this.#tw, { node: first, segs: typed.segs, opts, pid, portrait: typed.portrait ?? first.closest('.scene-line')?.querySelector('.scene-portrait') });
     // Pencere yazı aktıkça zıplamasın: tam metnin yüksekliği baştan ayrılır
-    typed.node.textContent = typed.text;
-    if (typed.node.offsetHeight) typed.node.style.minHeight = `${typed.node.offsetHeight}px`;
+    for (const sg of typed.segs) {
+      sg.node.textContent = sg.text;
+      if (sg.node.offsetHeight) sg.node.style.minHeight = `${sg.node.offsetHeight}px`;
+    }
     if (this.#tw.done) { opts.classList.add('pop', 'shown'); this.#frame(true); }
     else { opts.classList.add('waiting'); this.#frame(false); }
     clearInterval(this.#timer);
@@ -157,12 +216,12 @@ export class LocationPanel {
       const cps = CPS[this.#speed()] ?? CPS.normal;
       const n = Math.min(tw.text.length, Math.floor(((now - tw.start) / 1000) * cps));
       if (n !== tw.shown) {
-        tw.node.textContent = tw.text.slice(0, n);
+        this.#paintSegs(n);
         if (n % 3 === 0 && /\S/.test(tw.text[n - 1] ?? '')) this.#audio?.play('konusma', { f: 260 + (hashOf(tw.pid) % 160) });
         tw.shown = n;
       }
       if (n >= tw.text.length) return this.#complete();
-      this.#setPortrait({ talk: Math.floor(now / 110) % 2 === 0 && /[^\s.,!?…"]/.test(tw.text[n - 1] ?? '') });
+      this.#setPortrait({ talk: this.#inSpeech(n) && Math.floor(now / 110) % 2 === 0 && /[^\s.,!?…"]/.test(tw.text[n - 1] ?? '') });
     } else {
       // Boşta: ara sıra göz kırpar
       const blink = now > tw.blinkAt && now < tw.blinkAt + 140;
@@ -173,7 +232,7 @@ export class LocationPanel {
 
   #frame(done) {
     if (!this.#tw.node) return;
-    this.#tw.node.textContent = done ? this.#tw.text : this.#tw.text.slice(0, this.#tw.shown ?? 0);
+    this.#paintSegs(done ? this.#tw.text.length : (this.#tw.shown ?? 0));
   }
 
   #setPortrait(frame) {
@@ -185,12 +244,31 @@ export class LocationPanel {
     holder.replaceChildren(portraitCanvas(this.#tw.pid, frame));
   }
 
+  // İlk n harf: parçalara sırayla dağıtılır (anlatım ve balonlar)
+  #paintSegs(n) {
+    let left = n;
+    for (const sg of this.#tw.segs ?? [{ node: this.#tw.node, text: this.#tw.text }]) {
+      sg.node.textContent = sg.text.slice(0, Math.max(0, left));
+      left -= sg.text.length;
+    }
+  }
+
+  // n. harf bir sözün içinde mi (portre yalnız konuşurken ağız oynatır)
+  #inSpeech(n) {
+    let at = 0;
+    for (const sg of this.#tw.segs ?? []) {
+      if (n <= at + sg.text.length) return sg.soz !== false;
+      at += sg.text.length;
+    }
+    return true;
+  }
+
   // Yazıyı hemen tamamla, seçenekleri aç
   #complete() {
     const tw = this.#tw;
     if (tw.done) return;
     tw.done = true;
-    if (tw.node) tw.node.textContent = tw.text;
+    if (tw.node) this.#paintSegs(tw.text.length);
     tw.opts?.classList.remove('waiting');
     tw.opts?.classList.add('pop', 'shown');
     this.#setPortrait({});

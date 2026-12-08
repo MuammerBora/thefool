@@ -16,7 +16,11 @@ export class ShopPanel {
   #onChange;
   #onToast;
 
-  constructor(rootElement, flow, graph, t, { onChange, onToast }) {
+  #audio;
+  #greeted = new Set(); // bu uğrayışta selam/ret sesi bir kez
+
+  constructor(rootElement, flow, graph, t, { onChange, onToast, audio = null }) {
+    this.#audio = audio;
     this.#root = rootElement;
     this.#flow = flow;
     this.#graph = graph;
@@ -58,10 +62,28 @@ export class ShopPanel {
       section.append(head);
 
       const problem = shop.problem(state, player);
+      const visitKey = `${state.round}|${visit.nodeId}|${player.index}`;
       if (problem && problem !== 'kullanildi') {
         section.append(el('p', 'warn', this.#t(`dukkan.neden.${problem}`)));
+        // (FAZ 11.9.2, kullanıcı) Tanınınca ayrı ses; "Üstele" denirse tüccar daha sert reddeder (yalnız söz, kural yok)
+        if (!this.#greeted.has(visitKey)) { this.#greeted.add(visitKey); this.#audio?.play('tanindi'); }
+        const insist = el('button', 'choice small-choice', this.#t('dukkan.ustele'));
+        const reply = el('p', 'shop-greet neg');
+        insist.addEventListener('click', () => {
+          const lines = this.#t('dukkan.ustele_cevap').split('|');
+          reply.textContent = lines[(player.ustele = ((player.ustele ?? -1) + 1)) % lines.length];
+          this.#audio?.play('ret');
+        });
+        section.append(insist, reply);
         box.append(section);
         continue;
+      }
+      // (FAZ 11.9.2, kullanıcı) Tüccar Dostluğu arttıkça tüccar hal hatır sorar
+      if (player.tradeFriendship >= 4) {
+        const lines = this.#t(player.tradeFriendship >= 8 ? 'dukkan.selam_dost' : 'dukkan.selam').split('|');
+        const k = [...visitKey].reduce((a, ch) => a + ch.charCodeAt(0), 0) % lines.length;
+        section.append(el('p', 'shop-greet', lines[k].replace('{ad}', player.name)));
+        if (!this.#greeted.has(visitKey)) { this.#greeted.add(visitKey); this.#audio?.play('selam'); }
       }
       if (problem === 'kullanildi') section.append(el('p', 'ok small', this.#t('dukkan.neden.kullanildi')));
 

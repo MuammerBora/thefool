@@ -94,6 +94,7 @@ export const GameConfig = Object.freeze({
     reward: Object.freeze({ itibar: 2, alageyik: 1, gift: true }),
     // Kurt yolu: emaneti açıp içindekini almak (VARSAYILAN; İrade −3 kullanıcı isteği, 2026-12-05)
     open: Object.freeze({ kurtAt: 6, kurt: 1, itibar: -1, irade: -3 }),
+    traitorAt: 3, // (FAZ 11.9.2, kullanıcı) bu kadar emanet açan "Emanet Hırsızı" olur
     // (kullanıcı, 2026-12-05) Emaneti bekleyen kişiler: hedefe varınca (geçerken de) yürüyüş durur, onunla konuşulur.
     // Diyaloglar locations.json > etkilesimler > rica_<alıcı>_1 (teslim) ve rica_<alıcı>_yuz (açılmış emanet).
     recipients: Object.freeze(['demirci', 'ebe', 'asik', 'hanci', 'anne']),

@@ -3,6 +3,7 @@
 // Tur: Boşluk = zar at → figür yürür (kavşakta 1-9 ile yön) → durulan kutunun kartı → kart zarı destesi → Enter = turu bitir.
 // M = genel bakış, C = ortala, Esc = bilgi kartını kapat / ana menüye dönmek ister misin sorusu. Her adım otomatik kaydedilir.
 
+import { QuestCompass } from '../../rules/QuestCompass.js';
 import { Screen } from '../Screen.js';
 import { el } from '../dom.js';
 import { radioWidget } from '../components/RadioWidget.js';
@@ -65,6 +66,7 @@ export class GameScreen extends Screen {
   #timer = null;
   #toastTimer = null;
   #infoIndex = null; // bilgi kartı açık olan yolcu
+  #topObserver = null;
   #lastStats = null;  // uçan sayılar için son görülen değerler
   #lastPerks = null;  // yönelim eşiklerinden açık olanlar
   #bagOpen = false;   // bilgi kartında bohça kareleri açık mı
@@ -189,6 +191,9 @@ export class GameScreen extends Screen {
     this.#ui.effects.hidden = true;
     titles.append(this.#ui.turn, this.#ui.place, this.#ui.netBar, badges, this.#ui.effects);
     top.append(titles, this.#ui.saved, menuToggle, tools);
+    // (FAZ 11.9.2) Üst çubuk (etkiler satırıyla) uzayınca yolcu kartı ve radyo altına insin, üst üste binmesin
+    this.#topObserver = new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', `${top.offsetTop + top.offsetHeight}px`));
+    this.#topObserver.observe(top);
 
     // Zar paneli
     const action = el('section', 'hud hud-dice act-layer');
@@ -291,7 +296,8 @@ export class GameScreen extends Screen {
     });
     this.#shopPanel = new ShopPanel(this.#ui.shopLayer, this.#flow, graph, (k, v) => this.t(k, v), {
       onChange: () => this.#render(),
-      onToast: (text) => this.#toast(text)
+      onToast: (text) => this.#toast(text),
+      audio: this.context.audio
     });
 
     // Ana menüye dönüş sorusu
@@ -337,6 +343,7 @@ export class GameScreen extends Screen {
   }
 
   unmount() {
+    this.#topObserver?.disconnect();
     this.#net?.stop();
     this.#offBurden?.();
     clearInterval(this.#timer);
@@ -618,6 +625,7 @@ export class GameScreen extends Screen {
     const list = [];
     const add = (text, kind) => list.push({ text, kind });
     if (player.story?.hiz) add(this.t('etki.hiz', { n: player.story.hiz }), 'pos');
+    if (player.story?.flags?.emanet_hain) add(this.t('etki.emanet_hain'), 'neg');
     if (player.horse === 'isabel') add(this.t('etki.at_hiz', { n: GameConfig.horses.isabel.movementBonus }), 'pos');
     else if (player.horse) add(this.t(`etki.at_${player.horse}`), 'pos');
     const light = ItemCatalog.passiveOf(player, 'isik');
@@ -994,7 +1002,7 @@ export class GameScreen extends Screen {
     if (!busy) this.#afterMove();
 
     const exits = !busy && state.move?.status === MoveStatus.CHOOSE_EXIT
-      ? this.#movement.exitOptions(state).map((o, i) => ({ code: o.code, node: player.position.nodeId, number: i + 1, lock: o.lock }))
+      ? (() => { const qw = this.#questExits(player); return this.#movement.exitOptions(state).map((o, i) => ({ code: o.code, node: player.position.nodeId, number: i + 1, lock: o.lock, quest: qw.has(o.code) })); })()
       : [];
     const preview = player.position.nodeId && !busy ? Character.previewTiles(player) : 0; // Bilgi ya da Pusula/Dürbün
     this.#map.setState(state, exits, preview, busy ? 0 : Character.mapBonus(player), FogOfWar.windowFor(player)); // Harita: önündeki kavşaktan +1
@@ -1091,6 +1099,14 @@ export class GameScreen extends Screen {
     this.#ui.fatePicker.replaceChildren(el('p', 'warn', this.t('oyun.kader_sec')), row);
   }
 
+  // (FAZ 11.9.2, kullanıcı) Görev hedefine en kısa giden çıkış(lar): ★ (yolcunun ve birlikte yürüdüğü eşin görevleri)
+  #questExits(player) {
+    const nodeId = player.position?.nodeId;
+    if (!nodeId) return new Set();
+    const party = this.#state.players.filter((p) => p === player || p.position?.nodeId === nodeId);
+    return QuestCompass.exitsToward(this.context.graph, nodeId, QuestCompass.targets(party));
+  }
+
   // Sağ alttaki soru paneli: yön seçimi, köprü başı, yönelim destesi, kavşakta eşya bırakma
   #renderPrompt(busy) {
     const box = this.#ui.prompt;
@@ -1104,9 +1120,12 @@ export class GameScreen extends Screen {
     } else if (move?.status === MoveStatus.CHOOSE_EXIT) {
       parts.push(el('p', 'prompt-title', this.t('harita.yon_sec', { ad: player.name, n: move.remaining })));
       const list = el('div', 'exit-list');
+      const questWay = this.#questExits(player);
       this.#movement.exitOptions(state).forEach((o, i) => {
-        const button = el('button', `exit-btn${o.lock ? ' locked' : ''}`);
-        button.append(el('span', 'opt-key', String(i + 1)), el('span', 'exit-name', `→ ${o.towardName}`));
+        const quest = questWay.has(o.code);
+        const button = el('button', `exit-btn${o.lock ? ' locked' : ''}${quest ? ' quest-exit' : ''}`);
+        button.append(el('span', 'opt-key', String(i + 1)), el('span', 'exit-name', `${quest ? '★ ' : '→ '}${o.towardName}`));
+        if (quest) button.title = this.t('harita.gorev_yonu');
         const notes = [this.t(`yol_ad.${o.code}`), this.t('harita.adim', { n: o.steps })];
         if (o.kind === 'mountain') notes.push(this.t('harita.dag'));
         if (o.hasBridge) notes.push(this.t('harita.kopru'));
@@ -1370,6 +1389,11 @@ export class GameScreen extends Screen {
     const p = this.#state.players[this.#infoIndex];
     if (!p) return this.#closeInfo();
     const card = el('div', 'info-card');
+    // (FAZ 11.9.2) Telefonda uzun kart: üstte hep görünen ✕, kart kendi içinde kayar
+    const x = el('button', 'info-x', '✕');
+    x.title = this.t('harita.bilgi_kapat');
+    x.addEventListener('click', () => this.#closeInfo());
+    card.append(x);
     card.append(playerPanel(p, (k, v) => this.t(k, v), {
       active: true,
       place: this.#placeText(p),

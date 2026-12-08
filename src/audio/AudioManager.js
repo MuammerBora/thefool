@@ -376,6 +376,17 @@ export class AudioManager {
         this.#hit({ t: t + 0.36, f: 140, vol: 0.1, dur: 0.12, bus });
         this.#sweep(t + 0.36, 3000, 7000, 0.5, 0.03);
         break;
+      // (FAZ 11.9.2, kullanıcı) tüccar: tanıyıp geri çevirince alçalan homurtu; üstelenince kapı çarpması; hal hatır: iki neşeli nota
+      case 'tanindi':
+        [[220, 0], [185, 0.16], [147, 0.32]].forEach(([f, d]) => this.#tone({ f, type: 'square', t: t + d, dur: 0.14, a: 0.01, r: 0.08, vol: 0.05, cut: 900, bus }));
+        break;
+      case 'ret':
+        this.#hit({ t, f: 90, vol: 0.16, dur: 0.12, bus }); this.#hit({ t, f: 1400, vol: 0.05, dur: 0.05, noise: true, bus });
+        this.#tone({ f: 130, f2: 98, type: 'sawtooth', t: t + 0.05, dur: 0.25, a: 0.005, r: 0.1, vol: 0.04, cut: 600, bus });
+        break;
+      case 'selam':
+        [[659, 0], [880, 0.1]].forEach(([f, d]) => this.#tone({ f, type: 'triangle', t: t + d, dur: 0.12, a: 0.01, r: 0.15, vol: 0.06, bus }));
+        break;
       case 'gorev': [523, 659, 784, 1047].forEach((f, i) => this.#tone({ f, type: 'triangle', t: t + i * 0.09, dur: 0.2, a: 0.01, r: 0.25, vol: 0.08, bus })); break;
       case 'basarim': [784, 988, 1175, 1568, 1976].forEach((f, i) => this.#tone({ f, type: 'square', t: t + i * 0.07, dur: 0.12, a: 0.005, r: 0.3, vol: 0.035, cut: 4000, bus })); break;
       case 'kilit': this.#tone({ f: 180, f2: 120, type: 'square', t, dur: 0.12, a: 0.005, r: 0.05, vol: 0.05, cut: 800, bus }); break;
